@@ -1,8 +1,19 @@
 # au-compliance-mcp
 
+[![au-compliance-mcp MCP server](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp)
+
 Zero-dependency **Model Context Protocol (MCP)** stdio server (`MIT`, Node.js >= 18) for **Australian business compliance, ATO tax invoice validation, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI automation TCO modelling, and official ABS 8165.0 + December 2026 Australian empirical AI benchmarks**.
 
 Published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
+
+## Glama MCP Server Listing
+
+[![au-compliance-mcp MCP server card](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp/badges/card.svg)](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp)
+
+Try `au-compliance-mcp` on [Glama](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp) before installing it locally:
+
+- Browse all 5 tools, 3 JSON resources, and the server quality score on the [Glama MCP Server listing](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp).
+- Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Quick Start (Claude Desktop, Cursor, Windsurf & Claude Code)
 
