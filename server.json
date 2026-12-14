@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jeremy665/au-compliance-mcp",
+  "title": "AU Compliance MCP",
+  "description": "Australian ATO Mod-89 ABN & GST s 29-70, Privacy Act APP 1.7 ADM, AU AI TCO & ABS 8165 MCP server.",
+  "websiteUrl": "https://theaiconsultancy.com.au/",
+  "repository": {
+    "url": "https://github.com/jeremy665/au-compliance-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "au-compliance-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

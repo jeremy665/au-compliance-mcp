@@ -1,0 +1,9 @@
+site_name: au-compliance-mcp (Australian Compliance MCP Server)
+site_url: https://au-compliance-mcp.readthedocs.io/
+site_description: "Zero-dependency MIT Model Context Protocol (MCP) stdio server for Australian ATO Mod-89 ABN & s 29-70 GST validation, Privacy Act APP 1.7-1.9 ADM auditing, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 empirical benchmarks."
+repo_url: https://github.com/jeremy665/au-compliance-mcp
+docs_dir: rtd
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md

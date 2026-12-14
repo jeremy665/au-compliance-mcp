@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "au-compliance-mcp: Zero-Dependency Model Context Protocol Server for Australian Business Compliance & Empirical AI Benchmarks"
+message: "If you use au-compliance-mcp or its embedded ABS 8165.0 and December 2026 Australian empirical benchmarks, please cite this software package."
+type: software
+version: "1.0.0"
+date-released: "2026-12-14"
+license: MIT
+authors:
+  - name: "The AI Consultancy Australia"
+    website: "https://theaiconsultancy.com.au/"
+repository-code: "https://github.com/jeremy665/au-compliance-mcp"
+url: "https://theaiconsultancy.com.au/"
+keywords:
+  - model-context-protocol
+  - mcp-server
+  - australia
+  - ato-abn-mod89
+  - gst-tax-invoice-s29-70
+  - privacy-act-1988-app-1-7
+  - automated-decision-making
+  - ai-automation-tco
+  - abs-8165-australian-businesses

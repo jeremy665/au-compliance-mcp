@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server</title>
+  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio server for ATO Mod-89 ABN validation, ATO s 29-70 GST invoice checking, Privacy Act APP 1.7-1.9 ADM auditing, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian AI benchmarks.">
+  <link rel="canonical" href="https://jeremy665.github.io/au-compliance-mcp/">
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+    header { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 1.9rem; }
+    h2 { margin: 28px 0 12px; font-size: 1.25rem; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    a { color: var(--accent); }
+    .badge { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; margin-right: 6px; }
+    pre { background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    footer { margin-top: 36px; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <span class="badge">MCP JSON-RPC 2.0</span>
+        <span class="badge">ZERO DEPENDENCIES</span>
+        <span class="badge">MIT LICENSE</span>
+        <span class="badge">v1.0.0</span>
+      </div>
+      <h1>au-compliance-mcp</h1>
+      <p>Zero-dependency Node.js Model Context Protocol (MCP) stdio server giving Claude Desktop, Cursor, Windsurf, and AI coding agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI TCO modelling, and ABS 8165.0 + December 2026 empirical benchmarks.</p>
+      <p>Published by <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">The AI Consultancy Australia</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" target="_blank" rel="noopener noreferrer">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" target="_blank" rel="noopener noreferrer">npm Package</a></p>
+    </header>
+
+    <h2>Install in Claude Desktop / Cursor / Windsurf</h2>
+    <pre><code>{
+  "mcpServers": {
+    "au-compliance": {
+      "command": "npx",
+      "args": ["-y", "au-compliance-mcp"]
+    }
+  }
+}</code></pre>
+
+    <h2>5 Deterministic Australian Compliance &amp; Benchmark Tools</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>validate_au_abn</h3>
+        <p>Official ATO weighted Modulus-89 11-digit ABN checksum validator with formatted output and OCR / 47% No-ABN withholding diagnostics.</p>
+      </div>
+      <div class="card">
+        <h3>validate_au_gst_invoice</h3>
+        <p>ATO GST Act 1999 s 29-70 validator and line-level mixed taxable/GST-free/import-GST checker catching naive Total/11 overclaim errors.</p>
+      </div>
+      <div class="card">
+        <h3>audit_app_17_adm_clause</h3>
+        <p>Audits privacy policy snippets against Privacy Act APP 1.7-1.9 ADM duties (commenced 10 Dec 2026) and APP 8 overseas disclosures.</p>
+      </div>
+      <div class="card">
+        <h3>estimate_au_ai_tco</h3>
+        <p>3-year Australian AI automation TCO and exit lock-in estimator comparing rented Zapier/Make/n8n/GHL retainers vs owned AU cloud code.</p>
+      </div>
+      <div class="card">
+        <h3>get_au_state_ai_benchmark</h3>
+        <p>Exact ABS 8165.0 June 2026 business counts, YoY growth, 4-year survival, state AI policies, and Dec 2026 empirical AU sector studies.</p>
+      </div>
+    </div>
+
+    <h2>Companion Interactive Australian Benchmarks (Assets #1 to #8)</h2>
+    <ul>
+      <li><a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">The AI Consultancy Australia (AI ROI Calculator &amp; Hub)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/" target="_blank" rel="noopener noreferrer">Asset #1: APP 1.7-1.9 ADM Compliance Checker &amp; 44-Policy AU Study</a></li>
+      <li><a href="https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #2: Xero, MYOB &amp; Cin7 AI Invoice GST Benchmark (24 Cases + 39 ERP Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/ai-automation-agency-tco-lockin-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #3: AI Automation Agency 3-Year TCO &amp; Lock-In Benchmark (52 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #4: NDIS &amp; Healthcare AI Privacy Benchmark (58 AU Policies)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/legal-accounting-ai-confidentiality-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #5: Australian Law &amp; Accounting AI Confidentiality &amp; APES 110 Benchmark (58 AU Policies)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #6: Australian Construction, Civil &amp; Trades AI Quoting Benchmark (59 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #7: Australian Supply Chain, Freight &amp; Mining AI ERP Benchmark (54 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/wholesale-ecommerce-ai-order-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #8: Australian B2B Wholesale, Foodservice &amp; E-Commerce AI Order Entry Benchmark (51 AU Sites)</a></li>
+    </ul>
+
+    <footer>
+      Operational engineering helpers only; not legal, tax, or financial advice. Open-source MIT software by <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">The AI Consultancy Australia</a>. Open research archive: <a href="https://doi.org/10.5281/zenodo.25075440" target="_blank" rel="noopener noreferrer">CERN Zenodo Concept DOI</a>.
+    </footer>
+  </main>
+</body>
+</html>
