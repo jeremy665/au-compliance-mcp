@@ -1,5 +1,7 @@
 # au-compliance-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jeremy665-au-compliance-mcp-9dd243d1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jeremy665-au-compliance-mcp-9dd243d1)
+
 [![au-compliance-mcp MCP server](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp)
 
 Zero-dependency **Model Context Protocol (MCP)** stdio server (`MIT`, Node.js >= 18) for **Australian business compliance, ATO tax invoice validation, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI automation TCO modelling, and official ABS 8165.0 + December 2026 Australian empirical AI benchmarks**.
