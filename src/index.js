@@ -8,6 +8,7 @@ export {
 export {
   auditApp17AdmClause,
   estimateAuAiTco,
+  getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
   normalizeAuInvoiceNumber,
   validateAuAbn,

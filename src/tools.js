@@ -767,6 +767,41 @@ export function getAuStateAiBenchmark(args = {}) {
     },
     empiricalSynthesisDec2026: AU_SECTOR_STUDIES_DEC_2026.synthesis,
     relevantEmpiricalStudies: relevantStudies,
-    referenceUrl: 'https://theaiconsultancy.com.au/',
+    referenceUrl: 'https://theaiconsultancy.com.au/research/',
+  };
+}
+
+/**
+ * Tool 6: Query any of the 11 Dec 2026 Australian empirical sector AI governance benchmarks
+ * (611 readable AU organisations from 824 checked URLs + 24 ATO invoice fixtures).
+ */
+export function getAuSectorAiBenchmark(args = {}) {
+  const rawSector = String(args.sector || 'all').trim().toLowerCase();
+  if (!rawSector || rawSector === 'all') {
+    return {
+      scope: 'ALL_AUSTRALIAN_SECTORS',
+      researchHubUrl: 'https://theaiconsultancy.com.au/research/',
+      zenodoConceptDoi: AU_ASSETS_INDEX.zenodoConceptDoi,
+      synthesis: AU_SECTOR_STUDIES_DEC_2026.synthesis,
+      studiesCount: AU_SECTOR_STUDIES_DEC_2026.studies.length,
+      studies: AU_SECTOR_STUDIES_DEC_2026.studies,
+    };
+  }
+  const matched = AU_SECTOR_STUDIES_DEC_2026.studies.filter(
+    (s) => s.id.toLowerCase().includes(rawSector) ||
+      s.title.toLowerCase().includes(rawSector) ||
+      s.sectorKeys.some((k) => k.includes(rawSector) || rawSector.includes(k))
+  );
+  if (matched.length === 0) {
+    throw new Error(`No Australian sector study matched "${args.sector}". Try: all, adm, agencies, health, ndis, legal, accounting, xero, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, university, tafe, rto.`);
+  }
+  return {
+    scope: 'MATCHED_AUSTRALIAN_SECTORS',
+    query: rawSector,
+    researchHubUrl: 'https://theaiconsultancy.com.au/research/',
+    zenodoConceptDoi: AU_ASSETS_INDEX.zenodoConceptDoi,
+    synthesis: AU_SECTOR_STUDIES_DEC_2026.synthesis,
+    matchedCount: matched.length,
+    studies: matched,
   };
 }

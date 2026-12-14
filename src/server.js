@@ -11,6 +11,7 @@ import {
 import {
   auditApp17AdmClause,
   estimateAuAiTco,
+  getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
   validateAuAbn,
   validateAuGstInvoice,
@@ -18,7 +19,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.0.0',
+  version: '1.1.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -171,7 +172,29 @@ export const TOOL_DEFINITIONS = [
         },
         sector: {
           type: 'string',
-          description: 'Optional sector filter (adm, agencies, health, ndis, legal, accounting, construction, trades, supply-chain, mining, wholesale, ecommerce, all).',
+          description: 'Optional sector filter (adm, agencies, health, ndis, legal, accounting, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, tafe, rto, all).',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'get_au_sector_ai_benchmark',
+    description: 'Query our December 2026 Australian empirical AI governance & automation studies across 11 sectors (611 readable AU organisations from 824 checked URLs, including Real Estate/Strata, Retail/Hospitality Payroll, Universities/TAFE/RTOs, Health/NDIS, Legal/Accounting, Construction, Supply Chain/Mining, Wholesale, and APP 1.7-1.9 ADM).',
+    annotations: {
+      title: 'Get Australian Sector AI Governance Benchmark (611 Orgs)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sector: {
+          type: 'string',
+          description: 'Sector keyword (all, adm, agencies, health, ndis, legal, accounting, xero, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, university, tafe, rto).',
+          default: 'all',
         },
       },
       additionalProperties: false,
@@ -188,14 +211,14 @@ export const RESOURCE_DEFINITIONS = [
   },
   {
     uri: 'au-compliance://benchmarks/cross-sector-dec-2026',
-    name: 'December 2026 Cross-Sector Australian Empirical AI Benchmark (376 Readable Orgs)',
-    description: 'Aggregated headline metrics across 7 reproducible Dec 2026 Australian empirical studies (503 URLs checked, 376 readable organisations).',
+    name: 'December 2026 Cross-Sector Australian Empirical AI Benchmark (611 Readable Orgs)',
+    description: 'Aggregated headline metrics across 11 reproducible Dec 2026 Australian empirical studies (824 URLs checked, 611 readable organisations + 24 ATO invoice fixtures).',
     mimeType: 'application/json',
   },
   {
     uri: 'au-compliance://references/assets-index',
-    name: 'The AI Consultancy Australia Open Assets & MIT CLI Index',
-    description: 'Canonical links to Assets #1-#8 interactive benchmarks, MIT npm packages, CERN Zenodo DOI, and Read the Docs.',
+    name: 'The AI Consultancy Australia Open Assets, Research Hub & MIT CLI Index',
+    description: 'Canonical links to the National Research Hub (/research/), Assets #1-#12 interactive benchmarks, 14 MIT npm packages, CERN Zenodo DOI, and Read the Docs.',
     mimeType: 'application/json',
   },
 ];
@@ -212,6 +235,8 @@ function dispatchTool(name, args) {
       return estimateAuAiTco(args);
     case 'get_au_state_ai_benchmark':
       return getAuStateAiBenchmark(args);
+    case 'get_au_sector_ai_benchmark':
+      return getAuSectorAiBenchmark(args);
     default:
       return null;
   }

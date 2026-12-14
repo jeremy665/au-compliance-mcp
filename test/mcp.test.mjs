@@ -66,7 +66,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.0.0');
+  assert.equal(initRes.result.serverInfo.version, '1.1.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -94,6 +94,7 @@ try {
     'audit_app_17_adm_clause',
     'estimate_au_ai_tco',
     'get_au_state_ai_benchmark',
+    'get_au_sector_ai_benchmark',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -162,7 +163,7 @@ try {
   const admStrongData = JSON.parse(admStrong.result.content[0].text);
   assert.equal(admStrongData.readinessScore, 100);
   assert.equal(admStrongData.readinessBand, 'STRONG_ALIGNMENT');
-  assert.equal(admStrongData.empiricalBenchmarkDec2026.combinedPrivacyCohort160Policies.readablePolicies, 160);
+  assert.equal(admStrongData.empiricalBenchmarkDec2026.combinedPrivacyCohort160Policies.readablePolicies, 295);
 
   const admThin = await rpc('tools/call', {
     name: 'audit_app_17_adm_clause',
@@ -229,9 +230,28 @@ try {
   const allData = JSON.parse(allRes.result.content[0].text);
   assert.equal(allData.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
   assert.equal(allData.statesSummary.length, 8);
-  assert.equal(allData.empiricalSynthesisDec2026.totalReadableOrganisations, 376);
+  assert.equal(allData.empiricalSynthesisDec2026.totalReadableOrganisations, 611);
 
-  // 11. Graceful error handling on invalid state
+  // 11. Tool 6: get_au_sector_ai_benchmark (education, property, all)
+  const eduRes = await rpc('tools/call', { name: 'get_au_sector_ai_benchmark', arguments: { sector: 'education' } });
+  const eduData = JSON.parse(eduRes.result.content[0].text);
+  assert.equal(eduData.matchedCount, 1);
+  assert.equal(eduData.studies[0].readableCount, 61);
+  assert.equal(eduData.studies[0].headlineMetrics.universitiesZeroTrainGuardPct, 0);
+  assert.equal(eduData.studies[0].headlineMetrics.edtechZeroTrainGuardPct, 55);
+
+  const propRes = await rpc('tools/call', { name: 'get_au_sector_ai_benchmark', arguments: { sector: 'property' } });
+  const propData = JSON.parse(propRes.result.content[0].text);
+  assert.equal(propData.studies[0].readableCount, 66);
+  assert.equal(propData.studies[0].headlineMetrics.humanApprovalGatePct, 12);
+
+  const allSecRes = await rpc('tools/call', { name: 'get_au_sector_ai_benchmark', arguments: { sector: 'all' } });
+  const allSecData = JSON.parse(allSecRes.result.content[0].text);
+  assert.equal(allSecData.studiesCount, 11);
+  assert.equal(allSecData.synthesis.totalReadableOrganisations, 611);
+  assert.equal(allSecData.researchHubUrl, 'https://theaiconsultancy.com.au/research/');
+
+  // 12. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
     name: 'get_au_state_ai_benchmark',
     arguments: { state: 'ZZZ' },
@@ -239,7 +259,7 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 11 MCP E2E STDIO JSON-RPC TESTS PASSED (5/5 tools + 3 resources + protocol 2025-03-26)');
+  console.log('ALL 12 MCP E2E STDIO JSON-RPC TESTS PASSED (6/6 tools + 3 resources + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');
