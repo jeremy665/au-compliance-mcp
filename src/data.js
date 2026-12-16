@@ -293,6 +293,33 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
         },
       ],
     },
+    {
+      id: 'au-manufacturing-agribusiness-ai-66-study-2026',
+      stem: 'au-manufacturing-agribusiness-ai-66-study-2026',
+      name: 'Australian Manufacturing, Agribusiness & Food Processing AI Safeguards Benchmark (66 Sites, Dec 2026)',
+      studyUrl: 'https://theaiconsultancy.com.au/manufacturing-agribusiness-ai-benchmark-australia/',
+      updated: '2026-12-17',
+      licenseLabel: 'MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440)',
+      scopeNote: '3 industry segments plus all-site total across 66 readable AU organisations (110 URLs checked) and 6 named safeguard leaders.',
+      files: [
+        {
+          filename: 'au-manufacturing-agribusiness-ai-66-study-2026.csv',
+          url: 'https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.csv',
+          encodingFormat: 'text/csv',
+          rows: 4,
+          bytes: 1608,
+          sha256: 'cf0534036b3af7f90e75e54195b7a1ac792cda12d7eace11d2e172cb5c66f9b1',
+        },
+        {
+          filename: 'au-manufacturing-agribusiness-ai-66-study-2026.json',
+          url: 'https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.json',
+          encodingFormat: 'application/json',
+          rows: 3,
+          bytes: 6337,
+          sha256: '16d797fa9dd909ea9181b29342cdffad776ace865fa88027cc6c2c75a5e2cb67',
+        },
+      ],
+    },
   ],
 };
 

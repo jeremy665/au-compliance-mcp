@@ -21,7 +21,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.2.0',
+  version: '1.3.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -204,7 +204,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_open_dataset_manifest',
-    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for all 6 open Australian AI & Privacy Act datasets published at theaiconsultancy.com.au/datasets/ (released 16 December 2026).',
+    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for all 7 open Australian AI & Privacy Act datasets published at theaiconsultancy.com.au/datasets/ (updated 17 December 2026).',
     annotations: {
       title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
       readOnlyHint: true,
@@ -248,7 +248,7 @@ export const RESOURCE_DEFINITIONS = [
   {
     uri: 'au-compliance://datasets/manifest-dec-2026',
     name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (SHA-256 Verified)',
-    description: 'Canonical manifest of 6 static CSV/JSON datasets (12 files) published under MIT and CC-BY-4.0 at theaiconsultancy.com.au/datasets/.',
+    description: 'Canonical manifest of 7 static CSV/JSON datasets (14 files) published under MIT and CC-BY-4.0 at theaiconsultancy.com.au/datasets/.',
     mimeType: 'application/json',
   },
   {

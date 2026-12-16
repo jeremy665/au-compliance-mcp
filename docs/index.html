@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server (v1.2.0)</title>
-  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio server for ATO Mod-89 ABN validation, ATO s 29-70 GST invoice checking, Privacy Act APP 1.7-1.9 ADM auditing, 3-year AU AI TCO modelling, and 16 Dec 2026 Australian AI benchmarks (740 organisations + static CSV/JSON open datasets).">
+  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server (v1.3.0)</title>
+  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio &amp; hosted Streamable HTTP server for ATO Mod-89 ABN &amp; GST validation, Privacy Act APP 1.7-1.9 ADM auditing, AU call-recording laws, and 14 Dec 2026 Australian AI benchmarks (740 organisations + 7 CSV/JSON open datasets).">
   <link rel="canonical" href="https://jeremy665.github.io/au-compliance-mcp/">
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0; }
@@ -34,12 +34,13 @@
         <span class="badge">MCP JSON-RPC 2.0</span>
         <span class="badge">ZERO DEPENDENCIES</span>
         <span class="badge">MIT LICENSE</span>
-        <span class="badge">v1.2.0</span>
+        <span class="badge">v1.3.0</span>
+        <span class="badge">HOSTED HTTP + STDIO</span>
         <span class="badge">GLAMA RATED A</span>
       </div>
       <h1>au-compliance-mcp</h1>
-      <p>Zero-dependency Node.js Model Context Protocol (MCP) stdio server giving Claude Desktop, Cursor, Windsurf, and AI coding agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI TCO modelling, ABS 8165.0 state counts, December 2026 empirical benchmarks across 740 Australian organisations, and SHA-256 verified CSV/JSON open dataset manifests.</p>
-      <p>Published by <a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia</a> | <a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Open Data Catalog (CSV/JSON)</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" rel="noopener">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" rel="noopener">npm Package</a></p>
+      <p>Zero-dependency Node.js Model Context Protocol (MCP) server (offline stdio + hosted Streamable HTTP at <code>https://theaiconsultancy.com.au/api/mcp</code>) giving Claude Desktop, Claude Code, Cursor, VS Code, Raycast, and AI agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, state call-recording consent laws, 3-year Australian AI TCO modelling, ABS 8165.0 state counts, December 2026 empirical benchmarks across 740 Australian organisations, and 7 SHA-256 verified CSV/JSON open datasets.</p>
+      <p>Published by <a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia</a> | <a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">MCP Server &amp; Public JSON API Docs</a> | <a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Open Data Catalog (7 CSV/JSON Datasets)</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" rel="noopener">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" rel="noopener">npm Package</a></p>
     </header>
 
     <h2>Install in Claude Desktop / Cursor / Windsurf</h2>
@@ -84,9 +85,11 @@
       </div>
     </div>
 
-    <h2>Direct Static Open Datasets (Released 16 December 2026)</h2>
+    <h2>Direct Static Open Datasets (7 Datasets, 14 CSV/JSON Files)</h2>
     <ul>
-      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (6 Datasets, 12 CSV/JSON Files)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (7 Datasets, 14 CSV/JSON Files)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">Hosted Streamable HTTP MCP Endpoint (/api/mcp) &amp; Zero-Auth Public JSON APIs (/api/v1/*)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.csv" rel="noopener">Manufacturing, Agribusiness &amp; Food Processing AI Safeguards Benchmark (.csv, 66 AU orgs)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv" rel="noopener">National AI Research Hub Master Table (.csv, 14 studies / 740 readable audits)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.csv" rel="noopener">Privacy Act APP 1.8 Substance &amp; FinServ Human-Review Records (.csv, 88 records)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-blind-24-invoice-vendor-pack-2026.csv" rel="noopener">Blind 24-Invoice ATO GST &amp; Mod-89 ABN Vendor Testing Pack (.csv)</a></li>

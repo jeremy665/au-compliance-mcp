@@ -1,6 +1,9 @@
-# au-compliance-mcp (v1.2.0, MIT)
+# au-compliance-mcp (v1.3.0, MIT)
 
-Zero-dependency **Model Context Protocol (MCP)** JSON-RPC 2.0 stdio server for Australian business compliance and empirical AI benchmarks (740 audited Australian organisations across 14 studies + 6 static CSV/JSON open datasets), published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
+Zero-dependency **Model Context Protocol (MCP)** server available both as an offline stdio package (`npx -y au-compliance-mcp`) and as a zero-auth hosted Streamable HTTP endpoint (`https://theaiconsultancy.com.au/api/mcp`), backed by 740 audited Australian organisations across 14 empirical studies and 7 static CSV/JSON open datasets, published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
+
+- Full MCP Server, Public JSON API (`/api/v1/*`) & Browser Playground: [theaiconsultancy.com.au/mcp-server/](https://theaiconsultancy.com.au/mcp-server/)
+- Extended LLM Reference (`llms-full.txt`): [theaiconsultancy.com.au/llms-full.txt](https://theaiconsultancy.com.au/llms-full.txt)
 
 ## Configuration (`npx -y au-compliance-mcp`)
 
@@ -25,11 +28,13 @@ Add to Claude Desktop, Cursor, or Windsurf:
 4. `estimate_au_ai_tco`: 3-year Australian AI automation TCO and vendor lock-in estimator comparing rented Zapier, Make, n8n, or GoHighLevel retainers against client-owned Australian cloud code.
 5. `get_au_state_ai_benchmark`: Jurisdiction-level ABS 8165.0 June 2026 active business counts (`2,814,778` firms), YoY growth %, 4-year survival %, and state public-sector AI governance links (`NSW`, `VIC`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`, `ALL`).
 6. `get_au_sector_ai_benchmark`: Industry-vertical empirical studies across 13 Australian sectors (740 readable organisations from 1,034 checked URLs), including APRA CPS 230 financial services and manufacturing.
-7. `get_au_open_dataset_manifest`: Returns canonical CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 6 static Australian open datasets.
+7. `get_au_open_dataset_manifest`: Returns canonical CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 7 static Australian open datasets.
 
-## Static Open Datasets & Interactive Buyer Calculators
+## Static Open Datasets, Public APIs & Interactive Buyer Calculators
 
-- Open Data Catalog (6 CSV/JSON Datasets + SHA-256 Manifest): [theaiconsultancy.com.au/datasets/](https://theaiconsultancy.com.au/datasets/)
+- MCP Server & Public Zero-Auth JSON APIs (`/api/mcp`, `/api/v1/*`): [theaiconsultancy.com.au/mcp-server/](https://theaiconsultancy.com.au/mcp-server/)
+- Open Data Catalog (7 CSV/JSON Datasets + SHA-256 Manifest): [theaiconsultancy.com.au/datasets/](https://theaiconsultancy.com.au/datasets/)
+- AI Receptionist Australia (Missed-Call & State Call-Recording Consent Planner): [theaiconsultancy.com.au/ai-receptionist-australia/](https://theaiconsultancy.com.au/ai-receptionist-australia/)
 - National Research Hub (14 Studies, 740 Audited AU Organisations): [theaiconsultancy.com.au/research/](https://theaiconsultancy.com.au/research/)
 - Claude Pricing Australia (AUD, 10% GST & APP 8 Calculator): [theaiconsultancy.com.au/claude-pricing-australia/](https://theaiconsultancy.com.au/claude-pricing-australia/)
 - ChatGPT Pricing Australia (AUD Business/Enterprise & APP 8 Calculator): [theaiconsultancy.com.au/chatgpt-pricing-australia/](https://theaiconsultancy.com.au/chatgpt-pricing-australia/)

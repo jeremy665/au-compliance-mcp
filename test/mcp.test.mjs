@@ -66,7 +66,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.2.0');
+  assert.equal(initRes.result.serverInfo.version, '1.3.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -86,7 +86,7 @@ try {
   assert.equal(absPayload.states.length, 8);
   const manifestRes = await rpc('resources/read', { uri: 'au-compliance://datasets/manifest-dec-2026' });
   const manifestPayload = JSON.parse(manifestRes.result.contents[0].text);
-  assert.equal(manifestPayload.datasets.length, 6);
+  assert.equal(manifestPayload.datasets.length, 7);
   assert.equal(manifestPayload.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
 
   // 5. tools/list
@@ -271,8 +271,8 @@ try {
   const dsAll = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: {} });
   const dsAllData = JSON.parse(dsAll.result.content[0].text);
   assert.equal(dsAll.result.isError, false);
-  assert.equal(dsAllData.datasetCount, 6);
-  assert.equal(dsAllData.totalFiles, 12);
+  assert.equal(dsAllData.datasetCount, 7);
+  assert.equal(dsAllData.totalFiles, 14);
   assert.equal(dsAllData.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
 
   const dsCsv = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: { datasetId: 'invoice', format: 'csv' } });

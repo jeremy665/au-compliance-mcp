@@ -2,9 +2,9 @@
 
 [![au-compliance-mcp MCP server](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp)
 
-Zero-dependency **Model Context Protocol (MCP)** stdio server (`MIT`, Node.js >= 18) for **Australian business compliance, ATO tax invoice validation, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI automation TCO modelling, official ABS 8165.0 business demography, and December 2026 Australian empirical AI benchmarks (740 readable AU organisations across 14 studies + 6 static CSV/JSON open datasets)**.
+Zero-dependency **Model Context Protocol (MCP)** server (`MIT`, Node.js >= 18) available both as an offline **stdio package** (`npx -y au-compliance-mcp`) and as a zero-auth hosted **Streamable HTTP endpoint** (`https://theaiconsultancy.com.au/api/mcp`) for **Australian business compliance, ATO tax invoice validation, Privacy Act APP 1.7-1.9 ADM policy auditing, Australian call-recording consent rules, 3-year Australian AI automation TCO modelling, official ABS 8165.0 business demography, and December 2026 Australian empirical AI benchmarks (740 readable AU organisations across 14 studies + 7 static CSV/JSON open datasets)**.
 
-Published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
+Published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/) | [MCP Server & Public JSON API Docs](https://theaiconsultancy.com.au/mcp-server/) | [Open Data Catalog (7 CSV/JSON Datasets)](https://theaiconsultancy.com.au/datasets/).
 
 ## Glama MCP Server Listing
 
@@ -15,9 +15,31 @@ Try `au-compliance-mcp` on [Glama](https://glama.ai/mcp/servers/jeremy665/au-com
 - Browse all 7 tools, 4 JSON resources, and the server quality score on the [Glama MCP Server listing](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp).
 - Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
-## Quick Start (Claude Desktop, Cursor, Windsurf & Claude Code)
+## Quick Start (Hosted Streamable HTTP or Offline Local Stdio)
 
-No API keys, no external dependencies, and zero outbound network calls at runtime. All validations and benchmark lookups run deterministically on your machine over MCP JSON-RPC 2.0 stdio (`2024-11-05` and `2025-03-26` protocol compatible).
+### Option A: Zero-Install Hosted Streamable HTTP (Claude Code, Cursor, VS Code, Raycast)
+
+No API keys, no account required, CORS enabled, zero payload logging:
+
+```bash
+claude mcp add --transport http au-compliance https://theaiconsultancy.com.au/api/mcp
+```
+
+```json
+{
+  "mcpServers": {
+    "au-compliance": {
+      "url": "https://theaiconsultancy.com.au/api/mcp"
+    }
+  }
+}
+```
+
+Companion zero-auth public REST JSON APIs: `/api/v1/benchmarks`, `/api/v1/abn`, `/api/v1/call-recording`, and `/api/v1/app17` (documented at [theaiconsultancy.com.au/mcp-server/](https://theaiconsultancy.com.au/mcp-server/)).
+
+### Option B: Offline Local Stdio (`npx -y au-compliance-mcp`)
+
+No API keys, no external dependencies, and zero outbound network calls at runtime. All validations and benchmark lookups run deterministically on your machine over MCP JSON-RPC 2.0 stdio (`2024-11-05` and `2025-03-26` protocol compatible). Also ships an installable Agent Skill at `skills/au-privacy-adm-compliance/SKILL.md`.
 
 ### Claude Desktop (`claude_desktop_config.json`)
 
