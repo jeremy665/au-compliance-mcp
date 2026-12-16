@@ -5,6 +5,7 @@
 import {
   ABS_NATIONAL_SNAPSHOT_JUN_2026,
   AU_ASSETS_INDEX,
+  AU_OPEN_DATASETS_MANIFEST_DEC_2026,
   AU_SECTOR_STUDIES_DEC_2026,
   AU_STATES_BENCHMARK_2026,
 } from './data.js';
@@ -487,6 +488,9 @@ export function auditApp17AdmClause(args = {}) {
     ndis: AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-health-ndis-study-2026'),
     legal: AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-legal-accounting-study-2026'),
     accounting: AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-legal-accounting-study-2026'),
+    finance: AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-financial-services-cps230-study-2026'),
+    banking: AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-financial-services-cps230-study-2026'),
+    mortgage: AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-financial-services-cps230-study-2026'),
   };
   const sectorStudy = benchmarkMap[sector] || AU_SECTOR_STUDIES_DEC_2026.studies.find((s) => s.id === 'au-adm-50-verified');
 
@@ -793,15 +797,61 @@ export function getAuSectorAiBenchmark(args = {}) {
       s.sectorKeys.some((k) => k.includes(rawSector) || rawSector.includes(k))
   );
   if (matched.length === 0) {
-    throw new Error(`No Australian sector study matched "${args.sector}". Try: all, adm, agencies, health, ndis, legal, accounting, xero, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, university, tafe, rto.`);
+    throw new Error(`No Australian sector study matched "${args.sector}". Try: all, adm, agencies, health, ndis, legal, accounting, xero, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, university, tafe, rto, finance, banking, mortgage, cps230, manufacturing, agribusiness.`);
   }
   return {
     scope: 'MATCHED_AUSTRALIAN_SECTORS',
     query: rawSector,
     researchHubUrl: 'https://theaiconsultancy.com.au/research/',
+    openDataCatalogUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.catalogUrl,
     zenodoConceptDoi: AU_ASSETS_INDEX.zenodoConceptDoi,
     synthesis: AU_SECTOR_STUDIES_DEC_2026.synthesis,
     matchedCount: matched.length,
     studies: matched,
+  };
+}
+
+/**
+ * Tool 7: Return the offline canonical manifest of static CSV/JSON open datasets
+ * (with SHA-256 checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence URLs).
+ */
+export function getAuOpenDatasetManifest(args = {}) {
+  const rawId = args.datasetId ? String(args.datasetId).trim().toLowerCase() : '';
+  const rawFormat = args.format ? String(args.format).trim().toLowerCase() : 'all';
+  if (!['all', 'csv', 'json'].includes(rawFormat)) {
+    throw new Error(`Unsupported format "${args.format}". Valid values: all, csv, json.`);
+  }
+
+  let datasets = AU_OPEN_DATASETS_MANIFEST_DEC_2026.datasets;
+  if (rawId && rawId !== 'all') {
+    datasets = datasets.filter(
+      (d) => d.id.toLowerCase().includes(rawId) ||
+        d.name.toLowerCase().includes(rawId) ||
+        d.stem.toLowerCase().includes(rawId)
+    );
+    if (datasets.length === 0) {
+      throw new Error(`No open dataset matched "${args.datasetId}". Valid IDs: ${AU_OPEN_DATASETS_MANIFEST_DEC_2026.datasets.map((d) => d.id).join(', ')}.`);
+    }
+  }
+
+  const mapped = datasets.map((d) => ({
+    ...d,
+    files: rawFormat === 'all'
+      ? d.files
+      : d.files.filter((f) => (rawFormat === 'csv' ? f.encodingFormat === 'text/csv' : f.encodingFormat === 'application/json')),
+  }));
+
+  return {
+    schemaVersion: AU_OPEN_DATASETS_MANIFEST_DEC_2026.schemaVersion,
+    publisher: AU_OPEN_DATASETS_MANIFEST_DEC_2026.publisher,
+    releaseDate: AU_OPEN_DATASETS_MANIFEST_DEC_2026.releaseDate,
+    catalogUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.catalogUrl,
+    manifestUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.manifestUrl,
+    researchHubUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.researchHubUrl,
+    licenceUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.licenceUrl,
+    formatFilter: rawFormat,
+    datasetCount: mapped.length,
+    totalFiles: mapped.reduce((n, d) => n + d.files.length, 0),
+    datasets: mapped,
   };
 }

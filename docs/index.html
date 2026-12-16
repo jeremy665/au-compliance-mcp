@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server</title>
-  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio server for ATO Mod-89 ABN validation, ATO s 29-70 GST invoice checking, Privacy Act APP 1.7-1.9 ADM auditing, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian AI benchmarks.">
+  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server (v1.2.0)</title>
+  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio server for ATO Mod-89 ABN validation, ATO s 29-70 GST invoice checking, Privacy Act APP 1.7-1.9 ADM auditing, 3-year AU AI TCO modelling, and 16 Dec 2026 Australian AI benchmarks (740 organisations + static CSV/JSON open datasets).">
   <link rel="canonical" href="https://jeremy665.github.io/au-compliance-mcp/">
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0; }
@@ -16,7 +16,7 @@
     h2 { margin: 28px 0 12px; font-size: 1.25rem; }
     p { margin: 0 0 12px; color: var(--muted); }
     a { color: var(--accent); }
-    .badge { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; margin-right: 6px; }
+    .badge { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #eff6ff; color: var(--accent); border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 6px; margin-right: 6px; margin-bottom: 6px; }
     pre { background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -34,11 +34,12 @@
         <span class="badge">MCP JSON-RPC 2.0</span>
         <span class="badge">ZERO DEPENDENCIES</span>
         <span class="badge">MIT LICENSE</span>
-        <span class="badge">v1.0.0</span>
+        <span class="badge">v1.2.0</span>
+        <span class="badge">GLAMA RATED A</span>
       </div>
       <h1>au-compliance-mcp</h1>
-      <p>Zero-dependency Node.js Model Context Protocol (MCP) stdio server giving Claude Desktop, Cursor, Windsurf, and AI coding agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI TCO modelling, and ABS 8165.0 + December 2026 empirical benchmarks.</p>
-      <p>Published by <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">The AI Consultancy Australia</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" target="_blank" rel="noopener noreferrer">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" target="_blank" rel="noopener noreferrer">npm Package</a></p>
+      <p>Zero-dependency Node.js Model Context Protocol (MCP) stdio server giving Claude Desktop, Cursor, Windsurf, and AI coding agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year Australian AI TCO modelling, ABS 8165.0 state counts, December 2026 empirical benchmarks across 740 Australian organisations, and SHA-256 verified CSV/JSON open dataset manifests.</p>
+      <p>Published by <a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia</a> | <a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Open Data Catalog (CSV/JSON)</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" rel="noopener">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" rel="noopener">npm Package</a></p>
     </header>
 
     <h2>Install in Claude Desktop / Cursor / Windsurf</h2>
@@ -51,7 +52,7 @@
   }
 }</code></pre>
 
-    <h2>5 Deterministic Australian Compliance &amp; Benchmark Tools</h2>
+    <h2>7 Deterministic Australian Compliance &amp; Benchmark Tools</h2>
     <div class="grid">
       <div class="card">
         <h3>validate_au_abn</h3>
@@ -63,7 +64,7 @@
       </div>
       <div class="card">
         <h3>audit_app_17_adm_clause</h3>
-        <p>Audits privacy policy snippets against Privacy Act APP 1.7-1.9 ADM duties (commenced 10 Dec 2026) and APP 8 overseas disclosures.</p>
+        <p>Audits privacy policy snippets against Privacy Act APP 1.7-1.9 ADM duties (commenced 10 Dec 2026) and APP 8 overseas disclosures across 358 audited AU policies.</p>
       </div>
       <div class="card">
         <h3>estimate_au_ai_tco</h3>
@@ -71,25 +72,57 @@
       </div>
       <div class="card">
         <h3>get_au_state_ai_benchmark</h3>
-        <p>Exact ABS 8165.0 June 2026 business counts, YoY growth, 4-year survival, state AI policies, and Dec 2026 empirical AU sector studies.</p>
+        <p>Jurisdiction-level ABS 8165.0 June 2026 business counts (2,814,778 active firms), YoY growth, 4-year survival, and state public-sector AI governance policies.</p>
+      </div>
+      <div class="card">
+        <h3>get_au_sector_ai_benchmark</h3>
+        <p>Industry-vertical empirical studies across 13 Australian sectors (740 readable organisations from 1,034 checked URLs), including APRA CPS 230 financial services and manufacturing.</p>
+      </div>
+      <div class="card">
+        <h3>get_au_open_dataset_manifest</h3>
+        <p>Returns canonical static CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 6 open Australian datasets.</p>
       </div>
     </div>
 
-    <h2>Companion Interactive Australian Benchmarks (Assets #1 to #8)</h2>
+    <h2>Direct Static Open Datasets (Released 16 December 2026)</h2>
     <ul>
-      <li><a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">The AI Consultancy Australia (AI ROI Calculator &amp; Hub)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/" target="_blank" rel="noopener noreferrer">Asset #1: APP 1.7-1.9 ADM Compliance Checker &amp; 44-Policy AU Study</a></li>
-      <li><a href="https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #2: Xero, MYOB &amp; Cin7 AI Invoice GST Benchmark (24 Cases + 39 ERP Sites)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/ai-automation-agency-tco-lockin-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #3: AI Automation Agency 3-Year TCO &amp; Lock-In Benchmark (52 AU Sites)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #4: NDIS &amp; Healthcare AI Privacy Benchmark (58 AU Policies)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/legal-accounting-ai-confidentiality-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #5: Australian Law &amp; Accounting AI Confidentiality &amp; APES 110 Benchmark (58 AU Policies)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #6: Australian Construction, Civil &amp; Trades AI Quoting Benchmark (59 AU Sites)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #7: Australian Supply Chain, Freight &amp; Mining AI ERP Benchmark (54 AU Sites)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/wholesale-ecommerce-ai-order-benchmark-australia/" target="_blank" rel="noopener noreferrer">Asset #8: Australian B2B Wholesale, Foodservice &amp; E-Commerce AI Order Entry Benchmark (51 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (6 Datasets, 12 CSV/JSON Files)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv" rel="noopener">National AI Research Hub Master Table (.csv, 14 studies / 740 readable audits)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.csv" rel="noopener">Privacy Act APP 1.8 Substance &amp; FinServ Human-Review Records (.csv, 88 records)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/au-blind-24-invoice-vendor-pack-2026.csv" rel="noopener">Blind 24-Invoice ATO GST &amp; Mod-89 ABN Vendor Testing Pack (.csv)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/au-state-business-demography-2026-06.csv" rel="noopener">Australian State Business Demography ABS 8165.0 &amp; Public-Sector AI Policies (.csv)</a></li>
+    </ul>
+
+    <h2>Interactive Australian Buyer Calculators &amp; Regional Practice Guides</h2>
+    <ul>
+      <li><a href="https://theaiconsultancy.com.au/claude-pricing-australia/" rel="noopener">Claude Pricing Australia: AUD Team Seat, 10% GST &amp; Privacy Act APP 8 Calculator</a></li>
+      <li><a href="https://theaiconsultancy.com.au/chatgpt-pricing-australia/" rel="noopener">ChatGPT Pricing Australia: AUD Business/Enterprise, 10% GST &amp; APP 8 Calculator</a></li>
+      <li><a href="https://theaiconsultancy.com.au/ai-agents-australia/" rel="noopener">AI Agents Australia: Delegated Authority, Non-Human Identity &amp; Governance Planner</a></li>
+      <li><a href="https://theaiconsultancy.com.au/ai-consulting-sydney/" rel="noopener">AI Consulting Sydney &amp; NSW: APRA CPS 230, Xero/ERP &amp; Governance Delivery</a></li>
+      <li><a href="https://theaiconsultancy.com.au/research/" rel="noopener">National Australian AI Research Hub &amp; Journalist Press Kit (740 Audited Organisations)</a></li>
+    </ul>
+
+    <h2>Companion Interactive Sector Benchmarks (Assets #1 to #14)</h2>
+    <ul>
+      <li><a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia (AI ROI Calculator &amp; Hub)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/" rel="noopener">Asset #1: APP 1.7-1.9 ADM Compliance Checker &amp; 16 Dec APP 1.8 Substance Study</a></li>
+      <li><a href="https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/" rel="noopener">Asset #2: Xero, MYOB &amp; Cin7 AI Invoice GST Benchmark (24-Invoice Vendor Lab + 39 ERP Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/ai-automation-agency-tco-lockin-benchmark-australia/" rel="noopener">Asset #3: AI Automation Agency 3-Year TCO &amp; Lock-In Benchmark (52 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/" rel="noopener">Asset #4: NDIS &amp; Healthcare AI Privacy Benchmark (58 AU Policies)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/legal-accounting-ai-confidentiality-benchmark-australia/" rel="noopener">Asset #5: Australian Law &amp; Accounting AI Confidentiality &amp; APES 110 Benchmark (58 AU Policies)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/" rel="noopener">Asset #6: Australian Construction, Civil &amp; Trades AI Quoting Benchmark (59 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/" rel="noopener">Asset #7: Australian Supply Chain, Freight &amp; Mining AI ERP Benchmark (54 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/wholesale-ecommerce-ai-order-benchmark-australia/" rel="noopener">Asset #8: Australian B2B Wholesale, Foodservice &amp; E-Commerce AI Order Entry Benchmark (51 AU Sites)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/australia-state-ai-adoption-benchmark-2026/" rel="noopener">Asset #9: Australian State-by-State AI Adoption &amp; ABS 8165.0 Benchmark (8 States)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/real-estate-strata-ai-privacy-benchmark-australia/" rel="noopener">Asset #10: Real Estate, Strata &amp; PropTech AI Privacy Benchmark (66 AU Orgs)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/retail-hospitality-payroll-ai-benchmark-australia/" rel="noopener">Asset #11: Retail, Hospitality &amp; Award Payroll AI Benchmark (69 AU Orgs)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/education-tafe-rto-ai-governance-benchmark-australia/" rel="noopener">Asset #12: Universities, TAFE &amp; RTO AI Governance Benchmark (61 AU Orgs)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/financial-services-apra-cps230-ai-benchmark-australia/" rel="noopener">Asset #13: Financial Services, Mortgage &amp; Insurance APRA CPS 230 Benchmark (63 AU Orgs)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/manufacturing-agribusiness-ai-benchmark-australia/" rel="noopener">Asset #14: Manufacturing, Agribusiness &amp; Food Processing AI Benchmark (66 AU Orgs)</a></li>
     </ul>
 
     <footer>
-      Operational engineering helpers only; not legal, tax, or financial advice. Open-source MIT software by <a href="https://theaiconsultancy.com.au/" target="_blank" rel="noopener noreferrer">The AI Consultancy Australia</a>. Open research archive: <a href="https://doi.org/10.5281/zenodo.25075440" target="_blank" rel="noopener noreferrer">CERN Zenodo Concept DOI</a>.
+      Operational engineering helpers only; not legal, tax, or financial advice. Open-source MIT software by <a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia</a>. Open data licence: <a href="https://theaiconsultancy.com.au/terms/#open-data-licence" rel="noopener">MIT / CC-BY-4.0</a>. Archive: <a href="https://doi.org/10.5281/zenodo.25075440" rel="noopener">CERN Zenodo Concept DOI</a>.
     </footer>
   </main>
 </body>

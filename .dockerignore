@@ -1,0 +1,9 @@
+.git
+.gitignore
+docs
+rtd
+test
+mkdocs.yml
+.readthedocs.yaml
+.zenodo.json
+node_modules

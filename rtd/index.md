@@ -1,6 +1,6 @@
-# au-compliance-mcp (v1.0.0, MIT)
+# au-compliance-mcp (v1.2.0, MIT)
 
-Zero-dependency **Model Context Protocol (MCP)** JSON-RPC 2.0 stdio server for Australian business compliance and empirical AI benchmarks, published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
+Zero-dependency **Model Context Protocol (MCP)** JSON-RPC 2.0 stdio server for Australian business compliance and empirical AI benchmarks (740 audited Australian organisations across 14 studies + 6 static CSV/JSON open datasets), published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
 
 ## Configuration (`npx -y au-compliance-mcp`)
 
@@ -17,18 +17,29 @@ Add to Claude Desktop, Cursor, or Windsurf:
 }
 ```
 
-## Five Built-In Australian Tools
+## Seven Built-In Australian Tools
 
 1. `validate_au_abn`: Official ATO weighted Modulus-89 11-digit ABN checksum validator with formatted output and OCR / 47% No-ABN PAYG withholding diagnostics.
 2. `validate_au_gst_invoice`: ATO GST Act 1999 s 29-70 tax invoice validator and line-level mixed taxable / GST-free / input-taxed / import-GST checker catching naive `Total / 11` overclaim errors.
-3. `audit_app_17_adm_clause`: Audits a privacy policy snippet against Australian Privacy Act APP 1.7-1.9 Automated Decision-Making rules (commenced 10 December 2026) and APP 8 overseas disclosures.
+3. `audit_app_17_adm_clause`: Audits a privacy policy snippet against Australian Privacy Act APP 1.7-1.9 Automated Decision-Making rules (commenced 10 December 2026) and APP 8 overseas disclosures across 358 audited AU policies.
 4. `estimate_au_ai_tco`: 3-year Australian AI automation TCO and vendor lock-in estimator comparing rented Zapier, Make, n8n, or GoHighLevel retainers against client-owned Australian cloud code.
-5. `get_au_state_ai_benchmark`: Exact ABS 8165.0 June 2026 active business counts, YoY growth %, 4-year survival %, state public-sector AI governance links (`NSW`, `VIC`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`, `ALL`), and December 2026 empirical AU sector benchmarks.
+5. `get_au_state_ai_benchmark`: Jurisdiction-level ABS 8165.0 June 2026 active business counts (`2,814,778` firms), YoY growth %, 4-year survival %, and state public-sector AI governance links (`NSW`, `VIC`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`, `ALL`).
+6. `get_au_sector_ai_benchmark`: Industry-vertical empirical studies across 13 Australian sectors (740 readable organisations from 1,034 checked URLs), including APRA CPS 230 financial services and manufacturing.
+7. `get_au_open_dataset_manifest`: Returns canonical CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 6 static Australian open datasets.
 
-## Companion Interactive Australian Benchmarks (Assets #1 to #8)
+## Static Open Datasets & Interactive Buyer Calculators
 
+- Open Data Catalog (6 CSV/JSON Datasets + SHA-256 Manifest): [theaiconsultancy.com.au/datasets/](https://theaiconsultancy.com.au/datasets/)
+- National Research Hub (14 Studies, 740 Audited AU Organisations): [theaiconsultancy.com.au/research/](https://theaiconsultancy.com.au/research/)
+- Claude Pricing Australia (AUD, 10% GST & APP 8 Calculator): [theaiconsultancy.com.au/claude-pricing-australia/](https://theaiconsultancy.com.au/claude-pricing-australia/)
+- ChatGPT Pricing Australia (AUD Business/Enterprise & APP 8 Calculator): [theaiconsultancy.com.au/chatgpt-pricing-australia/](https://theaiconsultancy.com.au/chatgpt-pricing-australia/)
+- AI Agents Australia (Delegated Authority & Governance Planner): [theaiconsultancy.com.au/ai-agents-australia/](https://theaiconsultancy.com.au/ai-agents-australia/)
+- AI Consulting Sydney & NSW: [theaiconsultancy.com.au/ai-consulting-sydney/](https://theaiconsultancy.com.au/ai-consulting-sydney/)
 - Hub & ROI Calculator: [theaiconsultancy.com.au](https://theaiconsultancy.com.au/)
-- Asset #1: [APP 1.7-1.9 ADM Compliance Checker](https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/)
+
+## Companion Interactive Sector Benchmarks (Assets #1 to #14)
+
+- Asset #1: [APP 1.7-1.9 ADM Compliance Checker & 16 Dec APP 1.8 Substance Study](https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/)
 - Asset #2: [Xero, MYOB & Cin7 AI Invoice GST Benchmark](https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/)
 - Asset #3: [AI Automation Agency 3-Year TCO & Lock-In Benchmark](https://theaiconsultancy.com.au/ai-automation-agency-tco-lockin-benchmark-australia/)
 - Asset #4: [NDIS & Healthcare AI Privacy Benchmark](https://theaiconsultancy.com.au/ndis-healthcare-ai-privacy-benchmark-australia/)
@@ -36,6 +47,12 @@ Add to Claude Desktop, Cursor, or Windsurf:
 - Asset #6: [Australian Construction, Civil & Trades AI Quoting Benchmark](https://theaiconsultancy.com.au/construction-trades-ai-quoting-benchmark-australia/)
 - Asset #7: [Australian Supply Chain, Freight & Mining AI ERP Benchmark](https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/)
 - Asset #8: [Australian B2B Wholesale, Foodservice & E-Commerce AI Order Entry Benchmark](https://theaiconsultancy.com.au/wholesale-ecommerce-ai-order-benchmark-australia/)
+- Asset #9: [Australian State-by-State AI Adoption & ABS 8165.0 Benchmark](https://theaiconsultancy.com.au/australia-state-ai-adoption-benchmark-2026/)
+- Asset #10: [Real Estate, Strata & PropTech AI Privacy Benchmark](https://theaiconsultancy.com.au/real-estate-strata-ai-privacy-benchmark-australia/)
+- Asset #11: [Retail, Hospitality & Award Payroll AI Benchmark](https://theaiconsultancy.com.au/retail-hospitality-payroll-ai-benchmark-australia/)
+- Asset #12: [Universities, TAFE & RTO AI Governance Benchmark](https://theaiconsultancy.com.au/education-tafe-rto-ai-governance-benchmark-australia/)
+- Asset #13: [Financial Services & APRA CPS 230 AI Governance Benchmark](https://theaiconsultancy.com.au/financial-services-apra-cps230-ai-benchmark-australia/)
+- Asset #14: [Manufacturing, Agribusiness & Food Processing AI Benchmark](https://theaiconsultancy.com.au/manufacturing-agribusiness-ai-benchmark-australia/)
 
 ## Permanent Research & Package Links
 

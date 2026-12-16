@@ -5,12 +5,14 @@
 import {
   ABS_NATIONAL_SNAPSHOT_JUN_2026,
   AU_ASSETS_INDEX,
+  AU_OPEN_DATASETS_MANIFEST_DEC_2026,
   AU_SECTOR_STUDIES_DEC_2026,
   AU_STATES_BENCHMARK_2026,
 } from './data.js';
 import {
   auditApp17AdmClause,
   estimateAuAiTco,
+  getAuOpenDatasetManifest,
   getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
   validateAuAbn,
@@ -19,7 +21,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.1.0',
+  version: '1.2.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -154,9 +156,9 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_state_ai_benchmark',
-    description: 'Retrieve exact ABS 8165.0 (June 2026) actively trading business counts, YoY growth %, 4-year survival %, state public-sector AI governance framework, and Dec 2026 empirical AU sector benchmark metrics for NSW, VIC, QLD, WA, SA, TAS, ACT, NT, or ALL.',
+    description: 'Use for jurisdiction-level Australian state/territory statistics: returns exact ABS 8165.0 (June 2026) actively trading business counts, YoY growth %, 4-year survival %, and official state/territory public-sector AI governance policies for NSW, VIC, QLD, WA, SA, TAS, ACT, NT, or ALL. For industry-vertical empirical AI studies (e.g. banking, manufacturing, healthcare), use get_au_sector_ai_benchmark instead.',
     annotations: {
-      title: 'Get Australian State & Sector AI Benchmark (ABS 8165.0 + Dec 2026)',
+      title: 'Get Australian State ABS 8165.0 & Public-Sector AI Policy',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -172,7 +174,7 @@ export const TOOL_DEFINITIONS = [
         },
         sector: {
           type: 'string',
-          description: 'Optional sector filter (adm, agencies, health, ndis, legal, accounting, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, tafe, rto, all).',
+          description: 'Optional sector filter to accompany state demography (adm, agencies, health, ndis, legal, accounting, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, finance, cps230, manufacturing, agribusiness, all).',
         },
       },
       additionalProperties: false,
@@ -180,9 +182,9 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_sector_ai_benchmark',
-    description: 'Query our December 2026 Australian empirical AI governance & automation studies across 11 sectors (611 readable AU organisations from 824 checked URLs, including Real Estate/Strata, Retail/Hospitality Payroll, Universities/TAFE/RTOs, Health/NDIS, Legal/Accounting, Construction, Supply Chain/Mining, Wholesale, and APP 1.7-1.9 ADM).',
+    description: 'Use for industry-vertical empirical benchmarks across 13 Australian sector studies (740 readable AU organisations from 1,034 checked URLs + 24 ATO invoice fixtures, updated 16 December 2026), covering Financial Services/APRA CPS 230, Manufacturing/Agribusiness, Property/Strata, Retail/Hospitality Payroll, Universities/TAFE/RTOs, Health/NDIS, Legal/Accounting, Construction, Supply Chain/Mining, Wholesale, Agencies, Accounting/ERP, and Privacy Act APP 1.7-1.9 ADM. For state/territory ABS 8165.0 business counts and government AI policies, use get_au_state_ai_benchmark instead.',
     annotations: {
-      title: 'Get Australian Sector AI Governance Benchmark (611 Orgs)',
+      title: 'Get Australian Industry-Sector AI Governance Benchmark (740 Orgs)',
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
@@ -193,7 +195,35 @@ export const TOOL_DEFINITIONS = [
       properties: {
         sector: {
           type: 'string',
-          description: 'Sector keyword (all, adm, agencies, health, ndis, legal, accounting, xero, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, university, tafe, rto).',
+          description: 'Industry sector keyword (all, adm, agencies, health, ndis, legal, accounting, xero, construction, supply-chain, mining, wholesale, property, strata, retail, hospitality, payroll, education, university, tafe, rto, finance, banking, mortgage, cps230, manufacturing, agribusiness).',
+          default: 'all',
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'get_au_open_dataset_manifest',
+    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for all 6 open Australian AI & Privacy Act datasets published at theaiconsultancy.com.au/datasets/ (released 16 December 2026).',
+    annotations: {
+      title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        datasetId: {
+          type: 'string',
+          description: 'Optional dataset ID or keyword filter (e.g. "app18", "invoice", "demography", "agency", "national", or "all").',
+          default: 'all',
+        },
+        format: {
+          type: 'string',
+          enum: ['all', 'csv', 'json'],
+          description: 'Optional file encoding filter ("all", "csv", or "json").',
           default: 'all',
         },
       },
@@ -211,14 +241,20 @@ export const RESOURCE_DEFINITIONS = [
   },
   {
     uri: 'au-compliance://benchmarks/cross-sector-dec-2026',
-    name: 'December 2026 Cross-Sector Australian Empirical AI Benchmark (611 Readable Orgs)',
-    description: 'Aggregated headline metrics across 11 reproducible Dec 2026 Australian empirical studies (824 URLs checked, 611 readable organisations + 24 ATO invoice fixtures).',
+    name: 'December 2026 Cross-Sector Australian Empirical AI Benchmark (740 Readable Orgs)',
+    description: 'Aggregated headline metrics across 13 observational Dec 2026 Australian empirical studies (1,034 URLs checked, 740 readable organisations + 24 ATO invoice fixtures).',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/manifest-dec-2026',
+    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (SHA-256 Verified)',
+    description: 'Canonical manifest of 6 static CSV/JSON datasets (12 files) published under MIT and CC-BY-4.0 at theaiconsultancy.com.au/datasets/.',
     mimeType: 'application/json',
   },
   {
     uri: 'au-compliance://references/assets-index',
-    name: 'The AI Consultancy Australia Open Assets, Research Hub & MIT CLI Index',
-    description: 'Canonical links to the National Research Hub (/research/), Assets #1-#12 interactive benchmarks, 14 MIT npm packages, CERN Zenodo DOI, and Read the Docs.',
+    name: 'The AI Consultancy Australia Open Assets, Research Hub & Interactive Calculators Index',
+    description: 'Canonical links to the National Research Hub (/research/), Open Data Catalog (/datasets/), Assets #1-#14 empirical benchmarks, and Australian buyer calculators.',
     mimeType: 'application/json',
   },
 ];
@@ -237,6 +273,8 @@ function dispatchTool(name, args) {
       return getAuStateAiBenchmark(args);
     case 'get_au_sector_ai_benchmark':
       return getAuSectorAiBenchmark(args);
+    case 'get_au_open_dataset_manifest':
+      return getAuOpenDatasetManifest(args);
     default:
       return null;
   }
@@ -258,6 +296,13 @@ function readResource(uri) {
       uri,
       mimeType: 'application/json',
       text: JSON.stringify(AU_SECTOR_STUDIES_DEC_2026, null, 2),
+    };
+  }
+  if (uri === 'au-compliance://datasets/manifest-dec-2026') {
+    return {
+      uri,
+      mimeType: 'application/json',
+      text: JSON.stringify(AU_OPEN_DATASETS_MANIFEST_DEC_2026, null, 2),
     };
   }
   if (uri === 'au-compliance://references/assets-index') {
