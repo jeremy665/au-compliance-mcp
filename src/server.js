@@ -10,7 +10,18 @@ import {
   AU_STATES_BENCHMARK_2026,
 } from './data.js';
 import {
+  AI_LAWS_VERIFIED_DATE,
+  AU_AI_LAWS_STATIC_TABLE,
+  LAW_DECISION_USES,
+  LAW_OVERSEAS_MODES,
+  LAW_PHONE_MODES,
+  LAW_SECTORS,
+  LAW_TURNOVER_TIERS,
+  LAW_WORKPLACE_MODES,
+} from './ai-laws-au.js';
+import {
   auditApp17AdmClause,
+  checkAuAiLaws,
   estimateAuAiTco,
   getAuOpenDatasetManifest,
   getAuSectorAiBenchmark,
@@ -21,7 +32,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.3.0',
+  version: '1.4.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -204,7 +215,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_open_dataset_manifest',
-    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for all 7 open Australian AI & Privacy Act datasets published at theaiconsultancy.com.au/datasets/ (updated 17 December 2026).',
+    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for all 8 open Australian AI & Privacy Act datasets published at theaiconsultancy.com.au/datasets/ (updated 17 December 2026).',
     annotations: {
       title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
       readOnlyHint: true,
@@ -217,7 +228,7 @@ export const TOOL_DEFINITIONS = [
       properties: {
         datasetId: {
           type: 'string',
-          description: 'Optional dataset ID or keyword filter (e.g. "app18", "invoice", "demography", "agency", "national", or "all").',
+          description: 'Optional dataset ID or keyword filter (e.g. "app18", "week1", "invoice", "demography", "agency", "national", or "all").',
           default: 'all',
         },
         format: {
@@ -226,6 +237,29 @@ export const TOOL_DEFINITIONS = [
           description: 'Optional file encoding filter ("all", "csv", or "json").',
           default: 'all',
         },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'check_au_ai_laws',
+    description: 'Map active Australian AI laws and regulatory duties as at 17 December 2026 (National AI Plan, Essential AI Practices, Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, Part IIIC NDB, ACL s 18 / ASIC Act s 12DA, Fair Work consultation, APRA CPS 230, TGA 10 Nov 2026 CDSS Sch 4 Pt 2 item 2.15 and federal/state call-recording acts). Operational engineering readiness map only, not legal advice.',
+    annotations: {
+      title: 'Map Active Australian AI Laws & Regulatory Duties (Dec 2026)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        turnover_tier: { type: 'string', enum: Object.keys(LAW_TURNOVER_TIERS), description: 'Privacy Act s 6D turnover/carve-out tier.' },
+        sector: { type: 'string', enum: Object.keys(LAW_SECTORS), description: 'Australian industry sector.' },
+        ai_decision_use: { type: 'string', enum: Object.keys(LAW_DECISION_USES), description: 'How AI uses personal information in decisions.' },
+        phone_recording: { type: 'string', enum: Object.keys(LAW_PHONE_MODES), description: 'Whether AI voice receptionists or call recording are used.' },
+        overseas_data: { type: 'string', enum: Object.keys(LAW_OVERSEAS_MODES), description: 'Cross-border processing or consumer-AI control state.' },
+        workplace_use: { type: 'string', enum: Object.keys(LAW_WORKPLACE_MODES), description: 'Workplace HR/rostering/monitoring or clinical scribe/CDSS scope.' },
       },
       additionalProperties: false,
     },
@@ -248,7 +282,13 @@ export const RESOURCE_DEFINITIONS = [
   {
     uri: 'au-compliance://datasets/manifest-dec-2026',
     name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (SHA-256 Verified)',
-    description: 'Canonical manifest of 7 static CSV/JSON datasets (14 files) published under MIT and CC-BY-4.0 at theaiconsultancy.com.au/datasets/.',
+    description: 'Canonical manifest of 8 static CSV/JSON datasets (16 files) published under MIT and CC-BY-4.0 at theaiconsultancy.com.au/datasets/.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://laws/australia-2026',
+    name: 'Active Australian AI Laws & Frameworks Reference (17 December 2026)',
+    description: 'Nine-regime Australian statutory and regulatory reference covering Privacy Act APP 1.7-1.9, APP 8, ACL/ASIC Act, Fair Work, TIA Act, APRA CPS 230, TGA SaMD/CDSS and National AI Centre Essential AI Practices.',
     mimeType: 'application/json',
   },
   {
@@ -275,6 +315,8 @@ function dispatchTool(name, args) {
       return getAuSectorAiBenchmark(args);
     case 'get_au_open_dataset_manifest':
       return getAuOpenDatasetManifest(args);
+    case 'check_au_ai_laws':
+      return checkAuAiLaws(args);
     default:
       return null;
   }
@@ -303,6 +345,18 @@ function readResource(uri) {
       uri,
       mimeType: 'application/json',
       text: JSON.stringify(AU_OPEN_DATASETS_MANIFEST_DEC_2026, null, 2),
+    };
+  }
+  if (uri === 'au-compliance://laws/australia-2026') {
+    return {
+      uri,
+      mimeType: 'application/json',
+      text: JSON.stringify({
+        verifiedDate: AI_LAWS_VERIFIED_DATE,
+        sourceUrl: 'https://theaiconsultancy.com.au/ai-laws-australia/',
+        note: 'Operational engineering readiness reference only; not legal advice.',
+        regimes: AU_AI_LAWS_STATIC_TABLE,
+      }, null, 2),
     };
   }
   if (uri === 'au-compliance://references/assets-index') {

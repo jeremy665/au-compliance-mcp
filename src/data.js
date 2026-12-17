@@ -33,6 +33,26 @@ export const AU_ASSETS_INDEX = {
       title: 'AI Consulting Sydney & NSW (APRA CPS 230, Xero/ERP & APP 1.7-1.9 Governance)',
       url: 'https://theaiconsultancy.com.au/ai-consulting-sydney/',
     },
+    {
+      id: 'microsoft-copilot-pricing-au',
+      title: 'Microsoft 365 Copilot Pricing Australia (AUD, 10% ATO GST & Privacy Act Calculator)',
+      url: 'https://theaiconsultancy.com.au/microsoft-copilot-pricing-australia/',
+    },
+    {
+      id: 'ai-laws-au',
+      title: 'Australian AI Laws & Regulation Applicability Mapper (17 December 2026)',
+      url: 'https://theaiconsultancy.com.au/ai-laws-australia/',
+    },
+    {
+      id: 'workplace-ai-policy-au',
+      title: 'Australian Workplace AI Policy & Decision Register Generator (APP 1.7-1.9 & APP 8)',
+      url: 'https://theaiconsultancy.com.au/workplace-ai-policy-template-australia/',
+    },
+    {
+      id: 'mcp-server-docs',
+      title: 'Hosted Streamable HTTP MCP Server & Zero-Auth Australian Compliance JSON APIs',
+      url: 'https://theaiconsultancy.com.au/mcp-server/',
+    },
   ],
   assets: [
     {
@@ -125,7 +145,7 @@ export const AU_ASSETS_INDEX = {
 export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
   schemaVersion: '1.0.0',
   publisher: 'The AI Consultancy Australia',
-  releaseDate: '2026-12-16',
+  releaseDate: '2026-12-17',
   catalogUrl: 'https://theaiconsultancy.com.au/datasets/',
   manifestUrl: 'https://theaiconsultancy.com.au/datasets/manifest.json',
   researchHubUrl: 'https://theaiconsultancy.com.au/research/',
@@ -317,6 +337,33 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           rows: 3,
           bytes: 6337,
           sha256: '16d797fa9dd909ea9181b29342cdffad776ace865fa88027cc6c2c75a5e2cb67',
+        },
+      ],
+    },
+    {
+      id: 'au-app17-week1-tracker-2026-12-17',
+      stem: 'au-app17-week1-tracker-2026-12-17',
+      name: 'Australian Privacy Act APP 1.7-1.9 One-Week Post-Commencement Tracker (17 December 2026, Day 7)',
+      studyUrl: 'https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/',
+      updated: '2026-12-17',
+      licenseLabel: 'CC-BY-4.0 (17 December 2026 Day-7 observational study)',
+      scopeNote: '37 screened HTML privacy pages (36 full inline policies + Bunnings accordion page; 70 URLs checked, 6 summary hubs separated, 27 excluded).',
+      files: [
+        {
+          filename: 'au-app17-week1-tracker-2026-12-17.csv',
+          url: 'https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv',
+          encodingFormat: 'text/csv',
+          rows: 37,
+          bytes: 7541,
+          sha256: '7730544432defe8e4ca11cd3cc73891362137d65721e6b97f495ec1264fe693c',
+        },
+        {
+          filename: 'au-app17-week1-tracker-2026-12-17.json',
+          url: 'https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json',
+          encodingFormat: 'application/json',
+          rows: 37,
+          bytes: 20928,
+          sha256: '2044780c1e65f88e5c255f43c8100f4e9918b55861f02ddf62419807766a5922',
         },
       ],
     },

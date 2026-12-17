@@ -1,7 +1,7 @@
 {
   "name": "au-compliance-kit",
-  "version": "1.3.0",
-  "description": "Australian Privacy Act APP 1.7-1.9 ADM disclosure, APP 8 cross-border, ATO Mod-89 ABN & s 29-70 GST invoice, and AU state call-recording compliance audit skill with optional zero-auth MCP server.",
+  "version": "1.4.0",
+  "description": "Australian Privacy Act APP 1.7-1.9 ADM disclosure, APP 8 cross-border, active AU AI laws (APRA CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST invoice, and AU state call-recording compliance audit skill with zero-auth MCP server.",
   "author": {
     "name": "The AI Consultancy Australia",
     "url": "https://theaiconsultancy.com.au"

@@ -66,7 +66,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.3.0');
+  assert.equal(initRes.result.serverInfo.version, '1.4.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -79,15 +79,18 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 4);
+  assert.equal(resList.result.resources.length, 5);
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
   assert.equal(absPayload.states.length, 8);
   const manifestRes = await rpc('resources/read', { uri: 'au-compliance://datasets/manifest-dec-2026' });
   const manifestPayload = JSON.parse(manifestRes.result.contents[0].text);
-  assert.equal(manifestPayload.datasets.length, 7);
+  assert.equal(manifestPayload.datasets.length, 8);
   assert.equal(manifestPayload.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
+  const lawsRes = await rpc('resources/read', { uri: 'au-compliance://laws/australia-2026' });
+  const lawsPayload = JSON.parse(lawsRes.result.contents[0].text);
+  assert.equal(lawsPayload.regimes.length, 9);
 
   // 5. tools/list
   const toolsList = await rpc('tools/list', {});
@@ -100,6 +103,7 @@ try {
     'get_au_state_ai_benchmark',
     'get_au_sector_ai_benchmark',
     'get_au_open_dataset_manifest',
+    'check_au_ai_laws',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -271,9 +275,14 @@ try {
   const dsAll = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: {} });
   const dsAllData = JSON.parse(dsAll.result.content[0].text);
   assert.equal(dsAll.result.isError, false);
-  assert.equal(dsAllData.datasetCount, 7);
-  assert.equal(dsAllData.totalFiles, 14);
+  assert.equal(dsAllData.datasetCount, 8);
+  assert.equal(dsAllData.totalFiles, 16);
   assert.equal(dsAllData.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
+
+  const dsWeek1 = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: { datasetId: 'week1' } });
+  const dsWeek1Data = JSON.parse(dsWeek1.result.content[0].text);
+  assert.equal(dsWeek1.result.isError, false);
+  assert.equal(dsWeek1Data.datasets[0].id, 'au-app17-week1-tracker-2026-12-17');
 
   const dsCsv = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: { datasetId: 'invoice', format: 'csv' } });
   const dsCsvData = JSON.parse(dsCsv.result.content[0].text);
@@ -284,7 +293,32 @@ try {
   const dsBad = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: { datasetId: 'nonexistent' } });
   assert.equal(dsBad.result.isError, true);
 
-  // 13. Graceful error handling on invalid state
+  // 13. Tool 8: check_au_ai_laws (valid APRA + strict rejection of unknown keys, null/empty, arrays, toString objects)
+  const lawsOk = await rpc('tools/call', {
+    name: 'check_au_ai_laws',
+    arguments: {
+      turnover_tier: 'over_threshold',
+      sector: 'financial_apra',
+      ai_decision_use: 'solely_automated',
+    },
+  });
+  assert.equal(lawsOk.result.isError, false);
+  const lawsOkData = JSON.parse(lawsOk.result.content[0].text);
+  assert.ok(lawsOkData.obligations.some((o) => o.id === 'apra_cps230' && o.status === 'mandatory'));
+  assert.ok(lawsOkData.obligations.some((o) => o.id === 'acl_asic' && /12DA/.test(o.regime)));
+
+  for (const badArgs of [
+    { sektor: 'financial_apra' },
+    { sector: null },
+    { sector: '' },
+    { sector: ['financial_apra'] },
+    { sector: { toString: 'financial_apra' } },
+  ]) {
+    const lawsErr = await rpc('tools/call', { name: 'check_au_ai_laws', arguments: badArgs });
+    assert.equal(lawsErr.result.isError, true);
+  }
+
+  // 14. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
     name: 'get_au_state_ai_benchmark',
     arguments: { state: 'ZZZ' },
@@ -292,7 +326,7 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 13 MCP E2E STDIO JSON-RPC TESTS PASSED (7/7 tools + 4 resources + protocol 2025-03-26)');
+  console.log('ALL 14 MCP E2E STDIO JSON-RPC TESTS PASSED (8/8 tools + 5 resources + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');

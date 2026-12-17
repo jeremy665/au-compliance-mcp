@@ -9,6 +9,15 @@ import {
   AU_SECTOR_STUDIES_DEC_2026,
   AU_STATES_BENCHMARK_2026,
 } from './data.js';
+import {
+  evaluateAuAiLaws,
+  LAW_DECISION_USES,
+  LAW_OVERSEAS_MODES,
+  LAW_PHONE_MODES,
+  LAW_SECTORS,
+  LAW_TURNOVER_TIERS,
+  LAW_WORKPLACE_MODES,
+} from './ai-laws-au.js';
 
 const round2 = (n) => Math.round((Number(n || 0) + Number.EPSILON) * 100) / 100;
 
@@ -853,5 +862,49 @@ export function getAuOpenDatasetManifest(args = {}) {
     datasetCount: mapped.length,
     totalFiles: mapped.reduce((n, d) => n + d.files.length, 0),
     datasets: mapped,
+  };
+}
+
+/**
+ * Tool 8: Map active Australian AI laws, Privacy Act ss 6D-6E / APP 1.7-1.9 / APP 8 / Part IIIC,
+ * ACL s 18 / ASIC Act s 12DA, Fair Work consultation, TIA Act call recording, APRA CPS 230,
+ * TGA 10 Nov 2026 CDSS Sch 4 Pt 2 item 2.15 and National AI Centre Essential AI Practices.
+ */
+export function checkAuAiLaws(args = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const checks = [
+    ['turnover_tier', 'turnoverTier', LAW_TURNOVER_TIERS],
+    ['sector', 'sector', LAW_SECTORS],
+    ['ai_decision_use', 'aiDecisionUse', LAW_DECISION_USES],
+    ['phone_recording', 'phoneRecording', LAW_PHONE_MODES],
+    ['overseas_data', 'overseasData', LAW_OVERSEAS_MODES],
+    ['workplace_use', 'workplaceUse', LAW_WORKPLACE_MODES],
+  ];
+  const allowedParams = new Set(checks.map(([param]) => param));
+  for (const key of Object.keys(args)) {
+    if (!allowedParams.has(key)) {
+      throw new Error(`Unknown parameter "${key}". Allowed parameters: ${Array.from(allowedParams).join(', ')}.`);
+    }
+  }
+  const mapped = {};
+  for (const [param, key, dict] of checks) {
+    if (!Object.prototype.hasOwnProperty.call(args, param) || args[param] === undefined) {
+      continue;
+    }
+    const val = args[param];
+    if (typeof val !== 'string') {
+      throw new Error(`Invalid ${param}: expected a string matching one of: ${Object.keys(dict).join(', ')}.`);
+    }
+    if (!Object.prototype.hasOwnProperty.call(dict, val)) {
+      throw new Error(`Invalid ${param} "${val}". Expected one of: ${Object.keys(dict).join(', ')}.`);
+    }
+    mapped[key] = val;
+  }
+  return {
+    sourceUrl: 'https://theaiconsultancy.com.au/ai-laws-australia/',
+    note: 'Operational engineering readiness map verified 17 December 2026; not legal advice. Confirm statutory duties with Australian legal counsel.',
+    ...evaluateAuAiLaws(mapped),
   };
 }

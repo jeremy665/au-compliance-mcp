@@ -53,6 +53,7 @@ You can run every check above deterministically without API keys using the open 
 - **Public zero-auth CORS JSON APIs:**
   - `GET https://theaiconsultancy.com.au/api/v1/abn?abn=96697573989&total_inc_gst=1100`
   - `GET https://theaiconsultancy.com.au/api/v1/app17?entity_type=over_3m&program_role=substantial&significant_effect=yes`
+  - `GET https://theaiconsultancy.com.au/api/v1/ai-laws?turnover_tier=over_threshold&sector=financial_apra&ai_decision_use=solely_automated`
   - `GET https://theaiconsultancy.com.au/api/v1/call-recording?state=NSW`
   - `GET https://theaiconsultancy.com.au/api/v1/benchmarks?sector=finserv`
-- **Documentation & Open Datasets:** https://theaiconsultancy.com.au/mcp-server/ and https://theaiconsultancy.com.au/datasets/
+- **Documentation, AI Laws Mapper & 8 Open Datasets:** https://theaiconsultancy.com.au/mcp-server/, https://theaiconsultancy.com.au/ai-laws-australia/, and https://theaiconsultancy.com.au/datasets/

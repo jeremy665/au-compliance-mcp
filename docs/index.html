@@ -81,14 +81,19 @@
       </div>
       <div class="card">
         <h3>get_au_open_dataset_manifest</h3>
-        <p>Returns canonical static CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 6 open Australian datasets.</p>
+        <p>Returns canonical static CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 8 open Australian datasets.</p>
+      </div>
+      <div class="card">
+        <h3>check_au_ai_laws</h3>
+        <p>Maps active Australian AI laws across 9 regimes (Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL/ASIC Act, Fair Work, APRA CPS 230, TGA 10 Nov CDSS, and Essential AI Practices).</p>
       </div>
     </div>
 
-    <h2>Direct Static Open Datasets (7 Datasets, 14 CSV/JSON Files)</h2>
+    <h2>Direct Static Open Datasets (8 Datasets, 16 CSV/JSON Files)</h2>
     <ul>
-      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (7 Datasets, 14 CSV/JSON Files)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">Hosted Streamable HTTP MCP Endpoint (/api/mcp) &amp; Zero-Auth Public JSON APIs (/api/v1/*)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (8 Datasets, 16 CSV/JSON Files)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">Hosted Streamable HTTP MCP Endpoint (/api/mcp, v1.4.0) &amp; 5 Zero-Auth Public JSON APIs (/api/v1/*)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv" rel="noopener">Day-7 Privacy Act APP 1.7-1.9 One-Week Tracker (.csv, 37 screened AU policies, 17 Dec 2026)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.csv" rel="noopener">Manufacturing, Agribusiness &amp; Food Processing AI Safeguards Benchmark (.csv, 66 AU orgs)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv" rel="noopener">National AI Research Hub Master Table (.csv, 14 studies / 740 readable audits)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.csv" rel="noopener">Privacy Act APP 1.8 Substance &amp; FinServ Human-Review Records (.csv, 88 records)</a></li>
@@ -130,23 +135,16 @@
     </footer>
   
   <section style="margin:24px 0;padding:18px;border:1px solid #d9d6cc;border-radius:8px">
-    <h2>17 December 2026 Australian AI Governance &amp; Pricing Release</h2>
+    <h2>17 December 2026 Australian AI Governance, Open Data &amp; Pricing Release (v1.4.0)</h2>
     <ul>
+      <li><a href="https://theaiconsultancy.com.au/mcp-server/">Free Streamable HTTP MCP Server &amp; Public JSON API (/mcp-server/)</a> - zero-auth read-only Australian compliance endpoint (<code>POST https://theaiconsultancy.com.au/api/mcp</code>, 6 tools + 3 resources) and 5 CORS JSON routes including <code>/api/v1/ai-laws</code>.</li>
       <li><a href="https://theaiconsultancy.com.au/ai-laws-australia/">AI Laws &amp; Regulation in Australia (Dec 2026 Mapper)</a> - Free browser-local statutory mapper covering Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL s 18 / ASIC Act s 12DA, Fair Work consultation, APRA CPS 230, TGA 10 Nov CDSS guidance and Essential AI Practices.</li>
+      <li><a href="https://theaiconsultancy.com.au/workplace-ai-policy-template-australia/">Australian Workplace AI Policy &amp; Decision Register Generator</a> - 100% browser-local editable staff policy (.md/.txt/print), formula-safe AI Decision Register (.csv), and separate draft APP 1.7-1.9 public privacy disclosure.</li>
       <li><a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/#week-1-tracker">Day-7 APP 1.7-1.9 One-Week Tracker (Dataset #8)</a> - Reproducible 17 Dec 2026 audit of 37 screened major Australian privacy policies (84% ADM wording vs 3% explicit APP 1.7 citation) with open <a href="https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv">CSV</a> and <a href="https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json">JSON</a>.</li>
       <li><a href="https://theaiconsultancy.com.au/microsoft-copilot-pricing-australia/">Microsoft 365 Copilot Pricing Australia Calculator</a> - Native AUD seat calculator with ATO half-cent upward 10% GST rounding, SharePoint oversharing flags and Bing web-search DPA boundaries.</li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/">Open Australian AI Datasets Catalog (8 CSV/JSON tables, 16 files, MIT / CC BY 4.0)</a> &amp; <a href="https://theaiconsultancy.com.au/llms-full.txt">Machine-Readable Full Documentation (llms-full.txt)</a>.</li>
     </ul>
   </section>
 </main>
-<section style="margin-top:2rem;padding-top:1rem;border-top:1px solid #d9d2c5">
-<h2>17 December 2026 Australian Governance &amp; Open Data Release</h2>
-<ul>
-  <li><a href="https://theaiconsultancy.com.au/mcp-server/">Free Streamable HTTP MCP Server &amp; Public JSON API (/mcp-server/)</a> - zero-auth read-only Australian compliance endpoint (<code>POST https://theaiconsultancy.com.au/api/mcp</code>) and four CORS JSON routes.</li>
-  <li><a href="https://theaiconsultancy.com.au/workplace-ai-policy-template-australia/">Australian Workplace AI Policy &amp; Decision Register Generator</a> - 100% browser-local editable staff policy (.md/.txt/print), formula-safe AI Decision Register (.csv), and separate draft APP 1.7-1.9 public privacy disclosure.</li>
-  <li><a href="https://theaiconsultancy.com.au/datasets/">Open Australian AI Datasets Catalog (7 CSV/JSON tables, CC BY 4.0)</a> - static SHA-256 verified files covering 740 readable AU organisations, APP 1.8 substance records, 24 ATO GST/ABN fixtures, and ABS 8165.0 business counts.</li>
-  <li><a href="https://theaiconsultancy.com.au/ai-consulting-sydney/">AI Consulting Sydney &amp; NSW Practice</a> - senior Australian workflow engineering, Xero/MYOB/Cin7 ERP integration, and APRA CPS 230 / APP 1.7-1.9 controls.</li>
-  <li><a href="https://theaiconsultancy.com.au/llms-full.txt">Machine-Readable Full Documentation (llms-full.txt)</a></li>
-</ul>
-</section>
 </body>
 </html>

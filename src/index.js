@@ -7,7 +7,14 @@ export {
 } from './data.js';
 
 export {
+  AI_LAWS_VERIFIED_DATE,
+  AU_AI_LAWS_STATIC_TABLE,
+  evaluateAuAiLaws,
+} from './ai-laws-au.js';
+
+export {
   auditApp17AdmClause,
+  checkAuAiLaws,
   estimateAuAiTco,
   getAuOpenDatasetManifest,
   getAuSectorAiBenchmark,
