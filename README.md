@@ -156,3 +156,11 @@ Licensed under the [MIT License](LICENSE). Open datasets are published at [theai
 - [Open Australian AI Datasets Catalog (/datasets/)](https://theaiconsultancy.com.au/datasets/) - 7 static CSV/JSON benchmark datasets with SHA-256 checksums under CC BY 4.0.
 - [AI Consulting Sydney & NSW Practice (/ai-consulting-sydney/)](https://theaiconsultancy.com.au/ai-consulting-sydney/) - senior Australian AI workflow engineering & governance delivery.
 - [Machine-Readable Full Reference (llms-full.txt)](https://theaiconsultancy.com.au/llms-full.txt)
+
+<!-- tac-sprint8-p2-sync-2026-12-17 -->
+## 17 December 2026 Australian AI Governance & Tooling Release
+
+- **[AI Laws & Regulation in Australia (Dec 2026 Mapper)](https://theaiconsultancy.com.au/ai-laws-australia/)**: Free browser-local statutory applicability mapper covering the National AI Plan, Essential AI Practices, Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL s 18 / ASIC Act s 12DA, Fair Work consultation, APRA CPS 230 and TGA 10 Nov 2026 CDSS guidance.
+- **[Day-7 APP 1.7-1.9 One-Week Tracker (Dataset #8)](https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/#week-1-tracker)**: Reproducible 17 December 2026 check of 37 screened major Australian privacy policies (84% ADM wording vs 3% explicit APP 1.7 citation) with open [CSV](https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv) & [JSON](https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json).
+- **[Microsoft 365 Copilot Pricing Australia Calculator](https://theaiconsultancy.com.au/microsoft-copilot-pricing-australia/)**: Native AUD seat cost, ATO half-cent upward 10% GST rounding, SharePoint oversharing and Bing web-search DPA guide.
+- **[Open Datasets Catalog (8 Datasets, 16 CSV/JSON Files)](https://theaiconsultancy.com.au/datasets/)** & **[Zero-Auth AU Compliance MCP Server](https://theaiconsultancy.com.au/mcp-server/)**.
