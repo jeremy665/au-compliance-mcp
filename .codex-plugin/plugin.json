@@ -1,0 +1,48 @@
+{
+  "name": "au-compliance-kit",
+  "version": "1.3.0",
+  "description": "Free MIT Australian Privacy Act APP 1.7-1.9 ADM, APP 8 cross-border, ATO Mod-89 ABN & s 29-70 GST, and 8-state call-recording compliance audit skill with a zero-auth Streamable HTTP MCP server (https://theaiconsultancy.com.au/api/mcp) and offline stdio fallback.",
+  "author": {
+    "name": "The AI Consultancy Australia",
+    "email": "josh@theaiconsultancy.com.au",
+    "url": "https://theaiconsultancy.com.au"
+  },
+  "homepage": "https://theaiconsultancy.com.au/mcp-server/",
+  "repository": "https://github.com/jeremy665/au-compliance-mcp",
+  "license": "MIT",
+  "keywords": [
+    "australia",
+    "privacy-act",
+    "app-1-7",
+    "adm",
+    "abn",
+    "gst",
+    "compliance",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "AU Compliance Kit",
+    "shortDescription": "Australian Privacy Act APP 1.7-1.9, ATO ABN/GST & call-recording compliance tools",
+    "composerIcon": "./assets/icon.svg",
+    "longDescription": "Deterministic Australian engineering compliance skill and zero-auth MCP server from The AI Consultancy Australia. Run ATO weighted Modulus-89 ABN checksums and 10% GST s 29-70/s 29-80 tax invoice checks, evaluate Privacy Act 1988 APP 1.7-1.9 Automated Decision-Making disclosure obligations (commenced 10 December 2026), look up federal Telecommunications (Interception and Access) Act 1979 plus 8-state call-recording consent laws, and query 14 Australian empirical AI studies (740 audited organisations) and 7 static CSV/JSON open datasets. Completely free, read-only, with no sign-in or API key required.",
+    "developerName": "The AI Consultancy Australia",
+    "category": "Security",
+    "capabilities": [
+      "Validate 11-digit Australian Business Numbers (ATO Mod-89) and integer-cents 10% GST thresholds",
+      "Check Privacy Act 1988 APP 1.7-1.9 ADM disclosure triggers and APP 8 cross-border controls",
+      "Look up Australian federal and 8-state call-recording consent laws for AI voice workflows",
+      "Query 14 Australian empirical AI benchmark studies across 740 audited organisations",
+      "Fetch direct SHA-256 verified CSV and JSON links for 7 open Australian datasets"
+    ],
+    "defaultPrompt": [
+      "Check whether our Australian hiring and triage workflow triggers Privacy Act APP 1.7-1.9 ADM disclosures.",
+      "Validate ABN 96 697 573 989 and check the ATO s 29-70 tax invoice threshold for an AUD 1,100 inc-GST bill."
+    ],
+    "brandColor": "#185D53",
+    "privacyPolicyUrl": "https://theaiconsultancy.com.au/privacy/",
+    "termsOfServiceUrl": "https://theaiconsultancy.com.au/terms/",
+    "websiteUrl": "https://theaiconsultancy.com.au/mcp-server/"
+  }
+}
