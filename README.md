@@ -1,5 +1,7 @@
 # au-compliance-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-jeremy665-au-compliance-mcp-9dd243d1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-jeremy665-au-compliance-mcp-9dd243d1)
+
 [![au-compliance-mcp MCP server](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp)
 
 Zero-dependency **Model Context Protocol (MCP)** server (`MIT`, Node.js >= 18) available both as an offline **stdio package** (`npx -y au-compliance-mcp`) and as a zero-auth hosted **Streamable HTTP endpoint** (`https://theaiconsultancy.com.au/api/mcp`) for **Australian business compliance, active AU AI laws mapping (Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, APRA CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO tax invoice validation, Australian call-recording consent rules, 3-year Australian AI automation TCO modelling, official ABS 8165.0 business demography, and December 2026 Australian empirical AI benchmarks (740 readable AU organisations across 14 studies + 8 static CSV/JSON open datasets)**.
