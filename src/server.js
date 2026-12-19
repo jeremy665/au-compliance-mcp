@@ -29,6 +29,7 @@ import {
   lookupAuAdmRegister,
   lookupAuAusTenderAi,
   lookupAuFedGovAi,
+  lookupAuQldDigitalProjects,
   lookupQldGovPayments,
   validateAuAbn,
   validateAuGstInvoice,
@@ -36,7 +37,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.5.0',
+  version: '1.6.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -219,7 +220,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_open_dataset_manifest',
-    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for the embedded offline manifest of open Australian AI & Privacy Act datasets published alongside 12 open datasets at theaiconsultancy.com.au/datasets/.',
+    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for the embedded offline manifest of open Australian AI & Privacy Act datasets published alongside 13 open datasets at theaiconsultancy.com.au/datasets/.',
     annotations: {
       title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
       readOnlyHint: true,
@@ -270,7 +271,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_adm_register',
-    description: 'Search 167 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement: 117 active operational ADM, 11 non-use, 26/117 express AU customer review [21 explicit human], 19/117 AU query, 23/117 internal oversight only, 0/16 super funds express review) for observable ADM disclosures and explicit APP 1.7-1.9 citations. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
+    description: 'Search 167 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement: 117 active operational ADM, 11 non-use, 26/117 express AU customer review [21 explicit human + 5 review-request route], 19/117 AU query [incl. P&N Bank], 23/117 internal oversight only, 0/16 super funds express review; ANU expressly covered by Commonwealth Privacy Act) for observable ADM disclosures and explicit APP 1.7-1.9 citations. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
     annotations: {
       title: 'Query Australian Automated Decision Review Register (167 Orgs)',
       readOnlyHint: true,
@@ -320,7 +321,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_fed_gov_ai',
-    description: 'Search 46 manually verified Australian Commonwealth agency AI Transparency Statements across 13 PGPA portfolio groups (observed 19 Dec 2026 under 12 DTA Standard v2.2 mandatory content, language, publication, and maintenance checks incl. defence_nic scope; 12/46 omit an on-page Accountable Official role title; 24/46 restrict or state no autonomous decision AI; 40,249 words audited verbatim, CC-BY-4.0) by agency, portfolio, public-facing AI flag, Accountable Official status or ADM stance. Read-only proxy for GET /api/v1/gov-ai-transparency.',
+    description: 'Search 46 manually verified Australian Commonwealth agency AI Transparency Statements across 13 PGPA portfolio groups (observed 19 Dec 2026 under 12 DTA Standard v2.2 mandatory content, language, publication, and maintenance checks incl. defence_nic scope; 34 named / 12 not named on-page Accountable Official role titles; 24/46 restrict or state no autonomous decision AI; DTA scorer treats global menu link as optional and defaults absent/null/empty entityScope to unverified; 40,249 words audited verbatim, CC-BY-4.0). Read-only proxy for GET /api/v1/gov-ai-transparency.',
     annotations: {
       title: 'Query Australian Federal Government AI Transparency Register (46 Agencies)',
       readOnlyHint: true,
@@ -346,7 +347,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_austender_ai',
-    description: 'Search 134 audited Commonwealth AI and automation-related contract notices (reviewed from 111,423 AusTender OCDS notices, 1 Jan 2025 to 19 Dec 2026, CC-BY; RMG 423 reported maximum contract values: 113 explicit AI/ML, 15 mixed/adjacent, 4 vendor-inferred, 2 RPA) by agency, supplier, category, supplier group or procurement method. Read-only proxy for GET /api/v1/austender-ai-spend.',
+    description: 'Search 134 audited Commonwealth AI and automation-related contract notices (reviewed from 111,423 AusTender OCDS notices, 1 Jan 2025 to 19 Dec 2026, CC-BY; RMG 423 reported maximum contract values; GRDC prescribed under PGPA Rule s 30; 3 verbatim Anthropic PBC vs 2 ASD Anthropic Team T1; Nous Group in au_large_corp_and_resellers; 59 AU private/specialist [52 firms]; 7/6/4 Copilot split; 12 Appendix A exemptions restored [25 recorded, 35 blank]; +15.95% net / +81.52% amended subset). Read-only proxy for GET /api/v1/austender-ai-spend.',
     annotations: {
       title: 'Query Australian Federal Government AI Contracts (AusTender 2025-2026)',
       readOnlyHint: true,
@@ -370,6 +371,44 @@ export const TOOL_DEFINITIONS = [
           description: 'Optional AI spend category filter.',
         },
         limit: { type: 'integer', minimum: 1, maximum: 150, description: 'Maximum contracts to return (default 25, max 150).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'lookup_au_qld_digital_projects',
+    description: 'Search all 133 named Queensland Government Digital Projects Dashboard initiatives across 21 active departments (15 reporting + 6 nil returns; data.qld.gov.au, 19 CC-BY-4.0, QH CC-BY-3.0-AU, DPI Other Open) with Active (129, A$2.24B) vs Closed (4, A$336.2M) strictly separated, QH blank-cell variance caveat, governance anomalies, and 0/133 explicit AI disclosure audit. Read-only proxy for GET /api/v1/qld-digital-projects.',
+    annotations: {
+      title: 'Query Queensland Government Digital & IT Projects (133 Initiatives)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional search text matching initiative, department, category or forensic note (e.g. ieMR, Smart Ticketing, FRaMES, B2E, Firewall, ReefScan).' },
+        dept: { type: 'string', description: 'Optional department code filter (e.g. QH, DTMR, DE, DJ, DHPW, DPI, QT, QCS, DCSODSFB, DETSI).' },
+        stage: { type: 'string', enum: ['Delivery', 'Initiate', 'Paused', 'Closed'], description: 'Optional initiative stage filter.' },
+        status: { type: 'string', enum: ['G', 'A', 'R'], description: 'Optional traffic-light status filter.' },
+        active_only: { type: 'boolean', description: 'When true, exclude the 4 Closed QH initiatives and return active in-flight projects only (129).' },
+        ai_tier: {
+          type: 'string',
+          enum: ['none', 'division_only', 'workflow_automation', 'adjacent_detection_gpu_cds', 'data_analytics_platform', 'data_or_adjacent'],
+          description: 'Optional AI / automation / data audit tier filter.',
+        },
+        flag: {
+          type: 'string',
+          enum: ['delayed', 'cost_reeval', 'scope_change', 'actual_over_approved', 'actual_zero', 'overdue_snapshot', 'on_hold_narrative', 'data_or_adjacent'],
+          description: 'Optional governance flag filter.',
+        },
+        sort: {
+          type: 'string',
+          enum: ['approved_desc', 'delta_desc', 'delta_pct_desc', 'actual_over_desc', 'spend_ratio_desc', 'commencement_desc', 'name_asc'],
+          description: 'Optional sort order (default approved_desc).',
+        },
+        limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Maximum initiatives to return (default 133, max 200).' },
       },
       additionalProperties: false,
     },
@@ -422,13 +461,19 @@ export const RESOURCE_DEFINITIONS = [
   {
     uri: 'tac://fed-gov-ai/australia-2026',
     name: 'Australian Federal Government AI Transparency Register (46 Agencies, 13 PGPA Portfolios)',
-    description: 'Manual full-text audit of 46 live Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope (12/46 omit on-page Accountable Official role title; CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
+    description: 'Manual full-text audit of 46 live Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope (34 named / 12 not named on-page AO role titles; 24/46 restrict/no autonomous decision AI; CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
     mimeType: 'application/json',
   },
   {
     uri: 'au-compliance://austender-ai-spend',
     name: 'Australian Federal Government AI Contracts Benchmark (AusTender OCDS 2025-2026)',
-    description: 'Audited AusTender OCDS benchmark of 134 AI and automation-related Commonwealth contract notices across 45 agencies (111,423 notices reviewed; RMG 423 reported maximum contract values; CC-BY), proxied from /api/v1/austender-ai-spend.',
+    description: 'Audited AusTender OCDS benchmark of 134 AI and automation-related Commonwealth contract notices across 45 agencies (111,423 notices reviewed; RMG 423 reported maximum contract values; +15.95% net / +81.52% amended subset; CC-BY), proxied from /api/v1/austender-ai-spend.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/qld-digital-projects',
+    name: 'Queensland Government Digital & IT Projects Benchmark (133 Initiatives, 21 Depts)',
+    description: 'Forensic audit of all 21 active Queensland Government departments on data.qld.gov.au (15 reporting 133 initiatives, 6 nil returns; 19 CC-BY-4.0, QH CC-BY-3.0-AU, DPI Other Open). Active (129, A$2.24B) vs Closed (4, A$336.2M) separated; 0/133 explicit AI disclosed; QH blank-cell caveat. Proxied from /api/v1/qld-digital-projects.',
     mimeType: 'application/json',
   },
 ];
@@ -459,6 +504,8 @@ function dispatchTool(name, args) {
       return lookupAuFedGovAi(args);
     case 'lookup_au_austender_ai':
       return lookupAuAusTenderAi(args);
+    case 'lookup_au_qld_digital_projects':
+      return lookupAuQldDigitalProjects(args);
     default:
       return null;
   }
@@ -491,6 +538,14 @@ async function readResourceAsync(uri) {
   }
   if (uri === 'au-compliance://austender-ai-spend') {
     const data = await lookupAuAusTenderAi({ limit: 50 });
+    return {
+      uri,
+      mimeType: 'application/json',
+      text: JSON.stringify(data, null, 2),
+    };
+  }
+  if (uri === 'au-compliance://datasets/qld-digital-projects') {
+    const data = await lookupAuQldDigitalProjects({ limit: 133 });
     return {
       uri,
       mimeType: 'application/json',
@@ -576,7 +631,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories, 12 open datasets), plus live read-only API proxies for the 167-org Automated Decision Review Register (/api/v1/adm-register: 26/117 customer review, 21 explicit human; 19/117 AU query; 23/117 internal oversight only), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments, fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups, 12 DTA Standard v2.2 checks incl. defence_nic scope, 12/46 omitting on-page AO role title), and 134 AusTender AI & automation contract notices (/api/v1/austender-ai-spend, RMG 423 reported maximum contract values).',
+        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories, 13 open datasets), plus live read-only API proxies for the 167-org Automated Decision Review Register (/api/v1/adm-register: 26/117 customer review, 21 explicit human + 5 review-request route; 19/117 AU query incl. P&N Bank; 23/117 internal oversight only; ANU Commonwealth Privacy Act note), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments, August 2025 policy, fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups, 12 DTA Standard v2.2 checks incl. defence_nic scope, 34 named / 12 not named on-page AO role titles, 24/46 restrict/no autonomous decision AI), 134 AusTender AI & automation contract notices (/api/v1/austender-ai-spend, RMG 423 max contract values, GRDC PGPA Rule s 30, 3 verbatim Anthropic PBC vs 2 ASD Anthropic Team T1, 59 AU private/specialist [52 firms], 7/6/4 Copilot split, 12 Appendix A exemptions restored, +15.95% net / +81.52% amended subset), and 133 Queensland Government Digital & IT Projects (/api/v1/qld-digital-projects, 21 active departments, Active 129 A$2.24B vs Closed 4 A$336.2M, 0/133 explicit AI disclosed, QH blank-cell caveat, per-dept licences).',
       },
     };
   }
@@ -669,7 +724,13 @@ export async function handleJsonRpcMessageAsync(msg) {
   if (method === 'tools/call') {
     const toolName = params?.name;
     const toolArgs = params?.arguments && typeof params.arguments === 'object' ? params.arguments : {};
-    if (toolName === 'lookup_au_adm_register' || toolName === 'lookup_qld_gov_payments' || toolName === 'lookup_au_fed_gov_ai' || toolName === 'lookup_au_austender_ai') {
+    if (
+      toolName === 'lookup_au_adm_register'
+      || toolName === 'lookup_qld_gov_payments'
+      || toolName === 'lookup_au_fed_gov_ai'
+      || toolName === 'lookup_au_austender_ai'
+      || toolName === 'lookup_au_qld_digital_projects'
+    ) {
       try {
         const output = await dispatchTool(toolName, toolArgs);
         return {
@@ -696,7 +757,13 @@ export async function handleJsonRpcMessageAsync(msg) {
 
   if (method === 'resources/read') {
     const uri = params?.uri;
-    if (uri === 'tac://adm-register/australia-2026' || uri === 'tac://qld-payments/australia-2026' || uri === 'tac://fed-gov-ai/australia-2026' || uri === 'au-compliance://austender-ai-spend') {
+    if (
+      uri === 'tac://adm-register/australia-2026'
+      || uri === 'tac://qld-payments/australia-2026'
+      || uri === 'tac://fed-gov-ai/australia-2026'
+      || uri === 'au-compliance://austender-ai-spend'
+      || uri === 'au-compliance://datasets/qld-digital-projects'
+    ) {
       try {
         const item = await readResourceAsync(uri);
         return {

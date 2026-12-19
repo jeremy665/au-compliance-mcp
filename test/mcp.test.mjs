@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.5.0.
+// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.6.0.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
-// ping, resources/list, resources/read, tools/list, and calls all 12 tools (with local mock HTTP
-// server for the 4 read-only API proxy tools) asserting exact outputs.
+// ping, resources/list, resources/read, tools/list, and calls all 13 tools (with local mock HTTP
+// server for the 5 read-only API proxy tools) asserting exact outputs.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { AU_REGISTER_SNAPSHOTS_DEC_2026 } from '../src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const binPath = path.resolve(__dirname, '../bin/au-compliance-mcp.js');
@@ -42,6 +43,10 @@ const mockServer = http.createServer((req, res) => {
         nonUseStatedCount: 11,
         customerAuReviewCount: 26,
         customerAuReviewPctOfActiveAdm: 22,
+        customerAuExplicitHumanReviewCount: 21,
+        customerAuReviewWithoutExplicitHumanCount: 5,
+        customerAuQueryCount: 19,
+        internalOversightOnlyCount: 23,
         explicitApp17Count: 3,
         superFundsVerified: 16,
         superFundsWithExpressReview: 0,
@@ -112,10 +117,12 @@ const mockServer = http.createServer((req, res) => {
         agenciesChecked: 168,
         uniqueRecordsVerified: 46,
         portfolioCount: 13,
-        dtaStandardV22Checks: 10,
+        dtaStandardV22Checks: 12,
         totalWordsAcrossVerified: 40249,
         publicFacingAiCount: 6,
-        accountableOfficialNamedCount: 35,
+        accountableOfficialNamedCount: 34,
+        accountableOfficialNotNamedOnPageCount: 12,
+        explicitNoDecisionAiCount: 24,
         mentionsApp17SpecificallyCount: 0,
       },
       matchedCount: records.length,
@@ -144,10 +151,84 @@ const mockServer = http.createServer((req, res) => {
         core_total_latest_aud: 36936807.41,
         core_unique_agencies: 45,
         core_unique_suppliers: 96,
+        core_amendment_expansion_pct: 15.95,
+        core_amended_only_expansion_pct: 81.52,
+        au_private_specialist_contracts: 59,
+        au_private_specialist_firms: 52,
+        limited_tender_reasons_populated: 25,
+        limited_tender_reasons_blank: 35,
+        appendix_a_exemptions_restored: 12,
       },
       matchedCount: contracts.length,
       returnedCount: contracts.length,
       contracts,
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/qld-digital-projects') {
+    const activeOnly = url.searchParams.get('active_only') === 'true';
+    const statusFilter = url.searchParams.get('status');
+    const initiatives = activeOnly && statusFilter === 'R'
+      ? [
+          {
+            id: 'dtmr-smart-ticketing',
+            deptCode: 'DTMR',
+            initiative: 'Smart Ticketing',
+            stage: 'Delivery',
+            isClosed: false,
+            status: 'R',
+            approvedAud: 371100000,
+            aiTier: 'none',
+            licence: 'CC-BY-4.0',
+          },
+        ]
+      : [
+          {
+            id: 'qh-iemr-closed',
+            deptCode: 'QH',
+            initiative: 'ieMR Closed Program',
+            stage: 'Closed',
+            isClosed: true,
+            status: 'G',
+            approvedAud: 331871327,
+            aiTier: 'none',
+            licence: 'CC-BY-3.0-AU',
+          },
+          {
+            id: 'dtmr-smart-ticketing',
+            deptCode: 'DTMR',
+            initiative: 'Smart Ticketing',
+            stage: 'Delivery',
+            isClosed: false,
+            status: 'R',
+            approvedAud: 371100000,
+            aiTier: 'none',
+            licence: 'CC-BY-4.0',
+          },
+        ];
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-qld-gov-digital-projects-2026-12-19',
+      observedDate: '2026-12-19',
+      summary: {
+        departmentsTotal: 21,
+        departmentsReporting: 15,
+        departmentsNilReturn: 6,
+        licenceCounts: { 'CC-BY-4.0': 19, 'CC-BY-3.0-AU': 1, 'Other (Open)': 1 },
+      },
+      activeVsClosed: {
+        combinedAll: { count: 133, approvedAud: 2580708294 },
+        activeInFlight: { count: 129, approvedAud: 2244516506 },
+        closed: { count: 4, approvedAud: 336191788 },
+      },
+      aiDisclosureAudit: {
+        explicitAiCount: 0,
+      },
+      matchedCount: initiatives.length,
+      returnedCount: initiatives.length,
+      initiatives,
     }));
     return;
   }
@@ -217,7 +298,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.5.0');
+  assert.equal(initRes.result.serverInfo.version, '1.6.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -230,12 +311,13 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 9);
+  assert.equal(resList.result.resources.length, 10);
   const resUris = resList.result.resources.map((r) => r.uri);
   assert.ok(resUris.includes('tac://adm-register/australia-2026'));
   assert.ok(resUris.includes('tac://qld-payments/australia-2026'));
   assert.ok(resUris.includes('tac://fed-gov-ai/australia-2026'));
   assert.ok(resUris.includes('au-compliance://austender-ai-spend'));
+  assert.ok(resUris.includes('au-compliance://datasets/qld-digital-projects'));
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
@@ -253,6 +335,10 @@ try {
   assert.equal(admResPayload.summary.activeAdmCount, 117);
   assert.equal(admResPayload.summary.nonUseStatedCount, 11);
   assert.equal(admResPayload.summary.customerAuReviewCount, 26);
+  assert.equal(admResPayload.summary.customerAuExplicitHumanReviewCount, 21);
+  assert.equal(admResPayload.summary.customerAuReviewWithoutExplicitHumanCount, 5);
+  assert.equal(admResPayload.summary.customerAuQueryCount, 19);
+  assert.equal(admResPayload.summary.internalOversightOnlyCount, 23);
   const qldResRead = await rpc('resources/read', { uri: 'tac://qld-payments/australia-2026' });
   const qldResPayload = JSON.parse(qldResRead.result.contents[0].text);
   assert.equal(qldResPayload.scorecard.departmentsVerified, 20);
@@ -262,10 +348,29 @@ try {
   const fedResPayload = JSON.parse(fedResRead.result.contents[0].text);
   assert.equal(fedResPayload.summary.uniqueRecordsVerified, 46);
   assert.equal(fedResPayload.summary.portfolioCount, 13);
-  assert.equal(fedResPayload.summary.dtaStandardV22Checks, 10);
+  assert.equal(fedResPayload.summary.dtaStandardV22Checks, 12);
+  assert.equal(fedResPayload.summary.accountableOfficialNamedCount, 34);
+  assert.equal(fedResPayload.summary.accountableOfficialNotNamedOnPageCount, 12);
+  assert.equal(fedResPayload.summary.explicitNoDecisionAiCount, 24);
   const ausResRead = await rpc('resources/read', { uri: 'au-compliance://austender-ai-spend' });
   const ausResPayload = JSON.parse(ausResRead.result.contents[0].text);
   assert.equal(ausResPayload.headline.core_verified_ai_contracts, 134);
+  assert.equal(ausResPayload.headline.core_amendment_expansion_pct, 15.95);
+  assert.equal(ausResPayload.headline.core_amended_only_expansion_pct, 81.52);
+  assert.equal(ausResPayload.headline.au_private_specialist_contracts, 59);
+  assert.equal(ausResPayload.headline.au_private_specialist_firms, 52);
+  assert.equal(ausResPayload.headline.limited_tender_reasons_populated, 25);
+  assert.equal(ausResPayload.headline.limited_tender_reasons_blank, 35);
+  assert.equal(ausResPayload.headline.appendix_a_exemptions_restored, 12);
+  const qdpResRead = await rpc('resources/read', { uri: 'au-compliance://datasets/qld-digital-projects' });
+  const qdpResPayload = JSON.parse(qdpResRead.result.contents[0].text);
+  assert.equal(qdpResPayload.summary.departmentsTotal, 21);
+  assert.equal(qdpResPayload.activeVsClosed.combinedAll.count, 133);
+  assert.equal(qdpResPayload.activeVsClosed.activeInFlight.count, 129);
+  assert.equal(qdpResPayload.activeVsClosed.activeInFlight.approvedAud, 2244516506);
+  assert.equal(qdpResPayload.activeVsClosed.closed.count, 4);
+  assert.equal(qdpResPayload.activeVsClosed.closed.approvedAud, 336191788);
+  assert.equal(qdpResPayload.aiDisclosureAudit.explicitAiCount, 0);
 
   // 5. tools/list
   const toolsList = await rpc('tools/list', {});
@@ -283,6 +388,7 @@ try {
     'lookup_qld_gov_payments',
     'lookup_au_fed_gov_ai',
     'lookup_au_austender_ai',
+    'lookup_au_qld_digital_projects',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -599,7 +705,77 @@ try {
   });
   assert.equal(ausToolBadLimit.result.isError, true);
 
-  // 18. Graceful error handling on invalid state
+  // 18. Tool 13: lookup_au_qld_digital_projects (proxy forwarding + validation)
+  const qdpToolOk = await rpc('tools/call', {
+    name: 'lookup_au_qld_digital_projects',
+    arguments: { q: 'Smart', dept: 'dtmr', stage: 'Delivery', status: 'r', active_only: true, ai_tier: 'none', flag: 'delayed', sort: 'approved_desc', limit: 25 },
+  });
+  assert.equal(qdpToolOk.result.isError, false);
+  const qdpToolData = JSON.parse(qdpToolOk.result.content[0].text);
+  assert.equal(qdpToolData.ok, true);
+  assert.equal(qdpToolData.summary.departmentsTotal, 21);
+  assert.equal(qdpToolData.activeVsClosed.activeInFlight.count, 129);
+  assert.equal(qdpToolData.activeVsClosed.closed.count, 4);
+  assert.equal(qdpToolData.matchedCount, 1);
+  assert.ok(receivedRequests.some((r) =>
+    r.pathname === '/api/v1/qld-digital-projects'
+    && r.search.includes('dept=DTMR')
+    && r.search.includes('stage=Delivery')
+    && r.search.includes('status=R')
+    && r.search.includes('active_only=true')
+    && r.search.includes('ai_tier=none')
+    && r.search.includes('flag=delayed')
+    && r.search.includes('sort=approved_desc')
+    && r.search.includes('limit=25')
+  ));
+
+  for (const badArgs of [
+    { stage: 'Planning' },
+    { status: 'B' },
+    { active_only: 'yes' },
+    { ai_tier: 'llm' },
+    { flag: 'bogus_flag' },
+    { sort: 'bogus_sort' },
+    { limit: 250 },
+  ]) {
+    const qdpBad = await rpc('tools/call', { name: 'lookup_au_qld_digital_projects', arguments: badArgs });
+    assert.equal(qdpBad.result.isError, true);
+  }
+
+  // 19. Embedded AU_REGISTER_SNAPSHOTS_DEC_2026 parity check (zero em dashes, Astra Max High 1-3 + #13)
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.admRegister.customerAuExplicitHumanReviewCount, 21);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.admRegister.customerAuReviewWithoutExplicitHumanCount, 5);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.admRegister.pnBankReviewRouteTier, 'customer_au_query');
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldGovPayments.policyRatePct, 12.43);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldGovPayments.policyRateLockedIndependentOfFinancingRate, true);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.fedGovAi.accountableOfficialNamedCount, 34);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.fedGovAi.accountableOfficialNotNamedOnPageCount, 12);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.fedGovAi.explicitNoDecisionAiCount, 24);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.fedGovAi.dtaScorerGlobalNavLinkOptional, true);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.fedGovAi.dtaScorerDefaultEntityScope, 'unverified');
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.anthropicVerbatimCount, 3);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.anthropicTeamT1NormalisedCount, 2);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.nousGroupRollup, 'au_large_corp_and_resellers');
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.auPrivateSpecialistContracts, 59);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.auPrivateSpecialistFirms, 52);
+  assert.deepEqual(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.copilotSplit, {
+    total: 17,
+    explicitLicenceOnly: 7,
+    explicitServicesOrTraining: 6,
+    mixedOrAmbiguousScope: 4,
+  });
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.limitedTenderReasonsPopulated, 25);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.limitedTenderReasonsBlank, 35);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.appendixAExemptionsRestored, 12);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.coreAmendmentExpansionPct, 15.95);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.austenderAi.coreAmendedOnlyExpansionPct, 81.52);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.departmentsTotal, 21);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.initiativesTotal, 133);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.activeInFlightCount, 129);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.closedCount, 4);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.explicitAiCount, 0);
+
+  // 20. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
     name: 'get_au_state_ai_benchmark',
     arguments: { state: 'ZZZ' },
@@ -607,7 +783,7 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 18 MCP E2E STDIO JSON-RPC TESTS PASSED (12/12 tools + 9 resources + protocol 2025-03-26)');
+  console.log('ALL 20 MCP E2E STDIO JSON-RPC TESTS PASSED (13/13 tools + 10 resources + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');

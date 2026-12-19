@@ -956,7 +956,7 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'au-compliance-mcp/1.5.0',
+      'User-Agent': 'au-compliance-mcp/1.6.0',
     },
     signal: AbortSignal.timeout(options.timeoutMs || 10000),
   });
@@ -975,7 +975,10 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
 
 /**
  * Tool 9: Read-only proxy for GET /api/v1/adm-register (167 verified AU orgs, 7 sectors, CC-BY-4.0).
- * 128 ADM wording (117 active operational ADM + 11 non-use); 26/117 (22%) express AU customer review (21 explicit human); 19/117 (16%) AU query; 23/117 (20%) internal oversight only.
+ * 128 ADM wording (117 active operational ADM + 11 non-use); 26/117 (22%) express AU customer review
+ * (21 explicit human + 5 review-request route without explicit human word); 19/117 (16%) AU query
+ * (incl. P&N Bank recoded to customer_au_query); 23/117 (20%) internal oversight only.
+ * ANU is expressly covered by the Commonwealth Privacy Act 1988 per OAIC guidance.
  */
 export async function lookupAuAdmRegister(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1053,7 +1056,11 @@ export async function lookupQldGovPayments(args = {}, options = {}) {
 }
 
 /**
- * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope; 12/46 omit on-page Accountable Official role title; CC-BY-4.0).
+ * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency
+ * statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope;
+ * 34 named / 12 not named on-page Accountable Official role titles; 24/46 restrict/state no autonomous
+ * decision AI; DTA scorer keeps website publication mandatory, global menu link optional, and defaults
+ * absent/null/empty entityScope to "unverified"; CC-BY-4.0).
  */
 export async function lookupAuFedGovAi(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1107,7 +1114,13 @@ const AUSTENDER_CATEGORIES = new Set([
 ]);
 
 /**
- * Tool 12: Read-only proxy for GET /api/v1/austender-ai-spend (134 audited AI and automation-related Commonwealth contract notices reviewed from 111,423 AusTender OCDS notices, 1 Jan 2025 to 19 Dec 2026, RMG 423 reported maximum contract values, CC-BY).
+ * Tool 12: Read-only proxy for GET /api/v1/austender-ai-spend (134 audited AI and automation-related
+ * Commonwealth contract notices reviewed from 111,423 AusTender OCDS notices, 1 Jan 2025 to 19 Dec 2026,
+ * RMG 423 reported maximum contract values, CC-BY).
+ * GRDC is prescribed under PGPA Rule 2014 s 30; 3 verbatim Anthropic PBC vs 2 ASD Anthropic Team T1
+ * (analyst-normalised); Nous Group in au_large_corp_and_resellers; 59 AU private/specialist contracts
+ * (52 firms); 7/6/4 Copilot split across 17 notices; 12 Appendix A exemptions restored (25 populated,
+ * 35 blank); +15.95% net / +81.52% amended subset.
  */
 export async function lookupAuAusTenderAi(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1150,4 +1163,116 @@ export async function lookupAuAusTenderAi(args = {}, options = {}) {
     params.limit = parsed;
   }
   return fetchPublicApiJson('/api/v1/austender-ai-spend', params, options);
+}
+
+const QLD_DIGITAL_STAGES = new Set(['Delivery', 'Initiate', 'Paused', 'Closed']);
+const QLD_DIGITAL_STATUSES = new Set(['G', 'A', 'R']);
+const QLD_DIGITAL_AI_TIERS = new Set([
+  'none',
+  'division_only',
+  'workflow_automation',
+  'adjacent_detection_gpu_cds',
+  'data_analytics_platform',
+  'data_or_adjacent',
+]);
+const QLD_DIGITAL_FLAGS = new Set([
+  'delayed',
+  'cost_reeval',
+  'scope_change',
+  'actual_over_approved',
+  'actual_zero',
+  'overdue_snapshot',
+  'on_hold_narrative',
+  'data_or_adjacent',
+]);
+const QLD_DIGITAL_SORTS = new Set([
+  'approved_desc',
+  'delta_desc',
+  'delta_pct_desc',
+  'actual_over_desc',
+  'spend_ratio_desc',
+  'commencement_desc',
+  'name_asc',
+]);
+
+/**
+ * Tool 13: Read-only proxy for GET /api/v1/qld-digital-projects (Dataset #13: 21 active QLD
+ * departments, 15 reporting + 6 nil returns, 133 named initiatives, Active 129 A$2.24B vs Closed 4
+ * A$336.2M, 0/133 explicit AI disclosed, QH blank-cell variance caveat; 19 CC-BY-4.0, QH CC-BY-3.0-AU,
+ * DPI Other (Open)).
+ */
+export async function lookupAuQldDigitalProjects(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowedParams = new Set([
+    'q',
+    'dept',
+    'stage',
+    'status',
+    'active_only',
+    'ai_tier',
+    'flag',
+    'sort',
+    'limit',
+  ]);
+  for (const key of Object.keys(args)) {
+    if (!allowedParams.has(key)) {
+      throw new Error(`Unknown parameter "${key}". Allowed parameters: ${Array.from(allowedParams).join(', ')}.`);
+    }
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.dept !== undefined) {
+    if (typeof args.dept !== 'string') throw new Error('dept must be a string.');
+    if (args.dept.trim()) params.dept = args.dept.trim().toUpperCase();
+  }
+  if (args.stage !== undefined && args.stage !== '') {
+    if (typeof args.stage !== 'string' || !QLD_DIGITAL_STAGES.has(args.stage.trim())) {
+      throw new Error(`Invalid stage "${String(args.stage)}". Expected one of: Delivery, Initiate, Paused, Closed.`);
+    }
+    params.stage = args.stage.trim();
+  }
+  if (args.status !== undefined && args.status !== '') {
+    const normalized = typeof args.status === 'string' ? args.status.trim().toUpperCase() : '';
+    if (!QLD_DIGITAL_STATUSES.has(normalized)) {
+      throw new Error(`Invalid status "${String(args.status)}". Expected one of: G, A, R.`);
+    }
+    params.status = normalized;
+  }
+  if (args.active_only !== undefined) {
+    if (typeof args.active_only !== 'boolean') {
+      throw new Error('active_only must be a boolean (true or false).');
+    }
+    params.active_only = args.active_only ? 'true' : 'false';
+  }
+  if (args.ai_tier !== undefined && args.ai_tier !== '') {
+    if (typeof args.ai_tier !== 'string' || !QLD_DIGITAL_AI_TIERS.has(args.ai_tier.trim())) {
+      throw new Error(`Invalid ai_tier "${String(args.ai_tier)}". Expected one of: ${Array.from(QLD_DIGITAL_AI_TIERS).join(', ')}.`);
+    }
+    params.ai_tier = args.ai_tier.trim();
+  }
+  if (args.flag !== undefined && args.flag !== '') {
+    if (typeof args.flag !== 'string' || !QLD_DIGITAL_FLAGS.has(args.flag.trim())) {
+      throw new Error(`Invalid flag "${String(args.flag)}". Expected one of: ${Array.from(QLD_DIGITAL_FLAGS).join(', ')}.`);
+    }
+    params.flag = args.flag.trim();
+  }
+  if (args.sort !== undefined && args.sort !== '') {
+    if (typeof args.sort !== 'string' || !QLD_DIGITAL_SORTS.has(args.sort.trim())) {
+      throw new Error(`Invalid sort "${String(args.sort)}". Expected one of: ${Array.from(QLD_DIGITAL_SORTS).join(', ')}.`);
+    }
+    params.sort = args.sort.trim();
+  }
+  if (args.limit !== undefined && args.limit !== null && args.limit !== '') {
+    const parsed = Number(args.limit);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 200) {
+      throw new Error('limit must be an integer between 1 and 200.');
+    }
+    params.limit = parsed;
+  }
+  return fetchPublicApiJson('/api/v1/qld-digital-projects', params, options);
 }
