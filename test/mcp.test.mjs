@@ -324,8 +324,18 @@ try {
   assert.equal(absPayload.states.length, 8);
   const manifestRes = await rpc('resources/read', { uri: 'au-compliance://datasets/manifest-dec-2026' });
   const manifestPayload = JSON.parse(manifestRes.result.contents[0].text);
-  assert.equal(manifestPayload.datasets.length, 8);
+  assert.equal(manifestPayload.datasets.length, 13);
+  assert.equal(manifestPayload.releaseDate, '2026-12-19');
   assert.equal(manifestPayload.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
+  for (const id of [
+    'au-automated-decision-register-2026-12-19',
+    'au-qld-gov-sme-payment-benchmark-2026-12-19',
+    'au-fed-gov-ai-transparency-2026-12-19',
+    'au-austender-ai-contracts-2025-2026',
+    'au-qld-gov-digital-projects-2026-12-19',
+  ]) {
+    assert.ok(manifestPayload.datasets.some((d) => d.id === id), `manifest resource missing ${id}`);
+  }
   const lawsRes = await rpc('resources/read', { uri: 'au-compliance://laws/australia-2026' });
   const lawsPayload = JSON.parse(lawsRes.result.contents[0].text);
   assert.equal(lawsPayload.regimes.length, 9);
@@ -560,9 +570,14 @@ try {
   const dsAll = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: {} });
   const dsAllData = JSON.parse(dsAll.result.content[0].text);
   assert.equal(dsAll.result.isError, false);
-  assert.equal(dsAllData.datasetCount, 8);
-  assert.equal(dsAllData.totalFiles, 16);
+  assert.equal(dsAllData.datasetCount, 13);
+  assert.equal(dsAllData.totalFiles, 26);
+  assert.equal(dsAllData.releaseDate, '2026-12-19');
   assert.equal(dsAllData.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
+  assert.ok(dsAllData.datasets.some((d) => d.id === 'au-qld-gov-digital-projects-2026-12-19'));
+  const qdpManifestEntry = dsAllData.datasets.find((d) => d.id === 'au-qld-gov-digital-projects-2026-12-19');
+  assert.equal(qdpManifestEntry.files.length, 2);
+  assert.ok(qdpManifestEntry.files.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.bytes > 0));
 
   const dsWeek1 = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: { datasetId: 'week1' } });
   const dsWeek1Data = JSON.parse(dsWeek1.result.content[0].text);

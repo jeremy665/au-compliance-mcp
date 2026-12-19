@@ -143,231 +143,366 @@ export const AU_ASSETS_INDEX = {
 };
 
 export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
-  schemaVersion: '1.0.0',
-  publisher: 'The AI Consultancy Australia',
-  releaseDate: '2026-12-17',
-  catalogUrl: 'https://theaiconsultancy.com.au/datasets/',
-  manifestUrl: 'https://theaiconsultancy.com.au/datasets/manifest.json',
-  researchHubUrl: 'https://theaiconsultancy.com.au/research/',
-  licenceUrl: 'https://theaiconsultancy.com.au/terms/#open-data-licence',
-  datasets: [
+  "schemaVersion": "1.0.0",
+  "publisher": "The AI Consultancy Australia",
+  "releaseDate": "2026-12-19",
+  "catalogUrl": "https://theaiconsultancy.com.au/datasets/",
+  "manifestUrl": "https://theaiconsultancy.com.au/datasets/manifest.json",
+  "researchHubUrl": "https://theaiconsultancy.com.au/research/",
+  "licenceUrl": "https://theaiconsultancy.com.au/terms/#open-data-licence",
+  "datasets": [
     {
-      id: 'au-national-ai-benchmarks-2026-12-16',
-      stem: 'au-national-ai-benchmarks-2026-12-16',
-      name: 'Australian National AI Research Hub Master Benchmark Table (December 2026)',
-      studyUrl: 'https://theaiconsultancy.com.au/research/',
-      updated: '2026-12-16',
-      licenseLabel: 'MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440) + CC-BY-4.0 (16 Dec APP 1.8 update)',
-      scopeNote: '14 Australian studies + national aggregate row (15 CSV rows).',
-      files: [
+      "id": "au-national-ai-benchmarks-2026-12-16",
+      "stem": "au-national-ai-benchmarks-2026-12-16",
+      "name": "Australian National AI Research Hub Master Benchmark Table (December 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/research/",
+      "updated": "2026-12-16",
+      "licenseLabel": "MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440) + CC-BY-4.0 (16 Dec APP 1.8 update)",
+      "scopeNote": "14 Australian studies + national aggregate row (15 CSV rows).",
+      "files": [
         {
-          filename: 'au-national-ai-benchmarks-2026-12-16.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv',
-          encodingFormat: 'text/csv',
-          rows: 15,
-          bytes: 7033,
-          sha256: '5ca1ae636c1a192f32eb513aacff96e9bffefc33b623cf417708cc7bc8303c84',
+          "filename": "au-national-ai-benchmarks-2026-12-16.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv",
+          "encodingFormat": "text/csv",
+          "rows": 15,
+          "bytes": 7033,
+          "sha256": "5ca1ae636c1a192f32eb513aacff96e9bffefc33b623cf417708cc7bc8303c84"
         },
         {
-          filename: 'au-national-ai-benchmarks-2026-12-16.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.json',
-          encodingFormat: 'application/json',
-          rows: 14,
-          bytes: 15460,
-          sha256: '8a92df46152413265a68b1b388c3f088e541a6a1ae0d966c27c1f83fcf92c339',
-        },
-      ],
+          "filename": "au-national-ai-benchmarks-2026-12-16.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.json",
+          "encodingFormat": "application/json",
+          "rows": 14,
+          "bytes": 15460,
+          "sha256": "8a92df46152413265a68b1b388c3f088e541a6a1ae0d966c27c1f83fcf92c339"
+        }
+      ]
     },
     {
-      id: 'au-app18-policy-records-2026-12-16',
-      stem: 'au-app18-policy-records-2026-12-16',
-      name: 'Australian Privacy Act APP 1.8 Substance & FinServ Human-Review Audit Records (16 December 2026)',
-      studyUrl: 'https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/',
-      updated: '2026-12-16',
-      licenseLabel: 'CC-BY-4.0 (16 December 2026 dual-coder study)',
-      scopeNote: '88 flattened organisation records with explicit cohort, full-policy and overlap columns.',
-      files: [
+      "id": "au-app18-policy-records-2026-12-16",
+      "stem": "au-app18-policy-records-2026-12-16",
+      "name": "Australian Privacy Act APP 1.8 Substance & FinServ Human-Review Audit Records (16 December 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/",
+      "updated": "2026-12-16",
+      "licenseLabel": "CC-BY-4.0 (16 December 2026 dual-coder study)",
+      "scopeNote": "88 flattened organisation records with explicit cohort, full-policy and overlap columns.",
+      "files": [
         {
-          filename: 'au-app18-policy-records-2026-12-16.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.csv',
-          encodingFormat: 'text/csv',
-          rows: 88,
-          bytes: 31128,
-          sha256: 'a22d5aebb1235aeb2119d5ad2529397a686c1602bca6a87a41a62dd7347ab879',
+          "filename": "au-app18-policy-records-2026-12-16.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.csv",
+          "encodingFormat": "text/csv",
+          "rows": 88,
+          "bytes": 31128,
+          "sha256": "a22d5aebb1235aeb2119d5ad2529397a686c1602bca6a87a41a62dd7347ab879"
         },
         {
-          filename: 'au-app18-policy-records-2026-12-16.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.json',
-          encodingFormat: 'application/json',
-          rows: 88,
-          bytes: 98660,
-          sha256: 'c2832d4fcddc30041df8c13540b7490eaee98e9cc408b3e3f5d191e6853ebae2',
-        },
-      ],
+          "filename": "au-app18-policy-records-2026-12-16.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.json",
+          "encodingFormat": "application/json",
+          "rows": 88,
+          "bytes": 98660,
+          "sha256": "c2832d4fcddc30041df8c13540b7490eaee98e9cc408b3e3f5d191e6853ebae2"
+        }
+      ]
     },
     {
-      id: 'au-app18-rubric-2026-12-16',
-      stem: 'au-app18-rubric-2026-12-16',
-      name: 'Australian Privacy Act APP 1.8 Five-Part Substance Rubric Summary (16 December 2026)',
-      studyUrl: 'https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/',
-      updated: '2026-12-16',
-      licenseLabel: 'CC-BY-4.0 (16 December 2026 dual-coder study)',
-      scopeNote: '15 summary rubric metrics across verified full-policy denominators.',
-      files: [
+      "id": "au-app18-rubric-2026-12-16",
+      "stem": "au-app18-rubric-2026-12-16",
+      "name": "Australian Privacy Act APP 1.8 Five-Part Substance Rubric Summary (16 December 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/",
+      "updated": "2026-12-16",
+      "licenseLabel": "CC-BY-4.0 (16 December 2026 dual-coder study)",
+      "scopeNote": "15 summary rubric metrics across verified full-policy denominators.",
+      "files": [
         {
-          filename: 'au-app18-rubric-2026-12-16.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-app18-rubric-2026-12-16.csv',
-          encodingFormat: 'text/csv',
-          rows: 15,
-          bytes: 2668,
-          sha256: '9a87f624d43210c32f491fc9780602a9ca0dd64b4887b5a4694c72602adb8799',
+          "filename": "au-app18-rubric-2026-12-16.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-app18-rubric-2026-12-16.csv",
+          "encodingFormat": "text/csv",
+          "rows": 15,
+          "bytes": 2668,
+          "sha256": "9a87f624d43210c32f491fc9780602a9ca0dd64b4887b5a4694c72602adb8799"
         },
         {
-          filename: 'au-app18-rubric-2026-12-16.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-app18-rubric-2026-12-16.json',
-          encodingFormat: 'application/json',
-          rows: 15,
-          bytes: 4927,
-          sha256: '3d4c82938963a00a1aaf3cbec66ea00787c0034c94eebf50ca2b729df02fc2a2',
-        },
-      ],
+          "filename": "au-app18-rubric-2026-12-16.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-app18-rubric-2026-12-16.json",
+          "encodingFormat": "application/json",
+          "rows": 15,
+          "bytes": 4927,
+          "sha256": "3d4c82938963a00a1aaf3cbec66ea00787c0034c94eebf50ca2b729df02fc2a2"
+        }
+      ]
     },
     {
-      id: 'au-blind-24-invoice-vendor-pack-2026',
-      stem: 'au-blind-24-invoice-vendor-pack-2026',
-      name: 'Blind 24-Invoice Australian ATO GST & Mod-89 ABN Vendor Testing Pack (2026)',
-      studyUrl: 'https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/',
-      updated: '2026-12-16',
-      licenseLabel: 'MIT Open Data (synthetic benchmark fixtures; zero real taxpayer data)',
-      scopeNote: '24 blind synthetic invoice cases (expected answers omitted for impartial vendor grading).',
-      files: [
+      "id": "au-blind-24-invoice-vendor-pack-2026",
+      "stem": "au-blind-24-invoice-vendor-pack-2026",
+      "name": "Blind 24-Invoice Australian ATO GST & Mod-89 ABN Vendor Testing Pack (2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/",
+      "updated": "2026-12-16",
+      "licenseLabel": "MIT Open Data (synthetic benchmark fixtures; zero real taxpayer data)",
+      "scopeNote": "24 blind synthetic invoice cases (expected answers omitted for impartial vendor grading).",
+      "files": [
         {
-          filename: 'au-blind-24-invoice-vendor-pack-2026.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-blind-24-invoice-vendor-pack-2026.csv',
-          encodingFormat: 'text/csv',
-          rows: 24,
-          bytes: 2644,
-          sha256: '8e77256e54cb6fce23f36e285eb06dd3ea661710d90230ccc3017824f2a34818',
+          "filename": "au-blind-24-invoice-vendor-pack-2026.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-blind-24-invoice-vendor-pack-2026.csv",
+          "encodingFormat": "text/csv",
+          "rows": 24,
+          "bytes": 2644,
+          "sha256": "8e77256e54cb6fce23f36e285eb06dd3ea661710d90230ccc3017824f2a34818"
         },
         {
-          filename: 'au-blind-24-invoice-vendor-pack-2026.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-blind-24-invoice-vendor-pack-2026.json',
-          encodingFormat: 'application/json',
-          rows: 24,
-          bytes: 11686,
-          sha256: '2e4d1f8d08955c11df5a21bbf7cfb5e26b04c8bd55792694c16245f60e6dcf06',
-        },
-      ],
+          "filename": "au-blind-24-invoice-vendor-pack-2026.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-blind-24-invoice-vendor-pack-2026.json",
+          "encodingFormat": "application/json",
+          "rows": 24,
+          "bytes": 11686,
+          "sha256": "2e4d1f8d08955c11df5a21bbf7cfb5e26b04c8bd55792694c16245f60e6dcf06"
+        }
+      ]
     },
     {
-      id: 'au-state-business-demography-2026-06',
-      stem: 'au-state-business-demography-2026-06',
-      name: 'Australian State Business Demography (ABS 8165.0 Jun 2026) & Public-Sector AI Frameworks',
-      studyUrl: 'https://theaiconsultancy.com.au/australia-state-ai-adoption-benchmark-2026/',
-      updated: '2026-12-16',
-      licenseLabel: 'MIT Open Data (commentary & framework compilation) + CC-BY-4.0 Australian Bureau of Statistics source figures',
-      scopeNote: '8 Australian states/territories plus explicit Other Territories/unknown national reconciliation.',
-      files: [
+      "id": "au-state-business-demography-2026-06",
+      "stem": "au-state-business-demography-2026-06",
+      "name": "Australian State Business Demography (ABS 8165.0 Jun 2026) & Public-Sector AI Frameworks",
+      "studyUrl": "https://theaiconsultancy.com.au/australia-state-ai-adoption-benchmark-2026/",
+      "updated": "2026-12-16",
+      "licenseLabel": "MIT Open Data (commentary & framework compilation) + CC-BY-4.0 Australian Bureau of Statistics source figures",
+      "scopeNote": "8 Australian states/territories plus explicit Other Territories/unknown national reconciliation.",
+      "files": [
         {
-          filename: 'au-state-business-demography-2026-06.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-state-business-demography-2026-06.csv',
-          encodingFormat: 'text/csv',
-          rows: 10,
-          bytes: 2934,
-          sha256: '3ec17a4862518c527168b16f0070c976a30a780b0b526a783373f5e98a0d4b23',
+          "filename": "au-state-business-demography-2026-06.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-state-business-demography-2026-06.csv",
+          "encodingFormat": "text/csv",
+          "rows": 10,
+          "bytes": 2934,
+          "sha256": "3ec17a4862518c527168b16f0070c976a30a780b0b526a783373f5e98a0d4b23"
         },
         {
-          filename: 'au-state-business-demography-2026-06.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-state-business-demography-2026-06.json',
-          encodingFormat: 'application/json',
-          rows: 8,
-          bytes: 7763,
-          sha256: 'd38669adc4e1ef05f431902466b0eea96975385ea807a3629e13f06479fe8d1c',
-        },
-      ],
+          "filename": "au-state-business-demography-2026-06.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-state-business-demography-2026-06.json",
+          "encodingFormat": "application/json",
+          "rows": 8,
+          "bytes": 7763,
+          "sha256": "d38669adc4e1ef05f431902466b0eea96975385ea807a3629e13f06479fe8d1c"
+        }
+      ]
     },
     {
-      id: 'au-ai-agency-tco-52-study-2026',
-      stem: 'au-ai-agency-tco-52-study-2026',
-      name: 'Australian AI Automation Agency Ownership, Lock-In & Disclosure Benchmark (52 Sites, Dec 2026)',
-      studyUrl: 'https://theaiconsultancy.com.au/ai-automation-agency-tco-lockin-benchmark-australia/',
-      updated: '2026-12-16',
-      licenseLabel: 'MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440)',
-      scopeNote: '3 market segments plus overall aggregate across 52 readable AU agency sites (62 URLs checked).',
-      files: [
+      "id": "au-ai-agency-tco-52-study-2026",
+      "stem": "au-ai-agency-tco-52-study-2026",
+      "name": "Australian AI Automation Agency Ownership, Lock-In & Disclosure Benchmark (52 Sites, Dec 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/ai-automation-agency-tco-lockin-benchmark-australia/",
+      "updated": "2026-12-16",
+      "licenseLabel": "MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440)",
+      "scopeNote": "3 market segments plus overall aggregate across 52 readable AU agency sites (62 URLs checked).",
+      "files": [
         {
-          filename: 'au-ai-agency-tco-52-study-2026.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-ai-agency-tco-52-study-2026.csv',
-          encodingFormat: 'text/csv',
-          rows: 4,
-          bytes: 1012,
-          sha256: '9a6a3b445cfb37b3999b20f8ece8ba69ed5802d27b04d0c88e5a42e792e275e5',
+          "filename": "au-ai-agency-tco-52-study-2026.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-ai-agency-tco-52-study-2026.csv",
+          "encodingFormat": "text/csv",
+          "rows": 4,
+          "bytes": 1012,
+          "sha256": "9a6a3b445cfb37b3999b20f8ece8ba69ed5802d27b04d0c88e5a42e792e275e5"
         },
         {
-          filename: 'au-ai-agency-tco-52-study-2026.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-ai-agency-tco-52-study-2026.json',
-          encodingFormat: 'application/json',
-          rows: 3,
-          bytes: 2506,
-          sha256: '88fdeb13767142647078c928f2278919415747315c92018692efe3c92e260dc7',
-        },
-      ],
+          "filename": "au-ai-agency-tco-52-study-2026.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-ai-agency-tco-52-study-2026.json",
+          "encodingFormat": "application/json",
+          "rows": 3,
+          "bytes": 2506,
+          "sha256": "88fdeb13767142647078c928f2278919415747315c92018692efe3c92e260dc7"
+        }
+      ]
     },
     {
-      id: 'au-manufacturing-agribusiness-ai-66-study-2026',
-      stem: 'au-manufacturing-agribusiness-ai-66-study-2026',
-      name: 'Australian Manufacturing, Agribusiness & Food Processing AI Safeguards Benchmark (66 Sites, Dec 2026)',
-      studyUrl: 'https://theaiconsultancy.com.au/manufacturing-agribusiness-ai-benchmark-australia/',
-      updated: '2026-12-17',
-      licenseLabel: 'MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440)',
-      scopeNote: '3 industry segments plus all-site total across 66 readable AU organisations (110 URLs checked) and 6 named safeguard leaders.',
-      files: [
+      "id": "au-manufacturing-agribusiness-ai-66-study-2026",
+      "stem": "au-manufacturing-agribusiness-ai-66-study-2026",
+      "name": "Australian Manufacturing, Agribusiness & Food Processing AI Safeguards Benchmark (66 Sites, Dec 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/manufacturing-agribusiness-ai-benchmark-australia/",
+      "updated": "2026-12-17",
+      "licenseLabel": "MIT Open Data (14 Dec archive DOI 10.5281/zenodo.25075440)",
+      "scopeNote": "3 industry segments plus all-site total across 66 readable AU organisations (110 URLs checked) and 6 named safeguard leaders.",
+      "files": [
         {
-          filename: 'au-manufacturing-agribusiness-ai-66-study-2026.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.csv',
-          encodingFormat: 'text/csv',
-          rows: 4,
-          bytes: 1608,
-          sha256: 'cf0534036b3af7f90e75e54195b7a1ac792cda12d7eace11d2e172cb5c66f9b1',
+          "filename": "au-manufacturing-agribusiness-ai-66-study-2026.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.csv",
+          "encodingFormat": "text/csv",
+          "rows": 4,
+          "bytes": 1608,
+          "sha256": "cf0534036b3af7f90e75e54195b7a1ac792cda12d7eace11d2e172cb5c66f9b1"
         },
         {
-          filename: 'au-manufacturing-agribusiness-ai-66-study-2026.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.json',
-          encodingFormat: 'application/json',
-          rows: 3,
-          bytes: 6337,
-          sha256: '16d797fa9dd909ea9181b29342cdffad776ace865fa88027cc6c2c75a5e2cb67',
-        },
-      ],
+          "filename": "au-manufacturing-agribusiness-ai-66-study-2026.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.json",
+          "encodingFormat": "application/json",
+          "rows": 3,
+          "bytes": 6337,
+          "sha256": "16d797fa9dd909ea9181b29342cdffad776ace865fa88027cc6c2c75a5e2cb67"
+        }
+      ]
     },
     {
-      id: 'au-app17-week1-tracker-2026-12-17',
-      stem: 'au-app17-week1-tracker-2026-12-17',
-      name: 'Australian Privacy Act APP 1.7-1.9 One-Week Post-Commencement Tracker (17 December 2026, Day 7)',
-      studyUrl: 'https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/',
-      updated: '2026-12-17',
-      licenseLabel: 'CC-BY-4.0 (17 December 2026 Day-7 observational study)',
-      scopeNote: '37 screened HTML privacy pages (36 full inline policies + Bunnings accordion page; 70 URLs checked, 6 summary hubs separated, 27 excluded).',
-      files: [
+      "id": "au-app17-week1-tracker-2026-12-17",
+      "stem": "au-app17-week1-tracker-2026-12-17",
+      "name": "Australian Privacy Act APP 1.7-1.9 One-Week Post-Commencement Tracker (17 December 2026, Day 7)",
+      "studyUrl": "https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/",
+      "updated": "2026-12-18",
+      "licenseLabel": "CC-BY-4.0 (17 December 2026 Day-7 observational study; corrected 18 December 2026)",
+      "scopeNote": "37 screened HTML privacy pages (36 full inline policies + Bunnings accordion page; 70 URLs checked, 6 summary hubs separated, 27 excluded; corrected 18 Dec 2026).",
+      "files": [
         {
-          filename: 'au-app17-week1-tracker-2026-12-17.csv',
-          url: 'https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv',
-          encodingFormat: 'text/csv',
-          rows: 37,
-          bytes: 7541,
-          sha256: '7730544432defe8e4ca11cd3cc73891362137d65721e6b97f495ec1264fe693c',
+          "filename": "au-app17-week1-tracker-2026-12-17.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv",
+          "encodingFormat": "text/csv",
+          "rows": 37,
+          "bytes": 8148,
+          "sha256": "522cf0ec0c4fd62d2f22ed1c0673faa5464ec25a469284d72e922ac9bd06b8a5"
         },
         {
-          filename: 'au-app17-week1-tracker-2026-12-17.json',
-          url: 'https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json',
-          encodingFormat: 'application/json',
-          rows: 37,
-          bytes: 20928,
-          sha256: '2044780c1e65f88e5c255f43c8100f4e9918b55861f02ddf62419807766a5922',
-        },
-      ],
+          "filename": "au-app17-week1-tracker-2026-12-17.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json",
+          "encodingFormat": "application/json",
+          "rows": 37,
+          "bytes": 23637,
+          "sha256": "b66f8e954edf5e0fb44c1ff3fc3221fbb5fc62857e053e88405b3fa7da538788"
+        }
+      ]
     },
-  ],
+    {
+      "id": "au-automated-decision-register-2026-12-19",
+      "stem": "au-automated-decision-register-2026-12-19",
+      "name": "Australian Automated Decision Review Register (167 Verified Organisations, 19 December 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/automated-decision-register-australia/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-4.0 (19 December 2026 observational register; free public reuse with attribution)",
+      "scopeNote": "167 verified major Australian organisations across 7 sectors (370 URLs checked, 203 WAF/404/JS-shell/redirect exclusions documented; 0/16 super funds and 0/11 universities with express AU review).",
+      "files": [
+        {
+          "filename": "au-automated-decision-register-2026-12-19.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-automated-decision-register-2026-12-19.csv",
+          "encodingFormat": "text/csv",
+          "rows": 167,
+          "bytes": 142829,
+          "sha256": "50b6378fdf396c9244cb7560b7845c7358b11c86385e63646b0d89b97a2c6306"
+        },
+        {
+          "filename": "au-automated-decision-register-2026-12-19.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-automated-decision-register-2026-12-19.json",
+          "encodingFormat": "application/json",
+          "rows": 167,
+          "bytes": 245378,
+          "sha256": "ac5e467a4697c220095aefd8694b51983c6d56170dfa7b43fbbe1f7b79eaae49"
+        }
+      ]
+    },
+    {
+      "id": "au-qld-gov-sme-payment-benchmark-2026-12-19",
+      "stem": "au-qld-gov-sme-payment-benchmark-2026-12-19",
+      "name": "Queensland Government On-Time SME Payment Benchmark (20 Active Departments, FY 2024-25 to FY 2026-27 Q1)",
+      "studyUrl": "https://theaiconsultancy.com.au/qld-government-sme-payment-benchmark/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-4.0 (derived from Queensland Government Open Data, data.qld.gov.au)",
+      "scopeNote": "20 active Queensland Government departments across 154 department-quarters (FY 2024-25 to FY 2026-27 Q1; 1 Cloudflare-gated agency excluded transparently) + 7-year 9-department cohort.",
+      "files": [
+        {
+          "filename": "au-qld-gov-sme-payment-benchmark-2026-12-19.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-qld-gov-sme-payment-benchmark-2026-12-19.csv",
+          "encodingFormat": "text/csv",
+          "rows": 20,
+          "bytes": 5754,
+          "sha256": "e864ab17e59e013459ee3a4510b4defb40eb8454ab6aff89821e4e29ca2bcd4d"
+        },
+        {
+          "filename": "au-qld-gov-sme-payment-benchmark-2026-12-19.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-qld-gov-sme-payment-benchmark-2026-12-19.json",
+          "encodingFormat": "application/json",
+          "rows": 20,
+          "bytes": 91725,
+          "sha256": "e39efc2c65f8d172fb68ce9f362f875cfb5256dd15ba400ec9804529a7d22b0c"
+        }
+      ]
+    },
+    {
+      "id": "au-fed-gov-ai-transparency-2026-12-19",
+      "stem": "au-fed-gov-ai-transparency-2026-12-19",
+      "name": "Australian Federal Government AI Transparency Statement Register (46 Verified Agencies, 19 December 2026)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-government-ai-transparency-register/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-4.0 (19 December 2026 observational register; free public reuse with attribution)",
+      "scopeNote": "46 verified Commonwealth agencies across 13 PGPA portfolio groups (168 agencies checked, 122 WAF/403/404/hub exclusions logged honestly; 40,249 words audited verbatim).",
+      "files": [
+        {
+          "filename": "au-fed-gov-ai-transparency-2026-12-19.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-fed-gov-ai-transparency-2026-12-19.csv",
+          "encodingFormat": "text/csv",
+          "rows": 46,
+          "bytes": 37132,
+          "sha256": "552c06b201b758e6f35466d558cbb01ef90f44fe419b6d71735499f8958c3b46"
+        },
+        {
+          "filename": "au-fed-gov-ai-transparency-2026-12-19.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-fed-gov-ai-transparency-2026-12-19.json",
+          "encodingFormat": "application/json",
+          "rows": 46,
+          "bytes": 81398,
+          "sha256": "71ffcb81d8b189f868cf282f728e0094236db9c0f16a70a12ac32669d81ae984"
+        }
+      ]
+    },
+    {
+      "id": "au-austender-ai-contracts-2025-2026",
+      "stem": "au-austender-ai-contracts-2025-2026",
+      "name": "Australian Federal Government AI & Automation Contract Notices Benchmark (AusTender OCDS 2025-2026, 134 Audited Notices)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-government-ai-spend-austender-benchmark/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-3.0-AU (Commonwealth AusTender source) / CC-BY-4.0 (precision audit & classifications)",
+      "scopeNote": "134 audited AI & automation contract notices + 8 mixed bundles + 40 excluded candidates (182 inspected total; RMG 423 maximum contract values, not cash expenditure).",
+      "files": [
+        {
+          "filename": "au-austender-ai-contracts-2025-2026.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-austender-ai-contracts-2025-2026.csv",
+          "encodingFormat": "text/csv",
+          "rows": 134,
+          "bytes": 57749,
+          "sha256": "99132123796ca0248eee60b583d5e3ffa4278a68bafb676cdde677f2ed9ceb0c"
+        },
+        {
+          "filename": "au-austender-ai-contracts-2025-2026.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-austender-ai-contracts-2025-2026.json",
+          "encodingFormat": "application/json",
+          "rows": 134,
+          "bytes": 257630,
+          "sha256": "76d05ca266fb2dc27f8602e7cca2bccdf6eac9dbbc49899ce71bbf6241743023"
+        }
+      ]
+    },
+    {
+      "id": "au-qld-gov-digital-projects-2026-12-19",
+      "stem": "au-qld-gov-digital-projects-2026-12-19",
+      "name": "Queensland Government Digital & IT Projects Benchmark (133 Initiatives, 21 Active Departments)",
+      "studyUrl": "https://theaiconsultancy.com.au/qld-government-digital-it-projects-benchmark/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-4.0 (19 depts & analysis) / CC-BY-3.0-AU (QH) / Other (Open) (DPI)",
+      "scopeNote": "133 verified Queensland Government digital/IT initiatives across 21 active departments (129 active + 4 closed; 6 nil returns; active vs closed and staged funding separated).",
+      "files": [
+        {
+          "filename": "au-qld-gov-digital-projects-2026-12-19.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-qld-gov-digital-projects-2026-12-19.csv",
+          "encodingFormat": "text/csv",
+          "rows": 133,
+          "bytes": 52044,
+          "sha256": "fd3c0630ccf4e0636200e56f49a0dbf6be27e46449c82feda48f167ddb8dbdb8"
+        },
+        {
+          "filename": "au-qld-gov-digital-projects-2026-12-19.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-qld-gov-digital-projects-2026-12-19.json",
+          "encodingFormat": "application/json",
+          "rows": 133,
+          "bytes": 217464,
+          "sha256": "520b65c790035325dc75deb4b4c0100b7f30d138934cfd82c274aec772c04cdb"
+        }
+      ]
+    }
+  ]
 };
 
 export const ABS_NATIONAL_SNAPSHOT_JUN_2026 = {

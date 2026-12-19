@@ -220,7 +220,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_open_dataset_manifest',
-    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0 licence metadata for the embedded offline manifest of open Australian AI & Privacy Act datasets published alongside 13 open datasets at theaiconsultancy.com.au/datasets/.',
+    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0/CC-BY-3.0-AU/Other (Open) licence metadata for the embedded offline manifest of all 13 open Australian AI, Privacy Act & public-sector datasets (26 CSV/JSON files, updated 19 December 2026) at theaiconsultancy.com.au/datasets/.',
     annotations: {
       title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
       readOnlyHint: true,
@@ -401,7 +401,7 @@ export const TOOL_DEFINITIONS = [
         flag: {
           type: 'string',
           enum: ['delayed', 'cost_reeval', 'scope_change', 'actual_over_approved', 'actual_zero', 'overdue_snapshot', 'on_hold_narrative', 'data_or_adjacent'],
-          description: 'Optional governance flag filter.',
+          description: 'Optional governance flag filter (delayed matches historical lifetime Delivery delay event = Y: 63 active / 66 combined, 53/63 active rated Green; distinct from overdue_snapshot = 5 active).',
         },
         sort: {
           type: 'string',
@@ -430,8 +430,8 @@ export const RESOURCE_DEFINITIONS = [
   },
   {
     uri: 'au-compliance://datasets/manifest-dec-2026',
-    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (SHA-256 Verified)',
-    description: 'Canonical manifest of 8 static CSV/JSON datasets (16 files) published under MIT and CC-BY-4.0 at theaiconsultancy.com.au/datasets/.',
+    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (13 Datasets, SHA-256 Verified)',
+    description: 'Canonical manifest of 13 static CSV/JSON datasets (26 files) published under MIT, CC-BY-4.0, CC-BY-3.0-AU and Other (Open) at theaiconsultancy.com.au/datasets/ (updated 19 December 2026).',
     mimeType: 'application/json',
   },
   {
@@ -631,7 +631,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories, 13 open datasets), plus live read-only API proxies for the 167-org Automated Decision Review Register (/api/v1/adm-register: 26/117 customer review, 21 explicit human + 5 review-request route; 19/117 AU query incl. P&N Bank; 23/117 internal oversight only; ANU Commonwealth Privacy Act note), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments, August 2025 policy, fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups, 12 DTA Standard v2.2 checks incl. defence_nic scope, 34 named / 12 not named on-page AO role titles, 24/46 restrict/no autonomous decision AI), 134 AusTender AI & automation contract notices (/api/v1/austender-ai-spend, RMG 423 max contract values, GRDC PGPA Rule s 30, 3 verbatim Anthropic PBC vs 2 ASD Anthropic Team T1, 59 AU private/specialist [52 firms], 7/6/4 Copilot split, 12 Appendix A exemptions restored, +15.95% net / +81.52% amended subset), and 133 Queensland Government Digital & IT Projects (/api/v1/qld-digital-projects, 21 active departments, Active 129 A$2.24B vs Closed 4 A$336.2M, 0/133 explicit AI disclosed, QH blank-cell caveat, per-dept licences).',
+        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Eight core tools run 100% offline with zero outbound network requests: ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories), and the embedded 13-dataset (26-file) open CSV/JSON manifest. Five live register lookup tools and their matching live resources make outbound read-only HTTPS GET requests to theaiconsultancy.com.au/api/v1/* (transmitting supplied query parameters): 167-org Automated Decision Review Register (/api/v1/adm-register: 26/117 customer review, 21 explicit human + 5 review-request route; 19/117 AU query incl. P&N Bank; 23/117 internal oversight only; ANU Commonwealth Privacy Act note), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments, August 2025 policy, fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups, 12 DTA Standard v2.2 checks incl. defence_nic scope, 34 named / 12 not named on-page AO role titles, 24/46 restrict/no autonomous decision AI), 134 AusTender AI & automation contract notices (/api/v1/austender-ai-spend, RMG 423 max contract values, GRDC PGPA Rule s 30, 3 verbatim Anthropic PBC vs 2 ASD Anthropic Team T1, 59 AU private/specialist [52 firms], 7/6/4 Copilot split, 12 Appendix A exemptions restored, +15.95% net / +81.52% amended subset), and 133 Queensland Government Digital & IT Projects (/api/v1/qld-digital-projects, 21 active departments, Active 129 A$2.24B vs Closed 4 A$336.2M, 0/133 explicit AI disclosed, 63 active / 66 combined lifetime delivery-delay event flag [53/63 active Green] distinct from 5 active snapshot-overdue, QH blank-cell caveat, per-dept licences).',
       },
     };
   }
