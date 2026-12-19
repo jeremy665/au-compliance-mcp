@@ -26,13 +26,15 @@ import {
   getAuOpenDatasetManifest,
   getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
+  lookupAuAdmRegister,
+  lookupQldGovPayments,
   validateAuAbn,
   validateAuGstInvoice,
 } from './tools.js';
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.4.0',
+  version: '1.5.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -264,6 +266,56 @@ export const TOOL_DEFINITIONS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'lookup_au_adm_register',
+    description: 'Search 169 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement) for observable ADM disclosures, explicit APP 1.7-1.9 citations, and Australian customer human-review pathways. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
+    annotations: {
+      title: 'Query Australian Automated Decision Review Register (169 Orgs)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional organisation, decision type or keyword search (e.g. Finder, Hostplus, RMIT, Flight Centre).' },
+        sector: { type: 'string', description: 'Optional sector filter (e.g. Superannuation, Banking, Insurance, Education).' },
+        tier: {
+          type: 'string',
+          enum: ['customer_au_review', 'customer_au_query', 'internal_oversight_only', 'overseas_or_conditional', 'none_observed'],
+          description: 'Optional review pathway tier filter.',
+        },
+        explicit_app17: { type: 'boolean', description: 'When true, return only organisations explicitly citing APP 1.7-1.9 by number.' },
+        limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Maximum records to return (default 25, max 200).' },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'lookup_qld_gov_payments',
+    description: 'Query official Queensland Government Open Data (data.qld.gov.au, CC-BY-4.0) across 20 active departments and 815,275 small-business invoices (FY 2024-25 to FY 2026-27 Q1), including late rates, delayed invoice values in AUD, penalty interest paid, and 7-year longitudinal trends. Read-only proxy for GET /api/v1/qld-payments.',
+    annotations: {
+      title: 'Query Queensland Government On-Time SME Payment Benchmark (20 Depts)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional department name search (e.g. Transport, Health, Education, Housing, Treasury, Police, Fire).' },
+        sort: {
+          type: 'string',
+          enum: ['late_value_desc', 'late_rate_desc', 'late_rate_asc', 'mean_days_desc', 'invoices_desc', 'penalty_desc'],
+          description: 'Optional sort order (default late_value_desc).',
+        },
+        include_quarters: { type: 'boolean', description: 'When true, include quarter-by-quarter records for matching departments.' },
+      },
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const RESOURCE_DEFINITIONS = [
@@ -297,6 +349,18 @@ export const RESOURCE_DEFINITIONS = [
     description: 'Canonical links to the National Research Hub (/research/), Open Data Catalog (/datasets/), Assets #1-#14 empirical benchmarks, and Australian buyer calculators.',
     mimeType: 'application/json',
   },
+  {
+    uri: 'tac://adm-register/australia-2026',
+    name: 'Australian Automated Decision Review Register Summary (169 Orgs, 19 Dec 2026)',
+    description: 'Day-9 summary and 7-sector breakdown across 169 verified Australian privacy policies (370 URLs checked, CC-BY-4.0) proxied from /api/v1/adm-register.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'tac://qld-payments/australia-2026',
+    name: 'Queensland Government On-Time SME Payment Benchmark (20 Depts, CC-BY-4.0)',
+    description: 'Consolidated FY 2024-25 to FY 2026-27 Q1 scorecard, 20 active departments and 7-year longitudinal cohort derived from data.qld.gov.au, proxied from /api/v1/qld-payments.',
+    mimeType: 'application/json',
+  },
 ];
 
 function dispatchTool(name, args) {
@@ -317,9 +381,33 @@ function dispatchTool(name, args) {
       return getAuOpenDatasetManifest(args);
     case 'check_au_ai_laws':
       return checkAuAiLaws(args);
+    case 'lookup_au_adm_register':
+      return lookupAuAdmRegister(args);
+    case 'lookup_qld_gov_payments':
+      return lookupQldGovPayments(args);
     default:
       return null;
   }
+}
+
+async function readResourceAsync(uri) {
+  if (uri === 'tac://adm-register/australia-2026') {
+    const data = await lookupAuAdmRegister({ limit: 50 });
+    return {
+      uri,
+      mimeType: 'application/json',
+      text: JSON.stringify(data, null, 2),
+    };
+  }
+  if (uri === 'tac://qld-payments/australia-2026') {
+    const data = await lookupQldGovPayments({ include_quarters: false });
+    return {
+      uri,
+      mimeType: 'application/json',
+      text: JSON.stringify(data, null, 2),
+    };
+  }
+  return readResource(uri);
 }
 
 function readResource(uri) {
@@ -398,7 +486,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks.',
+        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks, plus live read-only API proxies for the 169-org Automated Decision Review Register (/api/v1/adm-register) and 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments).',
       },
     };
   }
@@ -482,8 +570,66 @@ export function handleJsonRpcMessage(msg) {
   };
 }
 
+export async function handleJsonRpcMessageAsync(msg) {
+  if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
+    return handleJsonRpcMessage(msg);
+  }
+  const { id, method, params = {} } = msg;
+
+  if (method === 'tools/call') {
+    const toolName = params?.name;
+    const toolArgs = params?.arguments && typeof params.arguments === 'object' ? params.arguments : {};
+    if (toolName === 'lookup_au_adm_register' || toolName === 'lookup_qld_gov_payments') {
+      try {
+        const output = await dispatchTool(toolName, toolArgs);
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: JSON.stringify(output, null, 2) }],
+            structuredContent: output,
+            isError: false,
+          },
+        };
+      } catch (err) {
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            content: [{ type: 'text', text: JSON.stringify({ error: err.message }, null, 2) }],
+            isError: true,
+          },
+        };
+      }
+    }
+  }
+
+  if (method === 'resources/read') {
+    const uri = params?.uri;
+    if (uri === 'tac://adm-register/australia-2026' || uri === 'tac://qld-payments/australia-2026') {
+      try {
+        const item = await readResourceAsync(uri);
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: { contents: [item] },
+        };
+      } catch (err) {
+        return {
+          jsonrpc: '2.0',
+          id,
+          error: { code: -32603, message: `Failed to fetch resource ${uri}: ${err.message}` },
+        };
+      }
+    }
+  }
+
+  return handleJsonRpcMessage(msg);
+}
+
 export function startStdioServer(input = process.stdin, output = process.stdout) {
   let buffer = '';
+  let chain = Promise.resolve();
   input.setEncoding('utf8');
 
   const writeResponse = (resp) => {
@@ -505,8 +651,16 @@ export function startStdioServer(input = process.stdin, output = process.stdout)
       });
       return;
     }
-    const resp = handleJsonRpcMessage(parsed);
-    writeResponse(resp);
+    chain = chain
+      .then(() => handleJsonRpcMessageAsync(parsed))
+      .then((resp) => writeResponse(resp))
+      .catch((err) => {
+        writeResponse({
+          jsonrpc: '2.0',
+          id: parsed && parsed.id !== undefined ? parsed.id : null,
+          error: { code: -32603, message: err?.message || 'Internal error' },
+        });
+      });
   };
 
   input.on('data', (chunk) => {

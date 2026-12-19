@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server (v1.3.0)</title>
-  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio &amp; hosted Streamable HTTP server for ATO Mod-89 ABN &amp; GST validation, Privacy Act APP 1.7-1.9 ADM auditing, AU call-recording laws, and 14 Dec 2026 Australian AI benchmarks (740 organisations + 7 CSV/JSON open datasets).">
+  <title>au-compliance-mcp | Zero-Dependency Australian Compliance MCP Server (v1.5.0)</title>
+  <meta name="description" content="Zero-dependency MIT Model Context Protocol (MCP) stdio &amp; hosted Streamable HTTP server for ATO Mod-89 ABN &amp; GST validation, Privacy Act APP 1.7-1.9 ADM Register (169 orgs), QLD Gov SME Payment Benchmark (20 depts), AU AI laws, and 10 CSV/JSON open datasets.">
   <link rel="canonical" href="https://jeremy665.github.io/au-compliance-mcp/">
   <style>
     :root { --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --accent: #1d4ed8; --border: #e2e8f0; }
@@ -34,13 +34,13 @@
         <span class="badge">MCP JSON-RPC 2.0</span>
         <span class="badge">ZERO DEPENDENCIES</span>
         <span class="badge">MIT LICENSE</span>
-        <span class="badge">v1.3.0</span>
+        <span class="badge">v1.5.0</span>
         <span class="badge">HOSTED HTTP + STDIO</span>
         <span class="badge">GLAMA RATED A</span>
       </div>
       <h1>au-compliance-mcp</h1>
-      <p>Zero-dependency Node.js Model Context Protocol (MCP) server (offline stdio + hosted Streamable HTTP at <code>https://theaiconsultancy.com.au/api/mcp</code>) giving Claude Desktop, Claude Code, Cursor, VS Code, Raycast, and AI agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, state call-recording consent laws, 3-year Australian AI TCO modelling, ABS 8165.0 state counts, December 2026 empirical benchmarks across 740 Australian organisations, and 7 SHA-256 verified CSV/JSON open datasets.</p>
-      <p>Published by <a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia</a> | <a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">MCP Server &amp; Public JSON API Docs</a> | <a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Open Data Catalog (7 CSV/JSON Datasets)</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" rel="noopener">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" rel="noopener">npm Package</a></p>
+      <p>Zero-dependency Node.js Model Context Protocol (MCP) server (stdio + hosted Streamable HTTP at <code>https://theaiconsultancy.com.au/api/mcp</code>) giving Claude Desktop, Claude Code, Cursor, VS Code, Raycast, and AI agents deterministic Australian ATO ABN/GST checks, Privacy Act APP 1.7-1.9 ADM policy auditing, the 169-org Australian Automated Decision Review Register, the 20-department Queensland Government SME Payment Benchmark, state call-recording consent laws, 3-year Australian AI TCO modelling, ABS 8165.0 state counts, December 2026 empirical benchmarks across 740 Australian organisations, and 10 open CSV/JSON datasets.</p>
+      <p>Published by <a href="https://theaiconsultancy.com.au/" rel="noopener">The AI Consultancy Australia</a> | <a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">MCP Server &amp; Public JSON API Docs</a> | <a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Open Data Catalog (10 CSV/JSON Datasets)</a> | <a href="https://github.com/jeremy665/au-compliance-mcp" rel="noopener">GitHub Repository</a> | <a href="https://www.npmjs.com/package/au-compliance-mcp" rel="noopener">npm Package</a></p>
     </header>
 
     <h2>Install in Claude Desktop / Cursor / Windsurf</h2>
@@ -53,7 +53,7 @@
   }
 }</code></pre>
 
-    <h2>7 Deterministic Australian Compliance &amp; Benchmark Tools</h2>
+    <h2>10 Deterministic Australian Compliance &amp; Benchmark Tools</h2>
     <div class="grid">
       <div class="card">
         <h3>validate_au_abn</h3>
@@ -87,12 +87,22 @@
         <h3>check_au_ai_laws</h3>
         <p>Maps active Australian AI laws across 9 regimes (Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL/ASIC Act, Fair Work, APRA CPS 230, TGA 10 Nov CDSS, and Essential AI Practices).</p>
       </div>
+      <div class="card">
+        <h3>lookup_au_adm_register</h3>
+        <p>Read-only proxy for <code>GET /api/v1/adm-register</code> across 169 manually verified AU privacy policies and 7 sectors (CC-BY-4.0, 19 Dec 2026).</p>
+      </div>
+      <div class="card">
+        <h3>lookup_qld_gov_payments</h3>
+        <p>Read-only proxy for <code>GET /api/v1/qld-payments</code> covering 20 active QLD Government departments and 815,275 SME invoices (data.qld.gov.au, CC-BY-4.0).</p>
+      </div>
     </div>
 
-    <h2>Direct Static Open Datasets (8 Datasets, 16 CSV/JSON Files)</h2>
+    <h2>Direct Static Open Datasets (10 Datasets, 20 CSV/JSON Files)</h2>
     <ul>
-      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (8 Datasets, 16 CSV/JSON Files)</a></li>
-      <li><a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">Hosted Streamable HTTP MCP Endpoint (/api/mcp, v1.4.0) &amp; 5 Zero-Auth Public JSON APIs (/api/v1/*)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/" rel="noopener">Australian Open Data Catalog &amp; SHA-256 Manifest (10 Datasets, 20 CSV/JSON Files)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/mcp-server/" rel="noopener">Hosted Streamable HTTP MCP Endpoint (/api/mcp, v1.5.0) &amp; 7 Zero-Auth Public JSON APIs (/api/v1/*)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/automated-decision-register-australia/" rel="noopener">Australian Automated Decision Review Register (169 Orgs, 7 Sectors, 19 Dec 2026)</a></li>
+      <li><a href="https://theaiconsultancy.com.au/qld-government-sme-payment-benchmark/" rel="noopener">Queensland Government On-Time SME Payment Benchmark (20 Depts, 815,275 Invoices)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv" rel="noopener">Day-7 Privacy Act APP 1.7-1.9 One-Week Tracker (.csv, 37 screened AU policies, 17 Dec 2026)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-manufacturing-agribusiness-ai-66-study-2026.csv" rel="noopener">Manufacturing, Agribusiness &amp; Food Processing AI Safeguards Benchmark (.csv, 66 AU orgs)</a></li>
       <li><a href="https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv" rel="noopener">National AI Research Hub Master Table (.csv, 14 studies / 740 readable audits)</a></li>
@@ -135,14 +145,12 @@
     </footer>
   
   <section style="margin:24px 0;padding:18px;border:1px solid #d9d6cc;border-radius:8px">
-    <h2>17 December 2026 Australian AI Governance, Open Data &amp; Pricing Release (v1.4.0)</h2>
+    <h2>19 December 2026 Release (v1.5.0)</h2>
     <ul>
-      <li><a href="https://theaiconsultancy.com.au/mcp-server/">Free Streamable HTTP MCP Server &amp; Public JSON API (/mcp-server/)</a> - zero-auth read-only Australian compliance endpoint (<code>POST https://theaiconsultancy.com.au/api/mcp</code>, 6 tools + 3 resources) and 5 CORS JSON routes including <code>/api/v1/ai-laws</code>.</li>
-      <li><a href="https://theaiconsultancy.com.au/ai-laws-australia/">AI Laws &amp; Regulation in Australia (Dec 2026 Mapper)</a> - Free browser-local statutory mapper covering Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL s 18 / ASIC Act s 12DA, Fair Work consultation, APRA CPS 230, TGA 10 Nov CDSS guidance and Essential AI Practices.</li>
-      <li><a href="https://theaiconsultancy.com.au/workplace-ai-policy-template-australia/">Australian Workplace AI Policy &amp; Decision Register Generator</a> - 100% browser-local editable staff policy (.md/.txt/print), formula-safe AI Decision Register (.csv), and separate draft APP 1.7-1.9 public privacy disclosure.</li>
-      <li><a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/#week-1-tracker">Day-7 APP 1.7-1.9 One-Week Tracker (Dataset #8)</a> - Reproducible 17 Dec 2026 audit of 37 screened major Australian privacy policies (84% ADM wording vs 3% explicit APP 1.7 citation) with open <a href="https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv">CSV</a> and <a href="https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json">JSON</a>.</li>
-      <li><a href="https://theaiconsultancy.com.au/microsoft-copilot-pricing-australia/">Microsoft 365 Copilot Pricing Australia Calculator</a> - Native AUD seat calculator with ATO half-cent upward 10% GST rounding, SharePoint oversharing flags and Bing web-search DPA boundaries.</li>
-      <li><a href="https://theaiconsultancy.com.au/datasets/">Open Australian AI Datasets Catalog (8 CSV/JSON tables, 16 files, MIT / CC BY 4.0)</a> &amp; <a href="https://theaiconsultancy.com.au/llms-full.txt">Machine-Readable Full Documentation (llms-full.txt)</a>.</li>
+      <li><a href="https://theaiconsultancy.com.au/automated-decision-register-australia/">Australian Automated Decision Review Register (169 Orgs, 7 Sectors, CC-BY-4.0)</a> - Day-9 check exposed via <code>lookup_au_adm_register</code>, <code>GET /api/v1/adm-register</code>, and <code>tac://adm-register/australia-2026</code>. Only 3/169 cite APP 1.7-1.9; 0/16 super funds express human review; 0/11 universities state external human review.</li>
+      <li><a href="https://theaiconsultancy.com.au/qld-government-sme-payment-benchmark/">Queensland Government On-Time SME Payment Benchmark (20 Depts, CC-BY-4.0)</a> - 815,275 SME invoices (FY 2024-25 to FY 2026-27 Q1) from data.qld.gov.au exposed via <code>lookup_qld_gov_payments</code>, <code>GET /api/v1/qld-payments</code>, and <code>tac://qld-payments/australia-2026</code>. A$648.56M late (11.89%), A$11,129.64 penalty interest (26 claims; 14/20 paid $0).</li>
+      <li><a href="https://theaiconsultancy.com.au/mcp-server/">Hosted Streamable HTTP MCP Endpoint (/api/mcp, 8 tools + 5 resources) &amp; 7 Public JSON APIs (/api/v1/*)</a>.</li>
+      <li><a href="https://theaiconsultancy.com.au/datasets/">Open Australian AI Datasets Catalog (10 CSV/JSON tables, 20 files, MIT / CC BY 4.0)</a> &amp; <a href="https://theaiconsultancy.com.au/llms-full.txt">Machine-Readable Full Documentation (llms-full.txt)</a>.</li>
     </ul>
   </section>
 </main>

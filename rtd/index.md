@@ -1,6 +1,6 @@
-# au-compliance-mcp (v1.4.0, MIT)
+# au-compliance-mcp (v1.5.0, MIT)
 
-Zero-dependency **Model Context Protocol (MCP)** server available both as an offline stdio package (`npx -y au-compliance-mcp`) and as a zero-auth hosted Streamable HTTP endpoint (`https://theaiconsultancy.com.au/api/mcp`), backed by 740 audited Australian organisations across 14 empirical studies and 8 static CSV/JSON open datasets, published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
+Zero-dependency **Model Context Protocol (MCP)** server available both as a stdio package (`npx -y au-compliance-mcp`) and as a zero-auth hosted Streamable HTTP endpoint (`https://theaiconsultancy.com.au/api/mcp`), backed by 740 audited Australian organisations across 14 empirical studies, the 169-org Automated Decision Review Register, the 20-department QLD Government SME Payment Benchmark, and 10 static CSV/JSON open datasets, published by [The AI Consultancy Australia](https://theaiconsultancy.com.au/).
 
 - Full MCP Server, Public JSON API (`/api/v1/*`) & Browser Playground: [theaiconsultancy.com.au/mcp-server/](https://theaiconsultancy.com.au/mcp-server/)
 - Extended LLM Reference (`llms-full.txt`): [theaiconsultancy.com.au/llms-full.txt](https://theaiconsultancy.com.au/llms-full.txt)
@@ -20,7 +20,7 @@ Add to Claude Desktop, Cursor, or Windsurf:
 }
 ```
 
-## Eight Built-In Australian Tools
+## Ten Built-In Australian Tools
 
 1. `validate_au_abn`: Official ATO weighted Modulus-89 11-digit ABN checksum validator with formatted output and OCR / 47% No-ABN PAYG withholding diagnostics.
 2. `validate_au_gst_invoice`: ATO GST Act 1999 s 29-70 tax invoice validator and line-level mixed taxable / GST-free / input-taxed / import-GST checker catching naive `Total / 11` overclaim errors.
@@ -29,7 +29,9 @@ Add to Claude Desktop, Cursor, or Windsurf:
 5. `estimate_au_ai_tco`: 3-year Australian AI automation TCO and vendor lock-in estimator comparing rented Zapier, Make, n8n, or GoHighLevel retainers against client-owned Australian cloud code.
 6. `get_au_state_ai_benchmark`: Jurisdiction-level ABS 8165.0 June 2026 active business counts (`2,814,778` firms), YoY growth %, 4-year survival %, and state public-sector AI governance links (`NSW`, `VIC`, `QLD`, `WA`, `SA`, `TAS`, `ACT`, `NT`, `ALL`).
 7. `get_au_sector_ai_benchmark`: Industry-vertical empirical studies across 13 Australian sectors (740 readable organisations from 1,034 checked URLs), including APRA CPS 230 financial services and manufacturing.
-8. `get_au_open_dataset_manifest`: Returns canonical CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for all 8 static Australian open datasets.
+8. `get_au_open_dataset_manifest`: Returns canonical CSV/JSON download URLs, row counts, byte sizes, MIT/CC-BY-4.0 licences, and SHA-256 checksums for the offline manifest of static Australian open datasets.
+9. `lookup_au_adm_register`: Read-only proxy for `GET /api/v1/adm-register` covering 169 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, CC-BY-4.0). Also exposed as MCP resource `tac://adm-register/australia-2026`.
+10. `lookup_qld_gov_payments`: Read-only proxy for `GET /api/v1/qld-payments` covering 20 active Queensland Government departments and 815,275 small-business invoices from `data.qld.gov.au` (CC-BY-4.0). Also exposed as MCP resource `tac://qld-payments/australia-2026`.
 
 ## Static Open Datasets, Public APIs & Interactive Buyer Calculators
 
@@ -66,12 +68,10 @@ Add to Claude Desktop, Cursor, or Windsurf:
 - GitHub Repository: [github.com/jeremy665/au-compliance-mcp](https://github.com/jeremy665/au-compliance-mcp)
 - Open Australian Benchmark Archive (CERN Zenodo Concept DOI): [doi.org/10.5281/zenodo.25075440](https://doi.org/10.5281/zenodo.25075440)
 
-## 18 December 2026 Australian AI Governance, Open Data & Pricing Release (v1.4.0)
+## 19 December 2026 Release (v1.5.0)
 
-- [Free Streamable HTTP MCP Server & Public JSON API (/mcp-server/)](https://theaiconsultancy.com.au/mcp-server/) - zero-auth read-only Australian compliance endpoint (`POST https://theaiconsultancy.com.au/api/mcp`, 6 tools + 3 resources) and 5 public `/api/v1/*` CORS JSON routes including `/api/v1/ai-laws`.
-- [AI Laws & Regulation in Australia (Dec 2026 Mapper)](https://theaiconsultancy.com.au/ai-laws-australia/): Free browser-local statutory applicability mapper covering Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL s 18 / ASIC Act s 12DA, Fair Work consultation, APRA CPS 230, TGA 10 Nov CDSS guidance and Essential AI Practices.
-- [Australian Workplace AI Policy & Decision Register Generator (/workplace-ai-policy-template-australia/)](https://theaiconsultancy.com.au/workplace-ai-policy-template-australia/) - browser-local editable policy (.md/.txt/print), formula-safe AI Decision Register (.csv), and separate APP 1.7-1.9 public disclosure draft.
-- [Day-7 APP 1.7-1.9 One-Week Tracker (Dataset #8)](https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/#week-1-tracker): Reproducible 17 December 2026 check of 37 screened major Australian privacy policies (84% ADM wording, 5% [2/37] explicit APP 1.7-1.9 citation, 19% [6/31] AU customer review routes, 39% [12/31] broad review/oversight; corrected 18 Dec 2026) with open [CSV](https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.csv) and [JSON](https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json).
-- [Microsoft 365 Copilot Pricing Australia Calculator](https://theaiconsultancy.com.au/microsoft-copilot-pricing-australia/): Native AUD seat cost, ATO half-cent upward 10% GST rounding, SharePoint oversharing and Bing web-search DPA guide.
-- [Open Australian AI Datasets Catalog (/datasets/)](https://theaiconsultancy.com.au/datasets/) - 8 static CSV/JSON benchmark datasets (16 files) with SHA-256 checksums under MIT / CC BY 4.0.
+- [Australian Automated Decision Review Register (/automated-decision-register-australia/)](https://theaiconsultancy.com.au/automated-decision-register-australia/): Day-9 check of 169 manually verified Australian privacy policies across 7 sectors (370 URLs checked, CC-BY-4.0), exposed via `lookup_au_adm_register`, `GET /api/v1/adm-register`, and `tac://adm-register/australia-2026`. Only 3 of 169 cite APP 1.7-1.9 by number; 0 of 16 super funds express a human-review route; 0 of 11 universities state an external human-review route. Privacy Act APP 1.7-1.9 imposes conditional transparency duties (APP 1.8) and does not create a standalone human-review right.
+- [Queensland Government On-Time SME Payment Benchmark (/qld-government-sme-payment-benchmark/)](https://theaiconsultancy.com.au/qld-government-sme-payment-benchmark/): Official `data.qld.gov.au` open-data synthesis (CC-BY-4.0) across 20 active departments and 815,275 small-business invoices (FY 2024-25 to FY 2026-27 Q1), exposed via `lookup_qld_gov_payments`, `GET /api/v1/qld-payments`, and `tac://qld-payments/australia-2026`. A$648.56M paid late (11.89%), yet only A$11,129.64 penalty interest across 26 claims (14 of 20 departments paid $0).
+- [Free Streamable HTTP MCP Server & Public JSON API (/mcp-server/)](https://theaiconsultancy.com.au/mcp-server/) - 8 hosted MCP tools + 5 `tac://` resources (`POST https://theaiconsultancy.com.au/api/mcp`) and 7 zero-auth `/api/v1/*` CORS JSON routes.
+- [Open Australian AI Datasets Catalog (/datasets/)](https://theaiconsultancy.com.au/datasets/) - 10 static CSV/JSON benchmark datasets (20 files) with SHA-256 checksums under MIT / CC BY 4.0.
 - [Machine-Readable Full Reference (llms-full.txt)](https://theaiconsultancy.com.au/llms-full.txt)

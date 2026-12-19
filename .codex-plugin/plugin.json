@@ -1,7 +1,7 @@
 {
   "name": "au-compliance-kit",
-  "version": "1.4.0",
-  "description": "Free MIT Australian Privacy Act APP 1.7-1.9 ADM, APP 8 cross-border, active AU AI laws (CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST, and 8-state call-recording compliance audit skill with a zero-auth Streamable HTTP MCP server (https://theaiconsultancy.com.au/api/mcp) and offline stdio fallback.",
+  "version": "1.5.0",
+  "description": "Free MIT Australian Privacy Act APP 1.7-1.9 ADM, 169-org ADM Review Register, QLD Government SME Payment Benchmark, APP 8 cross-border, active AU AI laws (CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST, and 8-state call-recording compliance audit skill with a zero-auth Streamable HTTP MCP server (https://theaiconsultancy.com.au/api/mcp) and stdio package.",
   "author": {
     "name": "The AI Consultancy Australia",
     "email": "josh@theaiconsultancy.com.au",

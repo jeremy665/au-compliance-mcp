@@ -19,6 +19,8 @@ export {
   getAuOpenDatasetManifest,
   getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
+  lookupAuAdmRegister,
+  lookupQldGovPayments,
   normalizeAuInvoiceNumber,
   validateAuAbn,
   validateAuGstInvoice,
@@ -26,6 +28,7 @@ export {
 
 export {
   handleJsonRpcMessage,
+  handleJsonRpcMessageAsync,
   RESOURCE_DEFINITIONS,
   SERVER_INFO,
   startStdioServer,

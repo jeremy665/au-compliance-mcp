@@ -403,7 +403,7 @@ export function evaluateAuAiLaws(raw = {}) {
     });
   }
 
-  // 4. Fair Work, Industrial Instruments & State Workplace Surveillance (conditional applicability check — never auto-mandatory on recruitment alone)
+  // 4. Fair Work, Industrial Instruments & State Workplace Surveillance (conditional applicability check; never auto-mandatory on recruitment alone)
   if (workplaceUse === 'rostering_monitoring' || aiDecisionUse === 'assisting_decisions' || aiDecisionUse === 'solely_automated') {
     obligations.push({
       id: 'fair_work',
@@ -450,7 +450,7 @@ export function evaluateAuAiLaws(raw = {}) {
     });
   }
 
-  // 7. TGA SaMD & CDSS Exemption (10 Nov 2026 guidance — Schedule 4 Part 2 item 2.15)
+  // 7. TGA SaMD & CDSS Exemption (10 Nov 2026 guidance; Schedule 4 Part 2 item 2.15)
   if (sector === 'healthcare_ndis' || workplaceUse === 'clinical_scribe_cdss') {
     obligations.push({
       id: 'tga_samd',
@@ -462,7 +462,7 @@ export function evaluateAuAiLaws(raw = {}) {
     });
   }
 
-  // 8. Education / Government supplier obligations (conditional on entity type & contract — never auto-force DTA policy)
+  // 8. Education / Government supplier obligations (conditional on entity type & contract; never auto-force DTA policy)
   if (sector === 'education_public') {
     obligations.push({
       id: 'public_edu_gov',
@@ -498,7 +498,7 @@ export function evaluateAuAiLaws(raw = {}) {
   if (conditionalCount > 0) parts.push(`${conditionalCount} applicability check${conditionalCount === 1 ? '' : 's'}`);
   const headline = `${parts.join(' + ')} mapped for this profile`;
 
-  // Honest dynamic status banner — never falsely declares APP 1.7 or APP 8 triggered when inputs don't trigger them!
+  // Honest dynamic status banner: never falsely declares APP 1.7 or APP 8 triggered when inputs don't trigger them!
   let appStatusText;
   if (!isAppEntity) {
     appStatusText = healthCoverageCheck

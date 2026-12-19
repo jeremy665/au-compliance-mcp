@@ -1,17 +1,90 @@
 #!/usr/bin/env node
-// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.0.0.
+// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.5.0.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
-// ping, resources/list, resources/read, tools/list, and calls all 5 tools asserting exact outputs.
+// ping, resources/list, resources/read, tools/list, and calls all 10 tools (with local mock HTTP
+// server for the 2 read-only API proxy tools) asserting exact outputs.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const binPath = path.resolve(__dirname, '../bin/au-compliance-mcp.js');
 
+const receivedRequests = [];
+const mockServer = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://127.0.0.1');
+  receivedRequests.push({ method: req.method, pathname: url.pathname, search: url.search });
+  res.setHeader('Content-Type', 'application/json');
+
+  if (url.pathname === '/api/v1/adm-register') {
+    const explicit = url.searchParams.get('explicit_app17');
+    const records = explicit === 'true'
+      ? [
+          { organisation: 'Employment Hero', sector: 'Tech, HR & Marketplaces', explicitApp17Cited: true },
+          { organisation: 'Finder Australia', sector: 'Banking, Lending & Fintech', explicitApp17Cited: true },
+          { organisation: 'Flight Centre', sector: 'Retail, Travel & Logistics', explicitApp17Cited: true },
+        ]
+      : [
+          { organisation: 'Employment Hero', sector: 'Tech, HR & Marketplaces', explicitApp17Cited: true },
+          { organisation: 'Hostplus', sector: 'Superannuation', explicitApp17Cited: false },
+        ];
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-automated-decision-register-2026-12-19',
+      observedDate: '2026-12-19',
+      summary: { verifiedOrgCount: 169, explicitApp17Count: 3, superFundsVerified: 16, superFundsWithExpressReview: 0, universitiesVerified: 11, universitiesWithExpressReview: 0 },
+      matchedCount: records.length,
+      returnedCount: records.length,
+      records,
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/qld-payments') {
+    const sort = url.searchParams.get('sort') || 'late_value_desc';
+    const depts = sort === 'late_rate_desc'
+      ? [
+          { deptKey: 'qfd', shortName: 'Queensland Fire Department', lateRatePct: 23.98, lateValueAud: 9353489.2 },
+          { deptKey: 'tmr', shortName: 'Transport & Main Roads', lateRatePct: 23.34, lateValueAud: 198603818 },
+        ]
+      : [
+          { deptKey: 'tmr', shortName: 'Transport & Main Roads', lateRatePct: 23.34, lateValueAud: 198603818 },
+          { deptKey: 'qh', shortName: 'Queensland Health', lateRatePct: 19.65, lateValueAud: 170470767.46 },
+        ];
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-qld-gov-sme-payment-benchmark-2026-12-19',
+      scorecard: {
+        departmentsVerified: 20,
+        totalSmallBusInvoices: 815275,
+        weightedLateRatePct: 11.89,
+        totalLateValueAud: 648558317.74,
+        totalPenaltyInterestPaidAud: 11129.64,
+        totalEligibleClaimsPenaltyInterest: 26,
+        departmentsWithZeroPenaltyPaid: 14,
+      },
+      sortApplied: sort,
+      matchedCount: depts.length,
+      departments: depts,
+    }));
+    return;
+  }
+
+  res.writeHead(404);
+  res.end(JSON.stringify({ ok: false, error: 'Not found' }));
+});
+
+await new Promise((resolve) => mockServer.listen(0, '127.0.0.1', resolve));
+const mockPort = mockServer.address().port;
+const mockBaseUrl = `http://127.0.0.1:${mockPort}`;
+
 const child = spawn(process.execPath, [binPath], {
   stdio: ['pipe', 'pipe', 'pipe'],
+  env: { ...process.env, AU_COMPLIANCE_API_BASE: mockBaseUrl },
 });
 
 let stderrData = '';
@@ -66,7 +139,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.4.0');
+  assert.equal(initRes.result.serverInfo.version, '1.5.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -79,7 +152,10 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 5);
+  assert.equal(resList.result.resources.length, 7);
+  const resUris = resList.result.resources.map((r) => r.uri);
+  assert.ok(resUris.includes('tac://adm-register/australia-2026'));
+  assert.ok(resUris.includes('tac://qld-payments/australia-2026'));
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
@@ -91,6 +167,12 @@ try {
   const lawsRes = await rpc('resources/read', { uri: 'au-compliance://laws/australia-2026' });
   const lawsPayload = JSON.parse(lawsRes.result.contents[0].text);
   assert.equal(lawsPayload.regimes.length, 9);
+  const admResRead = await rpc('resources/read', { uri: 'tac://adm-register/australia-2026' });
+  const admResPayload = JSON.parse(admResRead.result.contents[0].text);
+  assert.equal(admResPayload.summary.verifiedOrgCount, 169);
+  const qldResRead = await rpc('resources/read', { uri: 'tac://qld-payments/australia-2026' });
+  const qldResPayload = JSON.parse(qldResRead.result.contents[0].text);
+  assert.equal(qldResPayload.scorecard.departmentsVerified, 20);
 
   // 5. tools/list
   const toolsList = await rpc('tools/list', {});
@@ -104,6 +186,8 @@ try {
     'get_au_sector_ai_benchmark',
     'get_au_open_dataset_manifest',
     'check_au_ai_laws',
+    'lookup_au_adm_register',
+    'lookup_qld_gov_payments',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -318,7 +402,48 @@ try {
     assert.equal(lawsErr.result.isError, true);
   }
 
-  // 14. Graceful error handling on invalid state
+  // 14. Tool 9: lookup_au_adm_register (proxy forwarding + validation)
+  const admToolOk = await rpc('tools/call', {
+    name: 'lookup_au_adm_register',
+    arguments: { sector: 'Banking', explicit_app17: true, limit: 10 },
+  });
+  assert.equal(admToolOk.result.isError, false);
+  const admToolData = JSON.parse(admToolOk.result.content[0].text);
+  assert.equal(admToolData.ok, true);
+  assert.equal(admToolData.returnedCount, 3);
+  assert.ok(receivedRequests.some((r) => r.pathname === '/api/v1/adm-register' && r.search.includes('explicit_app17=true') && r.search.includes('sector=Banking') && r.search.includes('limit=10')));
+
+  const admToolBadTier = await rpc('tools/call', {
+    name: 'lookup_au_adm_register',
+    arguments: { tier: 'invalid_tier' },
+  });
+  assert.equal(admToolBadTier.result.isError, true);
+
+  const admToolBadLimit = await rpc('tools/call', {
+    name: 'lookup_au_adm_register',
+    arguments: { limit: 999 },
+  });
+  assert.equal(admToolBadLimit.result.isError, true);
+
+  // 15. Tool 10: lookup_qld_gov_payments (proxy forwarding + validation)
+  const qldToolOk = await rpc('tools/call', {
+    name: 'lookup_qld_gov_payments',
+    arguments: { q: 'Fire', sort: 'late_rate_desc', include_quarters: true },
+  });
+  assert.equal(qldToolOk.result.isError, false);
+  const qldToolData = JSON.parse(qldToolOk.result.content[0].text);
+  assert.equal(qldToolData.ok, true);
+  assert.equal(qldToolData.sortApplied, 'late_rate_desc');
+  assert.equal(qldToolData.departments[0].deptKey, 'qfd');
+  assert.ok(receivedRequests.some((r) => r.pathname === '/api/v1/qld-payments' && r.search.includes('sort=late_rate_desc') && r.search.includes('include_quarters=true') && r.search.includes('q=Fire')));
+
+  const qldToolBadSort = await rpc('tools/call', {
+    name: 'lookup_qld_gov_payments',
+    arguments: { sort: 'bogus_sort' },
+  });
+  assert.equal(qldToolBadSort.result.isError, true);
+
+  // 16. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
     name: 'get_au_state_ai_benchmark',
     arguments: { state: 'ZZZ' },
@@ -326,8 +451,9 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 14 MCP E2E STDIO JSON-RPC TESTS PASSED (8/8 tools + 5 resources + protocol 2025-03-26)');
+  console.log('ALL 16 MCP E2E STDIO JSON-RPC TESTS PASSED (10/10 tools + 7 resources + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');
+  mockServer.close();
 }

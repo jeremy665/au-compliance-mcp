@@ -908,3 +908,137 @@ export function checkAuAiLaws(args = {}) {
     ...evaluateAuAiLaws(mapped),
   };
 }
+
+const DEFAULT_API_BASE = 'https://theaiconsultancy.com.au';
+
+const ADM_REGISTER_TIERS = new Set([
+  'customer_au_review',
+  'customer_au_query',
+  'internal_oversight_only',
+  'overseas_or_conditional',
+  'none_observed',
+]);
+
+const QLD_PAYMENT_SORTS = new Set([
+  'late_value_desc',
+  'late_rate_desc',
+  'late_rate_asc',
+  'mean_days_desc',
+  'invoices_desc',
+  'penalty_desc',
+]);
+
+function resolveApiBase(overrideBase) {
+  const raw = overrideBase || process.env.AU_COMPLIANCE_API_BASE || DEFAULT_API_BASE;
+  return String(raw).trim().replace(/\/+$/, '');
+}
+
+async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
+  const base = resolveApiBase(options.apiBase);
+  const url = new URL(`${base}${pathname}`);
+  for (const [k, v] of Object.entries(queryParams)) {
+    if (v !== undefined && v !== null && v !== '') {
+      url.searchParams.set(k, String(v));
+    }
+  }
+  const fetchFn = options.fetchImpl || globalThis.fetch;
+  if (typeof fetchFn !== 'function') {
+    throw new Error('Global fetch API is unavailable; Node.js 18+ is required to proxy live API tools.');
+  }
+  const res = await fetchFn(url.toString(), {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+      'User-Agent': 'au-compliance-mcp/1.5.0',
+    },
+    signal: AbortSignal.timeout(options.timeoutMs || 10000),
+  });
+  let body;
+  try {
+    body = await res.json();
+  } catch {
+    throw new Error(`Invalid JSON response from ${url.pathname} (HTTP ${res.status}).`);
+  }
+  if (!res.ok || (body && body.ok === false)) {
+    const detail = body && body.error ? body.error : `HTTP ${res.status}`;
+    throw new Error(`API proxy error for ${url.pathname}: ${detail}`);
+  }
+  return body;
+}
+
+/**
+ * Tool 9: Read-only proxy for GET /api/v1/adm-register (169 verified AU orgs, 7 sectors, CC-BY-4.0).
+ */
+export async function lookupAuAdmRegister(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowedParams = new Set(['q', 'sector', 'tier', 'explicit_app17', 'limit']);
+  for (const key of Object.keys(args)) {
+    if (!allowedParams.has(key)) {
+      throw new Error(`Unknown parameter "${key}". Allowed parameters: ${Array.from(allowedParams).join(', ')}.`);
+    }
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.sector !== undefined) {
+    if (typeof args.sector !== 'string') throw new Error('sector must be a string.');
+    if (args.sector.trim()) params.sector = args.sector.trim();
+  }
+  if (args.tier !== undefined && args.tier !== '') {
+    if (typeof args.tier !== 'string' || !ADM_REGISTER_TIERS.has(args.tier.trim())) {
+      throw new Error(`Invalid tier "${String(args.tier)}". Expected one of: ${Array.from(ADM_REGISTER_TIERS).join(', ')}.`);
+    }
+    params.tier = args.tier.trim();
+  }
+  if (args.explicit_app17 !== undefined) {
+    if (typeof args.explicit_app17 !== 'boolean') {
+      throw new Error('explicit_app17 must be a boolean (true or false).');
+    }
+    params.explicit_app17 = args.explicit_app17 ? 'true' : 'false';
+  }
+  if (args.limit !== undefined && args.limit !== null && args.limit !== '') {
+    const parsed = Number(args.limit);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 200) {
+      throw new Error('limit must be an integer between 1 and 200.');
+    }
+    params.limit = parsed;
+  }
+  return fetchPublicApiJson('/api/v1/adm-register', params, options);
+}
+
+/**
+ * Tool 10: Read-only proxy for GET /api/v1/qld-payments (20 active QLD departments, 815,275 SME invoices, CC-BY-4.0).
+ */
+export async function lookupQldGovPayments(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowedParams = new Set(['q', 'sort', 'include_quarters']);
+  for (const key of Object.keys(args)) {
+    if (!allowedParams.has(key)) {
+      throw new Error(`Unknown parameter "${key}". Allowed parameters: ${Array.from(allowedParams).join(', ')}.`);
+    }
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.sort !== undefined && args.sort !== '') {
+    if (typeof args.sort !== 'string' || !QLD_PAYMENT_SORTS.has(args.sort.trim())) {
+      throw new Error(`Invalid sort "${String(args.sort)}". Expected one of: ${Array.from(QLD_PAYMENT_SORTS).join(', ')}.`);
+    }
+    params.sort = args.sort.trim();
+  }
+  if (args.include_quarters !== undefined) {
+    if (typeof args.include_quarters !== 'boolean') {
+      throw new Error('include_quarters must be a boolean (true or false).');
+    }
+    params.include_quarters = args.include_quarters ? 'true' : 'false';
+  }
+  return fetchPublicApiJson('/api/v1/qld-payments', params, options);
+}

@@ -9,7 +9,7 @@ Use this skill when reviewing or implementing AI features, privacy policies, acc
 
 > **Scope notice:** This skill provides deterministic engineering checklists and statutory references, not formal legal or tax advice. Final privacy policy wording and regulatory sign-off must be confirmed with qualified Australian privacy or tax counsel.
 
-## 1. Privacy Act 1988 — APP 1.7 to 1.9 (Automated Decision-Making, Effective 10 Dec 2026)
+## 1. Privacy Act 1988: APP 1.7 to 1.9 (Automated Decision-Making, Effective 10 Dec 2026)
 
 Check all four statutory triggers before shipping any workflow that scores, ranks, screens, prices, or routes outcomes about individuals:
 
@@ -41,7 +41,7 @@ Never rely on LLM arithmetic for Australian GST or ABN fields. Enforce determini
 
 Before enabling recording, transcription, or LLM processing on Australian phone calls:
 - **Federal baseline:** `Telecommunications (Interception and Access) Act 1979 (Cth) ss 6-7`.
-- **All-party consent jurisdictions:** `NSW`, `WA`, `SA`, `TAS`, `ACT` (and recommended default for interstate/unknown callers) — play an upfront AI & recording disclosure and wait for affirmative consent before audio capture/transcription, with an unrecorded human fallback.
+- **All-party consent jurisdictions:** `NSW`, `WA`, `SA`, `TAS`, `ACT` (and recommended default for interstate/unknown callers) - play an upfront AI & recording disclosure and wait for affirmative consent before audio capture/transcription, with an unrecorded human fallback.
 - **Emergency Triple Zero (`000`) hard interrupt:** Immediately instruct callers reporting life-threatening, fire, gas, electrical, or medical emergencies to hang up and dial `000`.
 
 ## 4. Deterministic Tooling & Open Benchmarks
