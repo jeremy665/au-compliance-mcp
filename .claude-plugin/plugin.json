@@ -1,7 +1,7 @@
 {
   "name": "au-compliance-kit",
   "version": "1.5.0",
-  "description": "Australian Privacy Act APP 1.7-1.9 ADM disclosure, 167-org ADM Review Register, QLD Government SME Payment Benchmark, 46-agency Federal AI Transparency Register (13 PGPA portfolios), 134-contract AusTender AI Spend Benchmark, APP 8 cross-border, active AU AI laws (APRA CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST invoice, and AU 6 states and 2 territories call-recording compliance audit skill with zero-auth MCP server.",
+  "description": "Australian Privacy Act APP 1.7-1.9 ADM disclosure, 167-org ADM Review Register (26/117 customer review, 21 explicit human; 19 query; 23 internal), QLD Government SME Payment Benchmark (fixed 12.43% FY 2026-27 QRO rate), 46-agency Federal AI Transparency Register (13 PGPA portfolios, 12 DTA Standard v2.2 checks incl. defence_nic scope, 12/46 omitting on-page AO title), 134 AusTender AI & automation contract notices (RMG 423 max contract values), APP 8 cross-border, active AU AI laws (APRA CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST invoice, and AU 6 states and 2 territories call-recording compliance audit skill with zero-auth MCP server.",
   "author": {
     "name": "The AI Consultancy Australia",
     "url": "https://theaiconsultancy.com.au"

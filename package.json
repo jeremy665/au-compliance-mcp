@@ -2,7 +2,7 @@
   "name": "au-compliance-mcp",
   "version": "1.5.0",
   "mcpName": "io.github.jeremy665/au-compliance-mcp",
-  "description": "Zero-dependency MIT Model Context Protocol (MCP) server (stdio + hosted Streamable HTTP at theaiconsultancy.com.au/api/mcp) for Australian ATO Mod-89 ABN & s 29-70 GST validation, Privacy Act APP 1.7-1.9 ADM auditing, 167-org AU ADM Review Register, 20-dept QLD Government SME Payment Benchmark (12.43% FY 2026-27 QRO rate), 46-agency Federal AI Transparency Register (13 PGPA portfolios), 134-contract AusTender AI Spend Benchmark, active AU AI laws mapping (CPS 230, TGA CDSS, Fair Work, ACL/ASIC), 6 states and 2 territories, and 12 open CSV/JSON datasets.",
+  "description": "Zero-dependency MIT Model Context Protocol (MCP) server (stdio + hosted Streamable HTTP at theaiconsultancy.com.au/api/mcp) for Australian ATO Mod-89 ABN & s 29-70 GST validation, Privacy Act APP 1.7-1.9 ADM auditing, 167-org AU ADM Review Register (26/117 customer review, 21 explicit human; 19 query; 23 internal), 20-dept QLD Government SME Payment Benchmark (fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal AI Transparency Register (13 PGPA portfolios, 12 DTA Standard v2.2 checks incl. defence_nic scope, 12/46 omitting on-page AO role title), 134 AusTender AI & automation contract notices (RMG 423 max contract values), active AU AI laws mapping, 6 states and 2 territories, and 12 open CSV/JSON datasets.",
   "type": "module",
   "main": "./src/index.js",
   "exports": {

@@ -1,7 +1,7 @@
 {
   "name": "au-compliance-kit",
   "version": "1.5.0",
-  "description": "Free MIT Australian Privacy Act APP 1.7-1.9 ADM, 167-org ADM Review Register, QLD Government SME Payment Benchmark, 46-agency Federal AI Transparency Register (13 PGPA portfolios), 134-contract AusTender AI Spend Benchmark, APP 8 cross-border, active AU AI laws (CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST, and 6 states and 2 territories call-recording compliance audit skill with a zero-auth Streamable HTTP MCP server (https://theaiconsultancy.com.au/api/mcp) and stdio package.",
+  "description": "Free MIT Australian Privacy Act APP 1.7-1.9 ADM, 167-org ADM Review Register (26/117 customer review, 21 explicit human; 19 query; 23 internal), QLD Government SME Payment Benchmark (fixed 12.43% FY 2026-27 QRO rate), 46-agency Federal AI Transparency Register (13 PGPA portfolios, 12 DTA Standard v2.2 checks incl. defence_nic scope, 12/46 omitting on-page AO title), 134 AusTender AI & automation contract notices (RMG 423 max contract values), APP 8 cross-border, active AU AI laws (CPS 230, TGA CDSS, Fair Work, ACL/ASIC), ATO Mod-89 ABN & s 29-70 GST, and 6 states and 2 territories call-recording compliance audit skill with a zero-auth Streamable HTTP MCP server (https://theaiconsultancy.com.au/api/mcp) and stdio package.",
   "author": {
     "name": "The AI Consultancy Australia",
     "email": "josh@theaiconsultancy.com.au",
@@ -26,7 +26,7 @@
     "displayName": "AU Compliance Kit",
     "shortDescription": "Australian Privacy Act APP 1.7-1.9, ATO ABN/GST & call-recording compliance tools",
     "composerIcon": "./assets/icon.svg",
-    "longDescription": "Deterministic Australian engineering compliance skill and zero-auth MCP server from The AI Consultancy Australia. Run ATO weighted Modulus-89 ABN checksums and 10% GST s 29-70/s 29-80 tax invoice checks, evaluate Privacy Act 1988 APP 1.7-1.9 Automated Decision-Making disclosure obligations (commenced 10 December 2026), map active Australian AI laws across 9 statutory and regulatory regimes (Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL/ASIC Act, Fair Work, APRA CPS 230, TGA CDSS and National AI Centre Essential AI Practices), look up federal and 6 states and 2 territories call-recording consent laws, and query 14 Australian empirical AI studies (740 audited organisations) plus 12 open CSV/JSON datasets including Dataset #12 AusTender AI Spend (134 contracts). Completely free, read-only, with no sign-in or API key required.",
+    "longDescription": "Deterministic Australian engineering compliance skill and zero-auth MCP server from The AI Consultancy Australia. Run ATO weighted Modulus-89 ABN checksums and 10% GST s 29-70/s 29-80 tax invoice checks, evaluate Privacy Act 1988 APP 1.7-1.9 Automated Decision-Making disclosure obligations (commenced 10 December 2026), map active Australian AI laws across 9 statutory and regulatory regimes (Privacy Act ss 6D-6E, APP 1.7-1.9, APP 8, ACL/ASIC Act, Fair Work, APRA CPS 230, TGA CDSS and National AI Centre Essential AI Practices), look up federal and 6 states and 2 territories call-recording consent laws, and query 14 Australian empirical AI studies (740 audited organisations) plus 12 open CSV/JSON datasets including Dataset #12 AusTender AI and automation-related contract notices (134 notices, RMG 423 reported maximum contract values). Completely free, read-only, with no sign-in or API key required.",
     "developerName": "The AI Consultancy Australia",
     "category": "Security",
     "capabilities": [
@@ -34,7 +34,7 @@
       "Check Privacy Act 1988 APP 1.7-1.9 ADM disclosure triggers and APP 8 cross-border controls",
       "Map active Australian AI laws across 9 regimes (Privacy Act, APRA CPS 230, TGA CDSS, Fair Work, ACL/ASIC)",
       "Look up Australian federal and 6 states and 2 territories call-recording consent laws for AI voice workflows",
-      "Query 14 Australian empirical AI benchmark studies and 12 open CSV/JSON datasets (incl. AusTender AI Spend)"
+      "Query 14 Australian empirical AI benchmark studies and 12 open CSV/JSON datasets (incl. 134 AusTender AI & automation notices)"
     ],
     "defaultPrompt": [
       "Check whether our Australian hiring and triage workflow triggers Privacy Act APP 1.7-1.9 ADM disclosures.",

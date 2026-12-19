@@ -270,7 +270,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_adm_register',
-    description: 'Search 167 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement: 117 active operational ADM, 11 non-use, 26/117 express AU customer human review, 0/16 super funds express review) for observable ADM disclosures and explicit APP 1.7-1.9 citations. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
+    description: 'Search 167 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement: 117 active operational ADM, 11 non-use, 26/117 express AU customer review [21 explicit human], 19/117 AU query, 23/117 internal oversight only, 0/16 super funds express review) for observable ADM disclosures and explicit APP 1.7-1.9 citations. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
     annotations: {
       title: 'Query Australian Automated Decision Review Register (167 Orgs)',
       readOnlyHint: true,
@@ -296,7 +296,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_qld_gov_payments',
-    description: 'Query official Queensland Government Open Data (data.qld.gov.au, CC-BY-4.0) across 20 active departments and 815,275 small-business invoices (FY 2024-25 to FY 2026-27 Q1; 96,923 late worth A$648.56M). August 2025 policy covers registered small businesses (fewer than 20 employees) for eligible invoices of any value, with written-claim penalty interest at 12.43% p.a. (FY 2026-27 QRO rate) and A$20 GST-ex minimum. Read-only proxy for GET /api/v1/qld-payments.',
+    description: 'Query official Queensland Government Open Data (data.qld.gov.au, CC-BY-4.0) across 20 active departments and 815,275 small-business invoices (FY 2024-25 to FY 2026-27 Q1; 96,923 late worth A$648.56M). August 2025 policy covers registered small businesses (fewer than 20 employees) for eligible invoices of any value, with written-claim penalty interest at the fixed 12.43% p.a. FY 2026-27 QRO unpaid tax interest rate (independent of financing rate) and A$20 GST-ex minimum. Read-only proxy for GET /api/v1/qld-payments.',
     annotations: {
       title: 'Query Queensland Government On-Time SME Payment Benchmark (20 Depts)',
       readOnlyHint: true,
@@ -320,7 +320,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_fed_gov_ai',
-    description: 'Search 46 manually verified Australian Commonwealth agency AI Transparency Statements across 13 PGPA portfolio groups (observed 19 Dec 2026 under 10 DTA Standard v2.2 mandatory checks, 40,249 words audited verbatim, CC-BY-4.0) by agency, portfolio, public-facing AI flag, Accountable Official status or ADM stance. Read-only proxy for GET /api/v1/gov-ai-transparency.',
+    description: 'Search 46 manually verified Australian Commonwealth agency AI Transparency Statements across 13 PGPA portfolio groups (observed 19 Dec 2026 under 12 DTA Standard v2.2 mandatory content, language, publication, and maintenance checks incl. defence_nic scope; 12/46 omit an on-page Accountable Official role title; 24/46 restrict or state no autonomous decision AI; 40,249 words audited verbatim, CC-BY-4.0) by agency, portfolio, public-facing AI flag, Accountable Official status or ADM stance. Read-only proxy for GET /api/v1/gov-ai-transparency.',
     annotations: {
       title: 'Query Australian Federal Government AI Transparency Register (46 Agencies)',
       readOnlyHint: true,
@@ -346,7 +346,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_austender_ai',
-    description: 'Search 134 precision-verified pure-play Commonwealth AI and automation contracts (scanned from 111,423 AusTender OCDS contracts, 1 Jan 2025 to 19 Dec 2026, CC-BY) by agency, supplier, spend category, supplier group or procurement method. Read-only proxy for GET /api/v1/austender-ai-spend.',
+    description: 'Search 134 audited Commonwealth AI and automation-related contract notices (reviewed from 111,423 AusTender OCDS notices, 1 Jan 2025 to 19 Dec 2026, CC-BY; RMG 423 reported maximum contract values: 113 explicit AI/ML, 15 mixed/adjacent, 4 vendor-inferred, 2 RPA) by agency, supplier, category, supplier group or procurement method. Read-only proxy for GET /api/v1/austender-ai-spend.',
     annotations: {
       title: 'Query Australian Federal Government AI Contracts (AusTender 2025-2026)',
       readOnlyHint: true,
@@ -416,19 +416,19 @@ export const RESOURCE_DEFINITIONS = [
   {
     uri: 'tac://qld-payments/australia-2026',
     name: 'Queensland Government On-Time SME Payment Benchmark (20 Depts, CC-BY-4.0)',
-    description: 'Consolidated FY 2024-25 to FY 2026-27 Q1 scorecard (96,923 of 815,275 late, A$648.56M, 12.43% FY 2026-27 QRO rate, A$20 GST-ex min, fewer than 20 employees, any value) proxied from /api/v1/qld-payments.',
+    description: 'Consolidated FY 2024-25 to FY 2026-27 Q1 scorecard (96,923 of 815,275 late, A$648.56M, fixed 12.43% FY 2026-27 QRO rate independent of financing rate, A$20 GST-ex min, fewer than 20 employees, any value) proxied from /api/v1/qld-payments.',
     mimeType: 'application/json',
   },
   {
     uri: 'tac://fed-gov-ai/australia-2026',
     name: 'Australian Federal Government AI Transparency Register (46 Agencies, 13 PGPA Portfolios)',
-    description: 'Manual full-text audit of 46 live Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 10 DTA Standard v2.2 checks (CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
+    description: 'Manual full-text audit of 46 live Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope (12/46 omit on-page Accountable Official role title; CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
     mimeType: 'application/json',
   },
   {
     uri: 'au-compliance://austender-ai-spend',
     name: 'Australian Federal Government AI Contracts Benchmark (AusTender OCDS 2025-2026)',
-    description: 'Precision-audited AusTender OCDS benchmark of 134 pure-play Commonwealth AI contracts across 45 agencies (111,423 contracts scanned, CC-BY), proxied from /api/v1/austender-ai-spend.',
+    description: 'Audited AusTender OCDS benchmark of 134 AI and automation-related Commonwealth contract notices across 45 agencies (111,423 notices reviewed; RMG 423 reported maximum contract values; CC-BY), proxied from /api/v1/austender-ai-spend.',
     mimeType: 'application/json',
   },
 ];
@@ -576,7 +576,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories, 12 open datasets), plus live read-only API proxies for the 167-org Automated Decision Review Register (/api/v1/adm-register), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups), and 134-contract AusTender AI Spend Benchmark (/api/v1/austender-ai-spend).',
+        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories, 12 open datasets), plus live read-only API proxies for the 167-org Automated Decision Review Register (/api/v1/adm-register: 26/117 customer review, 21 explicit human; 19/117 AU query; 23/117 internal oversight only), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments, fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups, 12 DTA Standard v2.2 checks incl. defence_nic scope, 12/46 omitting on-page AO role title), and 134 AusTender AI & automation contract notices (/api/v1/austender-ai-spend, RMG 423 reported maximum contract values).',
       },
     };
   }

@@ -975,7 +975,7 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
 
 /**
  * Tool 9: Read-only proxy for GET /api/v1/adm-register (167 verified AU orgs, 7 sectors, CC-BY-4.0).
- * 128 ADM wording (117 active operational ADM + 11 non-use); 26/117 (22%) express AU customer human review.
+ * 128 ADM wording (117 active operational ADM + 11 non-use); 26/117 (22%) express AU customer review (21 explicit human); 19/117 (16%) AU query; 23/117 (20%) internal oversight only.
  */
 export async function lookupAuAdmRegister(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1020,7 +1020,7 @@ export async function lookupAuAdmRegister(args = {}, options = {}) {
 
 /**
  * Tool 10: Read-only proxy for GET /api/v1/qld-payments (20 active QLD departments, 815,275 SME invoices, CC-BY-4.0).
- * August 2025 policy: fewer than 20 employees, eligible invoices of any value, written claim, A$20 GST-ex min, 12.43% p.a. FY 2026-27 QRO rate.
+ * August 2025 policy: fewer than 20 employees, eligible invoices of any value, written claim, A$20 GST-ex min, fixed 12.43% p.a. FY 2026-27 QRO unpaid tax interest rate (independent of financing rate).
  */
 export async function lookupQldGovPayments(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1053,7 +1053,7 @@ export async function lookupQldGovPayments(args = {}, options = {}) {
 }
 
 /**
- * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 10 DTA Standard v2.2 checks, CC-BY-4.0).
+ * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope; 12/46 omit on-page Accountable Official role title; CC-BY-4.0).
  */
 export async function lookupAuFedGovAi(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1107,7 +1107,7 @@ const AUSTENDER_CATEGORIES = new Set([
 ]);
 
 /**
- * Tool 12: Read-only proxy for GET /api/v1/austender-ai-spend (134 precision-verified pure-play Commonwealth AI contracts scanned from 111,423 AusTender OCDS contracts, 1 Jan 2025 to 19 Dec 2026, CC-BY).
+ * Tool 12: Read-only proxy for GET /api/v1/austender-ai-spend (134 audited AI and automation-related Commonwealth contract notices reviewed from 111,423 AusTender OCDS notices, 1 Jan 2025 to 19 Dec 2026, RMG 423 reported maximum contract values, CC-BY).
  */
 export async function lookupAuAusTenderAi(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
