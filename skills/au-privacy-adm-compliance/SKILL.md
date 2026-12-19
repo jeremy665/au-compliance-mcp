@@ -56,4 +56,4 @@ You can run every check above deterministically without API keys using the open 
   - `GET https://theaiconsultancy.com.au/api/v1/ai-laws?turnover_tier=over_threshold&sector=financial_apra&ai_decision_use=solely_automated`
   - `GET https://theaiconsultancy.com.au/api/v1/call-recording?state=NSW`
   - `GET https://theaiconsultancy.com.au/api/v1/benchmarks?sector=finserv`
-- **Documentation, AI Laws Mapper & 8 Open Datasets:** https://theaiconsultancy.com.au/mcp-server/, https://theaiconsultancy.com.au/ai-laws-australia/, and https://theaiconsultancy.com.au/datasets/
+- **Documentation, AI Laws Mapper & 12 Open Datasets:** https://theaiconsultancy.com.au/mcp-server/, https://theaiconsultancy.com.au/ai-laws-australia/, and https://theaiconsultancy.com.au/datasets/

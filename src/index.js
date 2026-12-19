@@ -20,6 +20,7 @@ export {
   getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
   lookupAuAdmRegister,
+  lookupAuAusTenderAi,
   lookupAuFedGovAi,
   lookupQldGovPayments,
   normalizeAuInvoiceNumber,

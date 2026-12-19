@@ -974,7 +974,8 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
 }
 
 /**
- * Tool 9: Read-only proxy for GET /api/v1/adm-register (169 verified AU orgs, 7 sectors, CC-BY-4.0).
+ * Tool 9: Read-only proxy for GET /api/v1/adm-register (167 verified AU orgs, 7 sectors, CC-BY-4.0).
+ * 128 ADM wording (117 active operational ADM + 11 non-use); 26/117 (22%) express AU customer human review.
  */
 export async function lookupAuAdmRegister(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1019,6 +1020,7 @@ export async function lookupAuAdmRegister(args = {}, options = {}) {
 
 /**
  * Tool 10: Read-only proxy for GET /api/v1/qld-payments (20 active QLD departments, 815,275 SME invoices, CC-BY-4.0).
+ * August 2025 policy: fewer than 20 employees, eligible invoices of any value, written claim, A$20 GST-ex min, 12.43% p.a. FY 2026-27 QRO rate.
  */
 export async function lookupQldGovPayments(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1051,7 +1053,7 @@ export async function lookupQldGovPayments(args = {}, options = {}) {
 }
 
 /**
- * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency statements, CC-BY-4.0).
+ * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 10 DTA Standard v2.2 checks, CC-BY-4.0).
  */
 export async function lookupAuFedGovAi(args = {}, options = {}) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) {
@@ -1085,4 +1087,67 @@ export async function lookupAuFedGovAi(args = {}, options = {}) {
     params.public_facing = args.public_facing ? 'true' : 'false';
   }
   return fetchPublicApiJson('/api/v1/gov-ai-transparency', params, options);
+}
+
+const AUSTENDER_METHODS = new Set(['open', 'limited']);
+const AUSTENDER_ROLLUPS = new Set([
+  'au_smes_and_specialists',
+  'big4_global_and_multinational',
+  'govt_universities_and_nonprofit',
+  'au_large_corp_and_resellers',
+  'overseas_specialist_other',
+]);
+const AUSTENDER_CATEGORIES = new Set([
+  'ai_delivery_and_engineering',
+  'ai_talent_and_labour_hire',
+  'ai_strategy_governance_and_research',
+  'ai_software_and_licenses',
+  'ai_training_and_uplift',
+  'rpa_and_intelligent_automation',
+]);
+
+/**
+ * Tool 12: Read-only proxy for GET /api/v1/austender-ai-spend (134 precision-verified pure-play Commonwealth AI contracts scanned from 111,423 AusTender OCDS contracts, 1 Jan 2025 to 19 Dec 2026, CC-BY).
+ */
+export async function lookupAuAusTenderAi(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowedParams = new Set(['q', 'method', 'supplier_rollup', 'category', 'limit']);
+  for (const key of Object.keys(args)) {
+    if (!allowedParams.has(key)) {
+      throw new Error(`Unknown parameter "${key}". Allowed parameters: ${Array.from(allowedParams).join(', ')}.`);
+    }
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.method !== undefined && args.method !== '') {
+    if (typeof args.method !== 'string' || !AUSTENDER_METHODS.has(args.method.trim())) {
+      throw new Error(`Invalid method "${String(args.method)}". Expected one of: open, limited.`);
+    }
+    params.method = args.method.trim();
+  }
+  if (args.supplier_rollup !== undefined && args.supplier_rollup !== '') {
+    if (typeof args.supplier_rollup !== 'string' || !AUSTENDER_ROLLUPS.has(args.supplier_rollup.trim())) {
+      throw new Error(`Invalid supplier_rollup "${String(args.supplier_rollup)}". Expected one of: ${Array.from(AUSTENDER_ROLLUPS).join(', ')}.`);
+    }
+    params.supplier_rollup = args.supplier_rollup.trim();
+  }
+  if (args.category !== undefined && args.category !== '') {
+    if (typeof args.category !== 'string' || !AUSTENDER_CATEGORIES.has(args.category.trim())) {
+      throw new Error(`Invalid category "${String(args.category)}". Expected one of: ${Array.from(AUSTENDER_CATEGORIES).join(', ')}.`);
+    }
+    params.category = args.category.trim();
+  }
+  if (args.limit !== undefined && args.limit !== null && args.limit !== '') {
+    const parsed = Number(args.limit);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 150) {
+      throw new Error('limit must be an integer between 1 and 150.');
+    }
+    params.limit = parsed;
+  }
+  return fetchPublicApiJson('/api/v1/austender-ai-spend', params, options);
 }

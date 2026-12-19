@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.5.0.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
-// ping, resources/list, resources/read, tools/list, and calls all 11 tools (with local mock HTTP
-// server for the 3 read-only API proxy tools) asserting exact outputs.
+// ping, resources/list, resources/read, tools/list, and calls all 12 tools (with local mock HTTP
+// server for the 4 read-only API proxy tools) asserting exact outputs.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -35,7 +35,22 @@ const mockServer = http.createServer((req, res) => {
       ok: true,
       datasetId: 'au-automated-decision-register-2026-12-19',
       observedDate: '2026-12-19',
-      summary: { verifiedOrgCount: 169, explicitApp17Count: 3, superFundsVerified: 16, superFundsWithExpressReview: 0, universitiesVerified: 11, universitiesWithExpressReview: 0 },
+      summary: {
+        verifiedOrgCount: 167,
+        admWordingCount: 128,
+        activeAdmCount: 117,
+        nonUseStatedCount: 11,
+        customerAuReviewCount: 26,
+        customerAuReviewPctOfActiveAdm: 22,
+        explicitApp17Count: 3,
+        superFundsVerified: 16,
+        superFundsWithExpressReview: 0,
+        superFundsWithAuQuery: 2,
+        superFundsWithNonUseQuery: 1,
+        superFundsWithInternalOversightOnly: 6,
+        universitiesVerified: 11,
+        universitiesWithExpressReview: 0,
+      },
       matchedCount: records.length,
       returnedCount: records.length,
       records,
@@ -66,6 +81,10 @@ const mockServer = http.createServer((req, res) => {
         totalPenaltyInterestPaidAud: 11129.64,
         totalEligibleClaimsPenaltyInterest: 26,
         departmentsWithZeroPenaltyPaid: 14,
+        policyRatePct: 12.43,
+        minPenaltyAudGstEx: 20,
+        employeeThreshold: 'fewer than 20 employees',
+        invoiceValueCap: 'any value',
       },
       sortApplied: sort,
       matchedCount: depts.length,
@@ -92,6 +111,8 @@ const mockServer = http.createServer((req, res) => {
       summary: {
         agenciesChecked: 168,
         uniqueRecordsVerified: 46,
+        portfolioCount: 13,
+        dtaStandardV22Checks: 10,
         totalWordsAcrossVerified: 40249,
         publicFacingAiCount: 6,
         accountableOfficialNamedCount: 35,
@@ -99,6 +120,34 @@ const mockServer = http.createServer((req, res) => {
       },
       matchedCount: records.length,
       records,
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/austender-ai-spend') {
+    const method = url.searchParams.get('method');
+    const contracts = method === 'limited'
+      ? [
+          { cnId: 'CN4188168', agency: 'Clean Energy Regulator', supplierCanonical: 'xAmplify Services Pty Ltd', procurementMethod: 'limited', latestValueAud: 953702 },
+        ]
+      : [
+          { cnId: 'CN4188168', agency: 'Clean Energy Regulator', supplierCanonical: 'xAmplify Services Pty Ltd', procurementMethod: 'open', latestValueAud: 953702 },
+          { cnId: 'CN4166214', agency: 'Australian Competition and Consumer Commission', supplierCanonical: 'Element Data Pty Ltd', procurementMethod: 'open', latestValueAud: 632488 },
+        ];
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-austender-ai-contracts-2025-2026',
+      observedDate: '2026-12-19',
+      headline: {
+        core_verified_ai_contracts: 134,
+        core_total_latest_aud: 36936807.41,
+        core_unique_agencies: 45,
+        core_unique_suppliers: 96,
+      },
+      matchedCount: contracts.length,
+      returnedCount: contracts.length,
+      contracts,
     }));
     return;
   }
@@ -181,11 +230,12 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 8);
+  assert.equal(resList.result.resources.length, 9);
   const resUris = resList.result.resources.map((r) => r.uri);
   assert.ok(resUris.includes('tac://adm-register/australia-2026'));
   assert.ok(resUris.includes('tac://qld-payments/australia-2026'));
   assert.ok(resUris.includes('tac://fed-gov-ai/australia-2026'));
+  assert.ok(resUris.includes('au-compliance://austender-ai-spend'));
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
@@ -199,13 +249,23 @@ try {
   assert.equal(lawsPayload.regimes.length, 9);
   const admResRead = await rpc('resources/read', { uri: 'tac://adm-register/australia-2026' });
   const admResPayload = JSON.parse(admResRead.result.contents[0].text);
-  assert.equal(admResPayload.summary.verifiedOrgCount, 169);
+  assert.equal(admResPayload.summary.verifiedOrgCount, 167);
+  assert.equal(admResPayload.summary.activeAdmCount, 117);
+  assert.equal(admResPayload.summary.nonUseStatedCount, 11);
+  assert.equal(admResPayload.summary.customerAuReviewCount, 26);
   const qldResRead = await rpc('resources/read', { uri: 'tac://qld-payments/australia-2026' });
   const qldResPayload = JSON.parse(qldResRead.result.contents[0].text);
   assert.equal(qldResPayload.scorecard.departmentsVerified, 20);
+  assert.equal(qldResPayload.scorecard.policyRatePct, 12.43);
+  assert.equal(qldResPayload.scorecard.minPenaltyAudGstEx, 20);
   const fedResRead = await rpc('resources/read', { uri: 'tac://fed-gov-ai/australia-2026' });
   const fedResPayload = JSON.parse(fedResRead.result.contents[0].text);
   assert.equal(fedResPayload.summary.uniqueRecordsVerified, 46);
+  assert.equal(fedResPayload.summary.portfolioCount, 13);
+  assert.equal(fedResPayload.summary.dtaStandardV22Checks, 10);
+  const ausResRead = await rpc('resources/read', { uri: 'au-compliance://austender-ai-spend' });
+  const ausResPayload = JSON.parse(ausResRead.result.contents[0].text);
+  assert.equal(ausResPayload.headline.core_verified_ai_contracts, 134);
 
   // 5. tools/list
   const toolsList = await rpc('tools/list', {});
@@ -222,6 +282,7 @@ try {
     'lookup_au_adm_register',
     'lookup_qld_gov_payments',
     'lookup_au_fed_gov_ai',
+    'lookup_au_austender_ai',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -507,7 +568,38 @@ try {
   });
   assert.equal(fedToolBadPub.result.isError, true);
 
-  // 17. Graceful error handling on invalid state
+  // 17. Tool 12: lookup_au_austender_ai (proxy forwarding + validation)
+  const ausToolOk = await rpc('tools/call', {
+    name: 'lookup_au_austender_ai',
+    arguments: { q: 'Clean', method: 'limited', supplier_rollup: 'au_smes_and_specialists', category: 'ai_delivery_and_engineering', limit: 25 },
+  });
+  assert.equal(ausToolOk.result.isError, false);
+  const ausToolData = JSON.parse(ausToolOk.result.content[0].text);
+  assert.equal(ausToolData.ok, true);
+  assert.equal(ausToolData.headline.core_verified_ai_contracts, 134);
+  assert.equal(ausToolData.matchedCount, 1);
+  assert.ok(receivedRequests.some((r) =>
+    r.pathname === '/api/v1/austender-ai-spend'
+    && r.search.includes('q=Clean')
+    && r.search.includes('method=limited')
+    && r.search.includes('supplier_rollup=au_smes_and_specialists')
+    && r.search.includes('category=ai_delivery_and_engineering')
+    && r.search.includes('limit=25')
+  ));
+
+  const ausToolBadMethod = await rpc('tools/call', {
+    name: 'lookup_au_austender_ai',
+    arguments: { method: 'secret' },
+  });
+  assert.equal(ausToolBadMethod.result.isError, true);
+
+  const ausToolBadLimit = await rpc('tools/call', {
+    name: 'lookup_au_austender_ai',
+    arguments: { limit: 200 },
+  });
+  assert.equal(ausToolBadLimit.result.isError, true);
+
+  // 18. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
     name: 'get_au_state_ai_benchmark',
     arguments: { state: 'ZZZ' },
@@ -515,7 +607,7 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 17 MCP E2E STDIO JSON-RPC TESTS PASSED (11/11 tools + 8 resources + protocol 2025-03-26)');
+  console.log('ALL 18 MCP E2E STDIO JSON-RPC TESTS PASSED (12/12 tools + 9 resources + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');
