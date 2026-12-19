@@ -928,6 +928,13 @@ const QLD_PAYMENT_SORTS = new Set([
   'penalty_desc',
 ]);
 
+const FED_GOV_AI_STANCES = new Set([
+  'used_with_oversight',
+  'explicitly_not_used_for_decisions',
+  'exploratory_only',
+  'not_addressed',
+]);
+
 function resolveApiBase(overrideBase) {
   const raw = overrideBase || process.env.AU_COMPLIANCE_API_BASE || DEFAULT_API_BASE;
   return String(raw).trim().replace(/\/+$/, '');
@@ -1041,4 +1048,41 @@ export async function lookupQldGovPayments(args = {}, options = {}) {
     params.include_quarters = args.include_quarters ? 'true' : 'false';
   }
   return fetchPublicApiJson('/api/v1/qld-payments', params, options);
+}
+
+/**
+ * Tool 11: Read-only proxy for GET /api/v1/gov-ai-transparency (46 Commonwealth agency AI transparency statements, CC-BY-4.0).
+ */
+export async function lookupAuFedGovAi(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowedParams = new Set(['q', 'portfolio', 'adm_stance', 'public_facing']);
+  for (const key of Object.keys(args)) {
+    if (!allowedParams.has(key)) {
+      throw new Error(`Unknown parameter "${key}". Allowed parameters: ${Array.from(allowedParams).join(', ')}.`);
+    }
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.portfolio !== undefined) {
+    if (typeof args.portfolio !== 'string') throw new Error('portfolio must be a string.');
+    if (args.portfolio.trim()) params.portfolio = args.portfolio.trim();
+  }
+  if (args.adm_stance !== undefined && args.adm_stance !== '') {
+    if (typeof args.adm_stance !== 'string' || !FED_GOV_AI_STANCES.has(args.adm_stance.trim())) {
+      throw new Error(`Invalid adm_stance "${String(args.adm_stance)}". Expected one of: ${Array.from(FED_GOV_AI_STANCES).join(', ')}.`);
+    }
+    params.adm_stance = args.adm_stance.trim();
+  }
+  if (args.public_facing !== undefined) {
+    if (typeof args.public_facing !== 'boolean') {
+      throw new Error('public_facing must be a boolean (true or false).');
+    }
+    params.public_facing = args.public_facing ? 'true' : 'false';
+  }
+  return fetchPublicApiJson('/api/v1/gov-ai-transparency', params, options);
 }

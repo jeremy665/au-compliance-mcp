@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.5.0.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
-// ping, resources/list, resources/read, tools/list, and calls all 10 tools (with local mock HTTP
-// server for the 2 read-only API proxy tools) asserting exact outputs.
+// ping, resources/list, resources/read, tools/list, and calls all 11 tools (with local mock HTTP
+// server for the 3 read-only API proxy tools) asserting exact outputs.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -70,6 +70,35 @@ const mockServer = http.createServer((req, res) => {
       sortApplied: sort,
       matchedCount: depts.length,
       departments: depts,
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/gov-ai-transparency') {
+    const pub = url.searchParams.get('public_facing');
+    const records = pub === 'true'
+      ? [
+          { agency: 'Australian Taxation Office', portfolio: 'Treasury', admStance: 'explicitly_not_used_for_decisions', publicFacingAiDisclosed: true },
+        ]
+      : [
+          { agency: 'Australian Taxation Office', portfolio: 'Treasury', admStance: 'explicitly_not_used_for_decisions', publicFacingAiDisclosed: true },
+          { agency: 'Department of Finance', portfolio: 'Finance', admStance: 'used_with_oversight', publicFacingAiDisclosed: false },
+        ];
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-fed-gov-ai-transparency-2026-12-19',
+      observedDate: '2026-12-19',
+      summary: {
+        agenciesChecked: 168,
+        uniqueRecordsVerified: 46,
+        totalWordsAcrossVerified: 40249,
+        publicFacingAiCount: 6,
+        accountableOfficialNamedCount: 35,
+        mentionsApp17SpecificallyCount: 0,
+      },
+      matchedCount: records.length,
+      records,
     }));
     return;
   }
@@ -152,10 +181,11 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 7);
+  assert.equal(resList.result.resources.length, 8);
   const resUris = resList.result.resources.map((r) => r.uri);
   assert.ok(resUris.includes('tac://adm-register/australia-2026'));
   assert.ok(resUris.includes('tac://qld-payments/australia-2026'));
+  assert.ok(resUris.includes('tac://fed-gov-ai/australia-2026'));
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
@@ -173,6 +203,9 @@ try {
   const qldResRead = await rpc('resources/read', { uri: 'tac://qld-payments/australia-2026' });
   const qldResPayload = JSON.parse(qldResRead.result.contents[0].text);
   assert.equal(qldResPayload.scorecard.departmentsVerified, 20);
+  const fedResRead = await rpc('resources/read', { uri: 'tac://fed-gov-ai/australia-2026' });
+  const fedResPayload = JSON.parse(fedResRead.result.contents[0].text);
+  assert.equal(fedResPayload.summary.uniqueRecordsVerified, 46);
 
   // 5. tools/list
   const toolsList = await rpc('tools/list', {});
@@ -188,6 +221,7 @@ try {
     'check_au_ai_laws',
     'lookup_au_adm_register',
     'lookup_qld_gov_payments',
+    'lookup_au_fed_gov_ai',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -443,7 +477,37 @@ try {
   });
   assert.equal(qldToolBadSort.result.isError, true);
 
-  // 16. Graceful error handling on invalid state
+  // 16. Tool 11: lookup_au_fed_gov_ai (proxy forwarding + validation)
+  const fedToolOk = await rpc('tools/call', {
+    name: 'lookup_au_fed_gov_ai',
+    arguments: { q: 'ATO', portfolio: 'Treasury', adm_stance: 'explicitly_not_used_for_decisions', public_facing: true },
+  });
+  assert.equal(fedToolOk.result.isError, false);
+  const fedToolData = JSON.parse(fedToolOk.result.content[0].text);
+  assert.equal(fedToolData.ok, true);
+  assert.equal(fedToolData.matchedCount, 1);
+  assert.equal(fedToolData.summary.uniqueRecordsVerified, 46);
+  assert.ok(receivedRequests.some((r) =>
+    r.pathname === '/api/v1/gov-ai-transparency'
+    && r.search.includes('q=ATO')
+    && r.search.includes('portfolio=Treasury')
+    && r.search.includes('adm_stance=explicitly_not_used_for_decisions')
+    && r.search.includes('public_facing=true')
+  ));
+
+  const fedToolBadStance = await rpc('tools/call', {
+    name: 'lookup_au_fed_gov_ai',
+    arguments: { adm_stance: 'invalid_stance' },
+  });
+  assert.equal(fedToolBadStance.result.isError, true);
+
+  const fedToolBadPub = await rpc('tools/call', {
+    name: 'lookup_au_fed_gov_ai',
+    arguments: { public_facing: 'yes' },
+  });
+  assert.equal(fedToolBadPub.result.isError, true);
+
+  // 17. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
     name: 'get_au_state_ai_benchmark',
     arguments: { state: 'ZZZ' },
@@ -451,7 +515,7 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 16 MCP E2E STDIO JSON-RPC TESTS PASSED (10/10 tools + 7 resources + protocol 2025-03-26)');
+  console.log('ALL 17 MCP E2E STDIO JSON-RPC TESTS PASSED (11/11 tools + 8 resources + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');

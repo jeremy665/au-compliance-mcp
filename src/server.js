@@ -27,6 +27,7 @@ import {
   getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
   lookupAuAdmRegister,
+  lookupAuFedGovAi,
   lookupQldGovPayments,
   validateAuAbn,
   validateAuGstInvoice,
@@ -316,6 +317,31 @@ export const TOOL_DEFINITIONS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'lookup_au_fed_gov_ai',
+    description: 'Search 46 manually verified Australian Commonwealth agency AI Transparency Statements (observed 19 Dec 2026 under DTA Standard v2.2, 40,249 words audited verbatim, CC-BY-4.0) by agency, portfolio, public-facing AI flag, Accountable Official status or ADM stance. Read-only proxy for GET /api/v1/gov-ai-transparency.',
+    annotations: {
+      title: 'Query Australian Federal Government AI Transparency Register (46 Agencies)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional agency, AI tool or keyword search (e.g. ATO, Finance, Claude, DeepSeek, Census, eSafety).' },
+        portfolio: { type: 'string', description: 'Optional Commonwealth portfolio filter (e.g. Treasury, Attorney-General, Health, Finance).' },
+        adm_stance: {
+          type: 'string',
+          enum: ['used_with_oversight', 'explicitly_not_used_for_decisions', 'exploratory_only', 'not_addressed'],
+          description: 'Optional automated decision-making stance filter.',
+        },
+        public_facing: { type: 'boolean', description: 'When true, return only agencies disclosing public-facing AI.' },
+      },
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const RESOURCE_DEFINITIONS = [
@@ -361,6 +387,12 @@ export const RESOURCE_DEFINITIONS = [
     description: 'Consolidated FY 2024-25 to FY 2026-27 Q1 scorecard, 20 active departments and 7-year longitudinal cohort derived from data.qld.gov.au, proxied from /api/v1/qld-payments.',
     mimeType: 'application/json',
   },
+  {
+    uri: 'tac://fed-gov-ai/australia-2026',
+    name: 'Australian Federal Government AI Transparency Register (46 Agencies, 19 Dec 2026)',
+    description: 'Manual full-text audit of 46 live Commonwealth agency AI transparency statements under DTA Standard v2.2 (CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
+    mimeType: 'application/json',
+  },
 ];
 
 function dispatchTool(name, args) {
@@ -385,6 +417,8 @@ function dispatchTool(name, args) {
       return lookupAuAdmRegister(args);
     case 'lookup_qld_gov_payments':
       return lookupQldGovPayments(args);
+    case 'lookup_au_fed_gov_ai':
+      return lookupAuFedGovAi(args);
     default:
       return null;
   }
@@ -401,6 +435,14 @@ async function readResourceAsync(uri) {
   }
   if (uri === 'tac://qld-payments/australia-2026') {
     const data = await lookupQldGovPayments({ include_quarters: false });
+    return {
+      uri,
+      mimeType: 'application/json',
+      text: JSON.stringify(data, null, 2),
+    };
+  }
+  if (uri === 'tac://fed-gov-ai/australia-2026') {
+    const data = await lookupAuFedGovAi({});
     return {
       uri,
       mimeType: 'application/json',
@@ -486,7 +528,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks, plus live read-only API proxies for the 169-org Automated Decision Review Register (/api/v1/adm-register) and 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments).',
+        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Provides deterministic offline ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, and ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks, plus live read-only API proxies for the 169-org Automated Decision Review Register (/api/v1/adm-register), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments), and 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency).',
       },
     };
   }
@@ -579,7 +621,7 @@ export async function handleJsonRpcMessageAsync(msg) {
   if (method === 'tools/call') {
     const toolName = params?.name;
     const toolArgs = params?.arguments && typeof params.arguments === 'object' ? params.arguments : {};
-    if (toolName === 'lookup_au_adm_register' || toolName === 'lookup_qld_gov_payments') {
+    if (toolName === 'lookup_au_adm_register' || toolName === 'lookup_qld_gov_payments' || toolName === 'lookup_au_fed_gov_ai') {
       try {
         const output = await dispatchTool(toolName, toolArgs);
         return {
@@ -606,7 +648,7 @@ export async function handleJsonRpcMessageAsync(msg) {
 
   if (method === 'resources/read') {
     const uri = params?.uri;
-    if (uri === 'tac://adm-register/australia-2026' || uri === 'tac://qld-payments/australia-2026') {
+    if (uri === 'tac://adm-register/australia-2026' || uri === 'tac://qld-payments/australia-2026' || uri === 'tac://fed-gov-ai/australia-2026') {
       try {
         const item = await readResourceAsync(uri);
         return {
