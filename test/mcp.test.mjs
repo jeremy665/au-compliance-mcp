@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.6.0.
+// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.8.0.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
-// ping, resources/list, resources/read, tools/list, and calls all 13 tools (with local mock HTTP
-// server for the 5 read-only API proxy tools) asserting exact outputs.
+// ping, resources/list, resources/read, tools/list, and calls all 17 tools (8 offline +
+// 9 read-only API proxy tools against a local mock HTTP server) asserting exact outputs.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -233,6 +233,58 @@ const mockServer = http.createServer((req, res) => {
     return;
   }
 
+  if (url.pathname === '/api/v1/public-cbc-tax') {
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-public-cbc-tax-transparency-2025-2026',
+      totalParents: 382,
+      matchedCount: 1,
+      returnedCount: 1,
+      parents: [{ reportingParent: 'Atlassian Corporation', parentJurisdictionIso: 'US', auCurrencyIso: 'USD' }],
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/rd-tax-incentive') {
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-rd-tax-incentive-entities-2023-24',
+      totalRows: 13832,
+      matchedCount: 1,
+      returnedCount: 1,
+      entities: [{ companyName: 'ATLASSIAN AUSTRALIA 1 PTY LTD', normId: '98166799542', effectiveRdAud: 236287319 }],
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/wgea-employers') {
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-wgea-large-employers-2024-25',
+      totalValidAbns: 8245,
+      matchedCount: 1,
+      returnedCount: 1,
+      employers: [{ abn: '48123123124', employerName: 'Commonwealth Bank Of Australia', totalEmployees: 38046, womenPct: 54.1 }],
+    }));
+    return;
+  }
+
+  if (url.pathname === '/api/v1/afs-licensees') {
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: 'au-asic-afs-licensees-2026-12',
+      totalLicensees: 6571,
+      matchedCount: 1,
+      returnedCount: 1,
+      licensees: [{ afslNum: '234945', licenseeName: 'COMMONWEALTH BANK OF AUSTRALIA', normId: '48123123124', dualCreditLicence: true }],
+    }));
+    return;
+  }
+
   res.writeHead(404);
   res.end(JSON.stringify({ ok: false, error: 'Not found' }));
 });
@@ -298,7 +350,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.6.0');
+  assert.equal(initRes.result.serverInfo.version, '1.8.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -311,21 +363,25 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 10);
+  assert.equal(resList.result.resources.length, 14);
   const resUris = resList.result.resources.map((r) => r.uri);
   assert.ok(resUris.includes('tac://adm-register/australia-2026'));
   assert.ok(resUris.includes('tac://qld-payments/australia-2026'));
   assert.ok(resUris.includes('tac://fed-gov-ai/australia-2026'));
   assert.ok(resUris.includes('au-compliance://austender-ai-spend'));
   assert.ok(resUris.includes('au-compliance://datasets/qld-digital-projects'));
+  assert.ok(resUris.includes('au-compliance://datasets/public-cbc-tax'));
+  assert.ok(resUris.includes('au-compliance://datasets/rd-tax-incentive'));
+  assert.ok(resUris.includes('au-compliance://datasets/wgea-employers'));
+  assert.ok(resUris.includes('au-compliance://datasets/afs-licensees'));
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
   assert.equal(absPayload.states.length, 8);
   const manifestRes = await rpc('resources/read', { uri: 'au-compliance://datasets/manifest-dec-2026' });
   const manifestPayload = JSON.parse(manifestRes.result.contents[0].text);
-  assert.equal(manifestPayload.datasets.length, 13);
-  assert.equal(manifestPayload.releaseDate, '2026-12-19');
+  assert.equal(manifestPayload.datasets.length, 17);
+  assert.equal(manifestPayload.releaseDate, '2026-12-20');
   assert.equal(manifestPayload.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
   for (const id of [
     'au-automated-decision-register-2026-12-19',
@@ -333,6 +389,10 @@ try {
     'au-fed-gov-ai-transparency-2026-12-19',
     'au-austender-ai-contracts-2025-2026',
     'au-qld-gov-digital-projects-2026-12-19',
+    'au-public-cbc-tax-transparency-2025-2026',
+    'au-rd-tax-incentive-entities-2023-24',
+    'au-wgea-large-employers-2024-25',
+    'au-asic-afs-licensees-2026-12',
   ]) {
     assert.ok(manifestPayload.datasets.some((d) => d.id === id), `manifest resource missing ${id}`);
   }
@@ -399,6 +459,10 @@ try {
     'lookup_au_fed_gov_ai',
     'lookup_au_austender_ai',
     'lookup_au_qld_digital_projects',
+    'lookup_au_public_cbc_tax',
+    'lookup_au_rd_tax_incentive',
+    'lookup_au_wgea_employers',
+    'lookup_au_afs_licensees',
   ]);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
@@ -570,9 +634,9 @@ try {
   const dsAll = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: {} });
   const dsAllData = JSON.parse(dsAll.result.content[0].text);
   assert.equal(dsAll.result.isError, false);
-  assert.equal(dsAllData.datasetCount, 13);
-  assert.equal(dsAllData.totalFiles, 26);
-  assert.equal(dsAllData.releaseDate, '2026-12-19');
+  assert.equal(dsAllData.datasetCount, 17);
+  assert.equal(dsAllData.totalFiles, 34);
+  assert.equal(dsAllData.releaseDate, '2026-12-20');
   assert.equal(dsAllData.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
   assert.ok(dsAllData.datasets.some((d) => d.id === 'au-qld-gov-digital-projects-2026-12-19'));
   const qdpManifestEntry = dsAllData.datasets.find((d) => d.id === 'au-qld-gov-digital-projects-2026-12-19');
@@ -789,6 +853,46 @@ try {
   assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.activeInFlightCount, 129);
   assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.closedCount, 4);
   assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.qldDigitalProjects.explicitAiCount, 0);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.wgeaEmployers.combinedValidAbns, 8245);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.wgeaEmployers.excludesEmployerGpgPct, true);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.afsLicensees.totalLicensees, 6571);
+  assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.afsLicensees.dualAfsCreditTotal, 308);
+
+  // 19b. Tools 14-17 & Resources 11-14 (CBC, R&DTI, WGEA, ASIC AFS)
+  for (const [toolName, args, expectedPath] of [
+    ['lookup_au_public_cbc_tax', { q: 'Atlassian', parent_jurisdiction: 'US', in_adm_register: true, limit: 10 }, '/api/v1/public-cbc-tax'],
+    ['lookup_au_rd_tax_incentive', { abn: '98 166 799 542', income_year: '2023-24', limit: 10 }, '/api/v1/rd-tax-incentive'],
+    ['lookup_au_wgea_employers', { abn: '48 123 123 124', policy: 'pay_gap_analysis', cross_join: 'afs_licensees', limit: 10 }, '/api/v1/wgea-employers'],
+    ['lookup_au_afs_licensees', { afsl: '234945', state: 'NSW', client_scope: 'retail', cross_join: 'dual_credit', limit: 10 }, '/api/v1/afs-licensees'],
+  ]) {
+    const r = await rpc('tools/call', { name: toolName, arguments: args });
+    assert.equal(r.result.isError, false, `${toolName} should pass`);
+    const body = JSON.parse(r.result.content[0].text);
+    assert.equal(body.ok, true);
+    assert.ok(receivedRequests.some((req) => req.pathname === expectedPath), `expected proxy hit on ${expectedPath}`);
+  }
+  for (const [uri, field, expected] of [
+    ['au-compliance://datasets/public-cbc-tax', 'totalParents', 382],
+    ['au-compliance://datasets/rd-tax-incentive', 'totalRows', 13832],
+    ['au-compliance://datasets/wgea-employers', 'totalValidAbns', 8245],
+    ['au-compliance://datasets/afs-licensees', 'totalLicensees', 6571],
+  ]) {
+    const r = await rpc('resources/read', { uri });
+    assert.equal(JSON.parse(r.result.contents[0].text)[field], expected);
+  }
+  // Strict validation on new tools
+  assert.equal((await rpc('tools/call', { name: 'lookup_au_wgea_employers', arguments: { anzsic_code: '70' } })).result.isError, true);
+  assert.equal((await rpc('tools/call', { name: 'lookup_au_afs_licensees', arguments: { afsl: 'abc' } })).result.isError, true);
+
+  // Round-2 MEDIUM 2 regression: non-object arguments (false, null, array, primitive) return JSON-RPC -32602 with ZERO outbound proxy calls
+  const reqCountBeforeBadArgs = receivedRequests.length;
+  for (const badArgs of [false, null, [], 'bad', 123]) {
+    const rOffline = await rpc('tools/call', { name: 'validate_au_abn', arguments: badArgs });
+    assert.equal(rOffline.error?.code, -32602, `Expected -32602 for offline tool with arguments=${JSON.stringify(badArgs)}`);
+    const rProxy = await rpc('tools/call', { name: 'lookup_au_wgea_employers', arguments: badArgs });
+    assert.equal(rProxy.error?.code, -32602, `Expected -32602 for proxy tool with arguments=${JSON.stringify(badArgs)}`);
+  }
+  assert.equal(receivedRequests.length, reqCountBeforeBadArgs, 'Malformed arguments must never dispatch outbound proxy HTTP requests');
 
   // 20. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
@@ -798,7 +902,7 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 20 MCP E2E STDIO JSON-RPC TESTS PASSED (13/13 tools + 10 resources + protocol 2025-03-26)');
+  console.log('ALL 24 MCP E2E STDIO JSON-RPC TESTS PASSED (17/17 tools + 14 resources + 17 datasets + protocol 2025-03-26)');
 } finally {
   child.stdin.end();
   child.kill('SIGTERM');

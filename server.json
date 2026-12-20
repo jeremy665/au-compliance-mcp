@@ -2,19 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.jeremy665/au-compliance-mcp",
   "title": "AU Compliance MCP",
-  "description": "AU ABN/GST, 167 ADM, QLD SME, 46 fed AI, AusTender, QLD IT & 13 datasets.",
+  "description": "AU ABN/GST, 167 ADM, QLD SME, 46 fed AI, AusTender, CBC, R&DTI, WGEA, ASIC AFS & 17 datasets.",
   "websiteUrl": "https://theaiconsultancy.com.au/mcp-server/",
   "repository": {
     "url": "https://github.com/jeremy665/au-compliance-mcp",
     "source": "github"
   },
-  "version": "1.6.0",
+  "version": "1.8.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "au-compliance-mcp",
-      "version": "1.6.0",
+      "version": "1.8.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

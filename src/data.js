@@ -145,9 +145,8 @@ export const AU_ASSETS_INDEX = {
 export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
   "schemaVersion": "1.0.0",
   "publisher": "The AI Consultancy Australia",
-  "releaseDate": "2026-12-19",
+  "releaseDate": "2026-12-20",
   "catalogUrl": "https://theaiconsultancy.com.au/datasets/",
-  "manifestUrl": "https://theaiconsultancy.com.au/datasets/manifest.json",
   "researchHubUrl": "https://theaiconsultancy.com.au/research/",
   "licenceUrl": "https://theaiconsultancy.com.au/terms/#open-data-licence",
   "datasets": [
@@ -499,6 +498,114 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "rows": 133,
           "bytes": 217464,
           "sha256": "520b65c790035325dc75deb4b4c0100b7f30d138934cfd82c274aec772c04cdb"
+        }
+      ]
+    },
+    {
+      "id": "au-public-cbc-tax-transparency-2025-2026",
+      "stem": "au-public-cbc-tax-transparency-2025-2026",
+      "name": "Australia Public Country-by-Country (CBC) Multinational Tax Transparency Dataset (382 Parents, 1,677 Normalised Rows)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-public-cbc-tax-transparency-benchmark/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-2.5-AU (ATO Public CBC) / CC-BY-3.0-AU (ATO CTT) / CC-BY-4.0 (ISO normalisation & joins)",
+      "scopeNote": "382 multinational reporting parents and 1,677 ISO-normalised jurisdiction rows (49,447 group-member rows indexed; strictly currency-stratified; blank fields do not indicate non-compliance).",
+      "files": [
+        {
+          "filename": "au-public-cbc-tax-transparency-2025-2026.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-public-cbc-tax-transparency-2025-2026.csv",
+          "encodingFormat": "text/csv",
+          "rows": 1677,
+          "bytes": 279672,
+          "sha256": "9503199c1f24d74a6c006672cffab61eadd0d1b5f779e0b8334cf92f07fad961"
+        },
+        {
+          "filename": "au-public-cbc-tax-transparency-2025-2026.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-public-cbc-tax-transparency-2025-2026.json",
+          "encodingFormat": "application/json",
+          "rows": 1677,
+          "bytes": 1278227,
+          "sha256": "c280dc0878398f43658b0555dffe4486bd031e8ec10f64ac73774fc72a80239c"
+        }
+      ]
+    },
+    {
+      "id": "au-rd-tax-incentive-entities-2023-24",
+      "stem": "au-rd-tax-incentive-entities-2023-24",
+      "name": "Australian R&D Tax Incentive Entity Index (2023-24 Report, 13,832 Rows, 13,606 Unique Entities)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-rd-tax-incentive-benchmark/",
+      "updated": "2026-12-19",
+      "licenseLabel": "CC-BY-2.5-AU (ATO R&DTI source) / CC-BY-3.0-AU (ATO CTT & AusTender) / CC-BY-4.0 (audit & joins)",
+      "scopeNote": "13,832 R&D rows across 13,606 unique verified ABNs/ACNs (13,490 in 2023-24 + 342 prior-year rows separated; notional deductions less feedstock adjustments, not cash refunds).",
+      "files": [
+        {
+          "filename": "au-rd-tax-incentive-entities-2023-24.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-rd-tax-incentive-entities-2023-24.csv",
+          "encodingFormat": "text/csv",
+          "rows": 13832,
+          "bytes": 1264578,
+          "sha256": "b77c83ccdd7b7cf3cabfac474bd8953c71f191991c7db0904b35706539b3919b"
+        },
+        {
+          "filename": "au-rd-tax-incentive-entities-2023-24.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-rd-tax-incentive-entities-2023-24.json",
+          "encodingFormat": "application/json",
+          "rows": 13832,
+          "bytes": 1741135,
+          "sha256": "4dfb5019bb403ca158eab86bfcc9873342f7f37113c841c2d79332406babde66"
+        }
+      ]
+    },
+    {
+      "id": "au-wgea-large-employers-2024-25",
+      "stem": "au-wgea-large-employers-2024-25",
+      "name": "Australian WGEA 2024-25 Employer Workforce, ANZSIC & Questionnaire Registry (8,245 ABNs)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-wgea-workforce-governance-benchmark/",
+      "updated": "2026-12-20",
+      "licenseLabel": "CC-BY-3.0-AU (WGEA 2024-25 source) / CC-BY-4.0 (ABN roll-up, hygiene fixes & joins)",
+      "scopeNote": "8,245 Mod-89 valid ABNs across 19 ANZSIC divisions & 438 classes (5,283,517 valid-ABN employees; 1,476 NA-ABN buckets separated; does NOT include employer gender pay gap %).",
+      "files": [
+        {
+          "filename": "au-wgea-large-employers-2024-25.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-wgea-large-employers-2024-25.csv",
+          "encodingFormat": "text/csv",
+          "rows": 8245,
+          "bytes": 1981581,
+          "sha256": "157e06850ad3d6c10dff44f59a8c8ff413d48716d727334fabb6ba5f6eb1d513"
+        },
+        {
+          "filename": "au-wgea-large-employers-2024-25.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-wgea-large-employers-2024-25.json",
+          "encodingFormat": "application/json",
+          "rows": 8245,
+          "bytes": 2123292,
+          "sha256": "d5dd62a0fc5aeb2b94e81ba886015caff353130546744b340e9fc753724d8954"
+        }
+      ]
+    },
+    {
+      "id": "au-asic-afs-licensees-2026-12",
+      "stem": "au-asic-afs-licensees-2026-12",
+      "name": "Australian Financial Services (AFS) Licensee & Dual-Licence Registry (ASIC Dec 2026, 6,571 Licensees)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-afs-licensees-benchmark/",
+      "updated": "2026-12-20",
+      "licenseLabel": "CC-BY-3.0-AU (ASIC AFS & Credit Licensee datasets) / CC-BY-4.0 (parsing & cross-joins)",
+      "scopeNote": "6,571 current ASIC AFS licensees with deterministic textual authorisation indicators, 308 dual AFS+Credit licences and exact ABN/ADM cross-joins (current snapshot; verify live conditions on ASIC Connect).",
+      "files": [
+        {
+          "filename": "au-asic-afs-licensees-2026-12.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-asic-afs-licensees-2026-12.csv",
+          "encodingFormat": "text/csv",
+          "rows": 6571,
+          "bytes": 1374335,
+          "sha256": "353152175825d03f6d1310a493cdada10bfee7a69086df3bebd0a380ccadb25d"
+        },
+        {
+          "filename": "au-asic-afs-licensees-2026-12.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-asic-afs-licensees-2026-12.json",
+          "encodingFormat": "application/json",
+          "rows": 6571,
+          "bytes": 1188557,
+          "sha256": "b1f983202cb8d4bb6ea492e5014718902eb88c88ba92e30b756206c37ada060a"
         }
       ]
     }
@@ -1042,7 +1149,7 @@ export const AU_SECTOR_STUDIES_DEC_2026 = {
 // Synchronised headline snapshots for live register Datasets #9-#13 (observed 19 December 2026).
 // Mirrors canonical engines in theaiconsultancy.com.au/engine/ (zero em dashes).
 export const AU_REGISTER_SNAPSHOTS_DEC_2026 = {
-  observedDate: '2026-12-19',
+  observedDate: '2026-12-20',
   admRegister: {
     datasetId: 'au-automated-decision-register-2026-12-19',
     verifiedOrgCount: 167,
@@ -1137,5 +1244,74 @@ export const AU_REGISTER_SNAPSHOTS_DEC_2026 = {
     combinedApprovedAud: 2580708294,
     explicitAiCount: 0,
     qhBlankCellCaveat: 'Queensland Health (100 of 133 initiatives, 75.2%) leaves non-Y variance cells blank instead of writing N.',
+  },
+  publicCbcTax: {
+    datasetId: 'au-public-cbc-tax-transparency-2025-2026',
+    reportingParents: 382,
+    taxFinancialRows: 1677,
+    groupMemberRows: 49447,
+    isoCurrenciesReported: 15,
+    ctt2425ParentsMatched: 244,
+    admOrgsMatched: 58,
+    rdti2324ParentsMatched: 97,
+  },
+  rdTaxIncentive: {
+    datasetId: 'au-rd-tax-incentive-entities-2023-24',
+    totalRows: 13832,
+    uniqueEntities: 13606,
+    primary2324Rows: 13490,
+    primary2324EffectiveAud: 16671259291,
+    combinedAmendedRows: 408,
+    corpTax2425Matched: 561,
+    austenderAiMatched: 9,
+  },
+  wgeaEmployers: {
+    datasetId: 'au-wgea-large-employers-2024-25',
+    combinedValidAbns: 8245,
+    workforceCompValidAbns: 8239,
+    questionnaireOnlyAbns: 6,
+    workforceCompOnlyAbns: 6,
+    naAbnOrgBuckets: 1476,
+    naAbnHeadcount: 143304,
+    validAbnHeadcount: 5283517,
+    validWomenPct: 51.6,
+    validWomenManagersPct: 43.0,
+    validWomenCeoPct: 23.2,
+    multiAbnCorporateGroups: 958,
+    rdti2324StrictMatched: 303,
+    rdtiMatched: 303,
+    austenderAiMatched: 25,
+    corpTax2425Matched: 1114,
+    afsLicenseesMatched: 202,
+    admRegisterMatched: 39,
+    admExactEntityCount: 36,
+    admAuSubsidiaryCount: 3,
+    excludesEmployerGpgPct: true,
+  },
+  afsLicensees: {
+    datasetId: 'au-asic-afs-licensees-2026-12',
+    sourceModified: '2026-12-16',
+    totalLicensees: 6571,
+    validAbn11Count: 6371,
+    validAcn9Count: 199,
+    anomalyIdCount: 1,
+    retailClientsCount: 4287,
+    wholesaleOnlyCount: 2281,
+    dualAfsCreditTotal: 308,
+    wgeaMatched: 202,
+    rdti2324StrictMatched: 64,
+    rdtiMatched: 64,
+    corpTax2425Matched: 160,
+    admRegisterMatched: 59,
+    admExactEntityCount: 46,
+    admAuSubsidiaryCount: 13,
+    financialProductAdviceTextCount: 4580,
+    generalAdviceOnlyCount: 1750,
+    classAdviceOnlyCount: 1,
+    noAdviceStatedCount: 239,
+    unknownBlankConditionCount: 1,
+    superTrusteeServiceCount: 51,
+    admSuperFundsMatched: 14,
+    admSuperFundsWithCustomerReview: 0,
   },
 };

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { SERVER_INFO, startStdioServer } from '../src/server.js';
+import { SERVER_INFO, TOOL_DEFINITIONS, startStdioServer } from '../src/server.js';
 
 const arg = process.argv[2];
 if (arg === '--version' || arg === '-v') {
@@ -7,6 +7,11 @@ if (arg === '--version' || arg === '-v') {
   process.exit(0);
 }
 if (arg === '--help' || arg === '-h') {
+  const toolLines = TOOL_DEFINITIONS.map((t, idx) => {
+    const num = String(idx + 1).padStart(2, ' ');
+    const summary = String(t.description || '').split(/\.\s+/)[0].slice(0, 96);
+    return `  ${num}. ${t.name.padEnd(30, ' ')} ${summary}`;
+  });
   process.stdout.write(
     [
       `${SERVER_INFO.name} v${SERVER_INFO.version} (MIT)`,
@@ -18,12 +23,8 @@ if (arg === '--help' || arg === '-h') {
       '  au-compliance-mcp --version Print package version',
       '  au-compliance-mcp --help    Show this help text',
       '',
-      'Tools exposed:',
-      '  1. validate_au_abn            ATO Modulus-89 11-digit ABN checksum validator',
-      '  2. validate_au_gst_invoice    ATO s 29-70 tax invoice & mixed GST/GST-free validator',
-      '  3. audit_app_17_adm_clause    Privacy Act APP 1.7-1.9 ADM & APP 8 policy auditor',
-      '  4. estimate_au_ai_tco         3-Year Australian AI automation TCO & lock-in estimator',
-      '  5. get_au_state_ai_benchmark  ABS 8165.0 June 2026 state counts + Dec 2026 AU sector studies',
+      `Tools exposed (${TOOL_DEFINITIONS.length}):`,
+      ...toolLines,
     ].join('\n') + '\n'
   );
   process.exit(0);

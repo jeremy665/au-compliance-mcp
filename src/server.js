@@ -27,9 +27,13 @@ import {
   getAuSectorAiBenchmark,
   getAuStateAiBenchmark,
   lookupAuAdmRegister,
+  lookupAuAfsLicensees,
   lookupAuAusTenderAi,
   lookupAuFedGovAi,
+  lookupAuPublicCbcTax,
   lookupAuQldDigitalProjects,
+  lookupAuRdTaxIncentive,
+  lookupAuWgeaEmployers,
   lookupQldGovPayments,
   validateAuAbn,
   validateAuGstInvoice,
@@ -37,7 +41,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.6.0',
+  version: '1.8.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -220,7 +224,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_open_dataset_manifest',
-    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY-4.0/CC-BY-3.0-AU/Other (Open) licence metadata for the embedded offline manifest of all 13 open Australian AI, Privacy Act & public-sector datasets (26 CSV/JSON files, updated 19 December 2026) at theaiconsultancy.com.au/datasets/.',
+    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY licence metadata for the embedded offline manifest of all 17 open Australian AI, Privacy Act & federal/state public-sector datasets (34 CSV/JSON files, updated 20 December 2026) at theaiconsultancy.com.au/datasets/.',
     annotations: {
       title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
       readOnlyHint: true,
@@ -413,6 +417,110 @@ export const TOOL_DEFINITIONS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'lookup_au_public_cbc_tax',
+    description: 'Search all 382 multinational reporting parents and 1,677 ISO-normalised jurisdiction rows from Australia first Public Country-by-Country (CBC) tax release (ATO CC BY 2.5 AU, strictly currency-stratified, cross-joined to Corporate Tax Transparency 2024-25, ADM Register and R&D Tax Incentive). Read-only proxy for GET /api/v1/public-cbc-tax.',
+    annotations: {
+      title: 'Query Australia Public CBC Multinational Tax Dataset (382 Parents)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional reporting parent, ABN or ISO code search.' },
+        parent_jurisdiction: { type: 'string', description: 'Optional 2-letter ISO code of the global parent tax jurisdiction (e.g. AU, US, GB).' },
+        specified_jurisdiction: { type: 'string', description: 'Optional 2-letter ISO code from Australia 40 specified jurisdictions (e.g. SG, HK, CH).' },
+        currency: { type: 'string', description: 'Optional 3-letter ISO 4217 currency code of the Australia row (e.g. AUD, USD, EUR).' },
+        in_corp_tax: { type: 'boolean', description: 'Filter to parents matched to ATO Corporate Tax Transparency 2024-25.' },
+        in_adm_register: { type: 'boolean', description: 'Filter to parents matched to verified organisations in our 167-org ADM Register.' },
+        in_rdti: { type: 'boolean', description: 'Filter to parents matched to ATO R&D Tax Incentive 2023-24 claimants.' },
+        anomaly_only: { type: 'boolean', description: 'Filter to parents with raw ATO data-hygiene anomalies.' },
+        include_jurisdiction_rows: { type: 'boolean', description: 'When true, embed individual normalised jurisdiction rows.' },
+        sort: { type: 'string', enum: ['au_employees_desc', 'spec40_desc', 'members_desc', 'ctt_income_desc', 'name_asc'] },
+        limit: { type: 'integer', minimum: 1, maximum: 400 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'lookup_au_rd_tax_incentive',
+    description: 'Search all 13,832 checksum-verified rows (13,606 unique ABNs/ACNs) in the ATO R&D Tax Incentive Report 2023-24 (CC BY 2.5 AU, separating primary 2023-24 from prior years, original vs 408 amended claims, exact ABN cross-joins to CTT, AusTender AI, ADM Register and Public CBC). Read-only proxy for GET /api/v1/rd-tax-incentive.',
+    annotations: {
+      title: 'Query Australian R&D Tax Incentive Entity Index (13,832 Rows)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional company name or ABN/ACN substring search.' },
+        abn: { type: 'string', description: 'Optional exact 11-digit ABN, 9-digit ACN, or 6-8 digit raw ACN lookup.' },
+        income_year: { type: 'string', enum: ['all', '2023-24', '2022-23', '2021-22'] },
+        min_aud: { type: 'number', minimum: 0 },
+        cross_join: { type: 'string', enum: ['all', 'corp_tax', 'austender_ai', 'adm_register', 'public_cbc', 'amended'] },
+        sort: { type: 'string', enum: ['effective_desc', 'effective_asc', 'original_desc', 'name_asc'] },
+        limit: { type: 'integer', minimum: 1, maximum: 200 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'lookup_au_wgea_employers',
+    description: 'Search all 8,245 Mod-89 valid employer ABNs from the WGEA 2024-25 public dataset ZIP (data.gov.au, CC BY 3.0 AU; 7 employer data CSVs plus 1 question catalogue CSV, 5.28M valid-ABN staff, 19 ANZSIC divisions, 10 selected self-reported questionnaire indicators, 958 multi-ABN corporate groups, exact ABN joins to strict 2023-24 R&DTI [303], AusTender AI [25], CTT 2024-25 [1,114], ASIC AFS Licensees [202] and ADM Register [39]; does NOT contain employer gender pay gap %). Read-only proxy for GET /api/v1/wgea-employers.',
+    annotations: {
+      title: 'Query WGEA 2024-25 Employer Workforce & Questionnaire Registry (8,245 ABNs)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional employer, corporate group, ANZSIC class/division, exact 4-digit ANZSIC code or 5+ digit ABN search.' },
+        abn: { type: 'string', description: 'Optional exact 11-digit ABN lookup.' },
+        division: { type: 'string', description: 'Optional ANZSIC division substring filter.' },
+        anzsic_code: { type: 'string', description: 'Optional exact 4-digit ANZSIC industry code.' },
+        size_band: { type: 'string', enum: ['all', '<250', '250-499', '500-999', '1000-4999', '5000+'] },
+        policy: { type: 'string', enum: ['all', 'ge_policy', 'di_policy', 'ge_targets', 'pay_equity_policy', 'pay_gap_analysis', 'employee_consultation', 'flex_work_policy', 'paid_parental_leave', 'sexual_harassment_policy', 'domestic_violence_policy'] },
+        cross_join: { type: 'string', enum: ['all', 'rdti', 'austender_ai', 'corp_tax', 'afs_licensees', 'adm_register', 'multi_abn_group', 'questionnaire_only', 'workforce_only'] },
+        sort: { type: 'string', enum: ['employees_desc', 'employees_asc', 'women_pct_desc', 'women_mgr_pct_desc', 'name_asc'] },
+        limit: { type: 'integer', minimum: 1, maximum: 200 },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'lookup_au_afs_licensees',
+    description: 'Search all 6,571 active Australian Financial Services (AFS) licensees from ASIC afs_lic_202612.csv (16 Dec 2026, CC BY 3.0 AU) with deterministic textual authorisation indicators (5 advice tiers, 51 super trustee services), 308 dual AFS+Credit licences, and audited cross-joins to WGEA [202], strict 2023-24 R&DTI [64], Corporate Tax Transparency [160] and ADM Register [59: 46 exact_entity, 13 au_subsidiary]. Verify formal conditions on ASIC Connect. Read-only proxy for GET /api/v1/afs-licensees.',
+    annotations: {
+      title: 'Query ASIC AFS Licensees & Dual-Licence Registry (6,571 Licensees)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        q: { type: 'string', description: 'Optional licensee name, locality, or numeric AFSL # / Credit Licence # / ABN / ACN search.' },
+        afsl: { type: 'string', description: 'Optional exact 5 to 7 digit ASIC AFS Licence number.' },
+        abn: { type: 'string', description: 'Optional exact 11-digit ABN or 9-digit ACN lookup.' },
+        state: { type: 'string', enum: ['all', 'NSW', 'VIC', 'QLD', 'WA', 'SA', 'ACT', 'TAS', 'NT', 'INTL'] },
+        client_scope: { type: 'string', enum: ['all', 'retail', 'wholesale', 'retail_and_wholesale', 'wholesale_only', 'retail_only'] },
+        authorisation: { type: 'string', enum: ['all', 'retail_clients', 'wholesale_clients', 'financial_product_advice', 'general_advice_only', 'class_advice_only', 'dealing', 'managed_investment_schemes', 'superannuation', 'super_trustee_service', 'derivatives', 'general_insurance', 'life_products', 'deposit_payment', 'securities', 'market_maker', 'custodial', 'claims_handling', 'mda_service', 'foreign_exchange', 'carbon_units'] },
+        cross_join: { type: 'string', enum: ['all', 'dual_credit', 'wgea', 'rdti', 'corp_tax', 'adm_register'] },
+        sort: { type: 'string', enum: ['featured', 'start_desc', 'start_asc', 'name_asc', 'afsl_asc'] },
+        limit: { type: 'integer', minimum: 1, maximum: 200 },
+      },
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const RESOURCE_DEFINITIONS = [
@@ -430,8 +538,8 @@ export const RESOURCE_DEFINITIONS = [
   },
   {
     uri: 'au-compliance://datasets/manifest-dec-2026',
-    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (13 Datasets, SHA-256 Verified)',
-    description: 'Canonical manifest of 13 static CSV/JSON datasets (26 files) published under MIT, CC-BY-4.0, CC-BY-3.0-AU and Other (Open) at theaiconsultancy.com.au/datasets/ (updated 19 December 2026).',
+    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (17 Datasets, SHA-256 Verified)',
+    description: 'Canonical manifest of 17 static CSV/JSON datasets (34 files) published under MIT, CC-BY-4.0, CC-BY-3.0-AU, CC-BY-2.5-AU and Other (Open) at theaiconsultancy.com.au/datasets/ (updated 20 December 2026).',
     mimeType: 'application/json',
   },
   {
@@ -476,6 +584,30 @@ export const RESOURCE_DEFINITIONS = [
     description: 'Forensic audit of all 21 active Queensland Government departments on data.qld.gov.au (15 reporting 133 initiatives, 6 nil returns; 19 CC-BY-4.0, QH CC-BY-3.0-AU, DPI Other Open). Active (129, A$2.24B) vs Closed (4, A$336.2M) separated; 0/133 explicit AI disclosed; QH blank-cell caveat. Proxied from /api/v1/qld-digital-projects.',
     mimeType: 'application/json',
   },
+  {
+    uri: 'au-compliance://datasets/public-cbc-tax',
+    name: 'Australia Public CBC Multinational Tax Transparency Dataset (382 Parents, 1,677 Rows)',
+    description: 'Losslessly ISO-normalised ATO Public CBC Reporting 2025 dataset (CC BY 2.5 AU), strictly currency-stratified across 15 ISO currencies with 157 raw jurisdiction variants fixed and cross-joins to Corporate Tax Transparency 2024-25, ADM Register and R&D Tax Incentive. Proxied from /api/v1/public-cbc-tax.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/rd-tax-incentive',
+    name: 'Australian R&D Tax Incentive Entity Index (2023-24 Report, 13,832 Rows)',
+    description: 'Checksum-audited ATO R&D Tax Incentive 2023-24 index (13,490 in 2023-24 + 342 prior-year rows separated, original vs 408 amended amounts, exact ABN joins to CTT, AusTender AI, ADM Register and Public CBC). Proxied from /api/v1/rd-tax-incentive.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/wgea-employers',
+    name: 'Australian WGEA 2024-25 Employer Workforce & Questionnaire Registry (8,245 ABNs)',
+    description: 'ABN-rolled-up WGEA 2024-25 employer workforce scale, 19 ANZSIC divisions, management/CEO gender composition, 10 selected self-reported questionnaire indicators, 958 multi-ABN corporate groups and exact ABN joins (CC BY 3.0 AU; does not contain employer gender pay gap %). Proxied from /api/v1/wgea-employers.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/afs-licensees',
+    name: 'Australian Financial Services (AFS) Licensees & Dual-Licence Registry (ASIC Dec 2026, 6,571 Licensees)',
+    description: 'Complete structured index of all 6,571 active ASIC AFS licensees (updated 16 Dec 2026, CC BY 3.0 AU) with deterministic textual authorisation indicators (5 advice tiers, 51 super trustee services), 308 dual AFS+Credit licences and audited cross-joins to WGEA, strict 2023-24 R&DTI, Corporate Tax Transparency and ADM Register. Proxied from /api/v1/afs-licensees.',
+    mimeType: 'application/json',
+  },
 ];
 
 function dispatchTool(name, args) {
@@ -506,6 +638,14 @@ function dispatchTool(name, args) {
       return lookupAuAusTenderAi(args);
     case 'lookup_au_qld_digital_projects':
       return lookupAuQldDigitalProjects(args);
+    case 'lookup_au_public_cbc_tax':
+      return lookupAuPublicCbcTax(args);
+    case 'lookup_au_rd_tax_incentive':
+      return lookupAuRdTaxIncentive(args);
+    case 'lookup_au_wgea_employers':
+      return lookupAuWgeaEmployers(args);
+    case 'lookup_au_afs_licensees':
+      return lookupAuAfsLicensees(args);
     default:
       return null;
   }
@@ -514,43 +654,39 @@ function dispatchTool(name, args) {
 async function readResourceAsync(uri) {
   if (uri === 'tac://adm-register/australia-2026') {
     const data = await lookupAuAdmRegister({ limit: 50 });
-    return {
-      uri,
-      mimeType: 'application/json',
-      text: JSON.stringify(data, null, 2),
-    };
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
   }
   if (uri === 'tac://qld-payments/australia-2026') {
     const data = await lookupQldGovPayments({ include_quarters: false });
-    return {
-      uri,
-      mimeType: 'application/json',
-      text: JSON.stringify(data, null, 2),
-    };
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
   }
   if (uri === 'tac://fed-gov-ai/australia-2026') {
     const data = await lookupAuFedGovAi({});
-    return {
-      uri,
-      mimeType: 'application/json',
-      text: JSON.stringify(data, null, 2),
-    };
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
   }
   if (uri === 'au-compliance://austender-ai-spend') {
     const data = await lookupAuAusTenderAi({ limit: 50 });
-    return {
-      uri,
-      mimeType: 'application/json',
-      text: JSON.stringify(data, null, 2),
-    };
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
   }
   if (uri === 'au-compliance://datasets/qld-digital-projects') {
     const data = await lookupAuQldDigitalProjects({ limit: 133 });
-    return {
-      uri,
-      mimeType: 'application/json',
-      text: JSON.stringify(data, null, 2),
-    };
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
+  }
+  if (uri === 'au-compliance://datasets/public-cbc-tax') {
+    const data = await lookupAuPublicCbcTax({ limit: 50 });
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
+  }
+  if (uri === 'au-compliance://datasets/rd-tax-incentive') {
+    const data = await lookupAuRdTaxIncentive({ income_year: '2023-24', limit: 50 });
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
+  }
+  if (uri === 'au-compliance://datasets/wgea-employers') {
+    const data = await lookupAuWgeaEmployers({ limit: 50 });
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
+  }
+  if (uri === 'au-compliance://datasets/afs-licensees') {
+    const data = await lookupAuAfsLicensees({ limit: 50 });
+    return { uri, mimeType: 'application/json', text: JSON.stringify(data, null, 2) };
   }
   return readResource(uri);
 }
@@ -602,6 +738,19 @@ function readResource(uri) {
   return null;
 }
 
+function extractToolArgs(params) {
+  if (!params || typeof params !== 'object' || Array.isArray(params)) {
+    return { ok: false, error: 'Invalid params: expected a JSON object.' };
+  }
+  if (params.arguments === undefined) {
+    return { ok: true, args: {} };
+  }
+  if (params.arguments === null || typeof params.arguments !== 'object' || Array.isArray(params.arguments)) {
+    return { ok: false, error: 'Invalid arguments: expected a JSON object.' };
+  }
+  return { ok: true, args: params.arguments };
+}
+
 export function handleJsonRpcMessage(msg) {
   if (!msg || typeof msg !== 'object' || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') {
     return {
@@ -631,7 +780,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/). Eight core tools run 100% offline with zero outbound network requests: ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories), and the embedded 13-dataset (26-file) open CSV/JSON manifest. Five live register lookup tools and their matching live resources make outbound read-only HTTPS GET requests to theaiconsultancy.com.au/api/v1/* (transmitting supplied query parameters): 167-org Automated Decision Review Register (/api/v1/adm-register: 26/117 customer review, 21 explicit human + 5 review-request route; 19/117 AU query incl. P&N Bank; 23/117 internal oversight only; ANU Commonwealth Privacy Act note), 20-department QLD Government SME Payment Benchmark (/api/v1/qld-payments, August 2025 policy, fixed 12.43% FY 2026-27 QRO rate independent of financing rate), 46-agency Federal Government AI Transparency Register (/api/v1/gov-ai-transparency, 13 PGPA portfolio groups, 12 DTA Standard v2.2 checks incl. defence_nic scope, 34 named / 12 not named on-page AO role titles, 24/46 restrict/no autonomous decision AI), 134 AusTender AI & automation contract notices (/api/v1/austender-ai-spend, RMG 423 max contract values, GRDC PGPA Rule s 30, 3 verbatim Anthropic PBC vs 2 ASD Anthropic Team T1, 59 AU private/specialist [52 firms], 7/6/4 Copilot split, 12 Appendix A exemptions restored, +15.95% net / +81.52% amended subset), and 133 Queensland Government Digital & IT Projects (/api/v1/qld-digital-projects, 21 active departments, Active 129 A$2.24B vs Closed 4 A$336.2M, 0/133 explicit AI disclosed, 63 active / 66 combined lifetime delivery-delay event flag [53/63 active Green] distinct from 5 active snapshot-overdue, QH blank-cell caveat, per-dept licences).',
+        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/, v1.8.0). Eight core tools run 100% offline with zero outbound network requests: ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories), and the embedded 17-dataset (34-file) open CSV/JSON manifest. Nine live register lookup tools and their matching live resources make outbound read-only HTTPS GET requests to theaiconsultancy.com.au/api/v1/* (transmitting supplied query parameters): 167-org ADM Review Register (/api/v1/adm-register), 20-dept QLD SME Payment Benchmark (/api/v1/qld-payments), 46-agency Federal AI Transparency Register (/api/v1/gov-ai-transparency), 134 AusTender AI contracts (/api/v1/austender-ai-spend), 133 QLD Digital & IT Projects (/api/v1/qld-digital-projects), 382 ATO Public CBC multinationals (/api/v1/public-cbc-tax), 13,832 ATO R&D Tax Incentive rows (/api/v1/rd-tax-incentive), 8,245 WGEA 2024-25 large employers (/api/v1/wgea-employers, excluding employer gender pay gap %), and 6,571 active ASIC AFS licensees (/api/v1/afs-licensees, incl. 308 dual Credit licences).',
       },
     };
   }
@@ -649,8 +798,16 @@ export function handleJsonRpcMessage(msg) {
   }
 
   if (method === 'tools/call') {
-    const toolName = params?.name;
-    const toolArgs = params?.arguments && typeof params.arguments === 'object' ? params.arguments : {};
+    const parsedArgs = extractToolArgs(params);
+    if (!parsedArgs.ok) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32602, message: parsedArgs.error },
+      };
+    }
+    const toolName = params.name;
+    const toolArgs = parsedArgs.args;
     if (typeof toolName !== 'string' || !TOOL_DEFINITIONS.some((t) => t.name === toolName)) {
       return {
         jsonrpc: '2.0',
@@ -722,14 +879,26 @@ export async function handleJsonRpcMessageAsync(msg) {
   const { id, method, params = {} } = msg;
 
   if (method === 'tools/call') {
-    const toolName = params?.name;
-    const toolArgs = params?.arguments && typeof params.arguments === 'object' ? params.arguments : {};
+    const parsedArgs = extractToolArgs(params);
+    if (!parsedArgs.ok) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32602, message: parsedArgs.error },
+      };
+    }
+    const toolName = params.name;
+    const toolArgs = parsedArgs.args;
     if (
       toolName === 'lookup_au_adm_register'
       || toolName === 'lookup_qld_gov_payments'
       || toolName === 'lookup_au_fed_gov_ai'
       || toolName === 'lookup_au_austender_ai'
       || toolName === 'lookup_au_qld_digital_projects'
+      || toolName === 'lookup_au_public_cbc_tax'
+      || toolName === 'lookup_au_rd_tax_incentive'
+      || toolName === 'lookup_au_wgea_employers'
+      || toolName === 'lookup_au_afs_licensees'
     ) {
       try {
         const output = await dispatchTool(toolName, toolArgs);
@@ -763,6 +932,10 @@ export async function handleJsonRpcMessageAsync(msg) {
       || uri === 'tac://fed-gov-ai/australia-2026'
       || uri === 'au-compliance://austender-ai-spend'
       || uri === 'au-compliance://datasets/qld-digital-projects'
+      || uri === 'au-compliance://datasets/public-cbc-tax'
+      || uri === 'au-compliance://datasets/rd-tax-incentive'
+      || uri === 'au-compliance://datasets/wgea-employers'
+      || uri === 'au-compliance://datasets/afs-licensees'
     ) {
       try {
         const item = await readResourceAsync(uri);

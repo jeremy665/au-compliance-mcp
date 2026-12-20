@@ -855,7 +855,7 @@ export function getAuOpenDatasetManifest(args = {}) {
     publisher: AU_OPEN_DATASETS_MANIFEST_DEC_2026.publisher,
     releaseDate: AU_OPEN_DATASETS_MANIFEST_DEC_2026.releaseDate,
     catalogUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.catalogUrl,
-    manifestUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.manifestUrl,
+    manifestUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.manifestUrl || `${AU_OPEN_DATASETS_MANIFEST_DEC_2026.catalogUrl}manifest.json`,
     researchHubUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.researchHubUrl,
     licenceUrl: AU_OPEN_DATASETS_MANIFEST_DEC_2026.licenceUrl,
     formatFilter: rawFormat,
@@ -956,7 +956,7 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'au-compliance-mcp/1.6.0',
+      'User-Agent': 'au-compliance-mcp/1.8.0',
     },
     signal: AbortSignal.timeout(options.timeoutMs || 10000),
   });
@@ -1275,4 +1275,247 @@ export async function lookupAuQldDigitalProjects(args = {}, options = {}) {
     params.limit = parsed;
   }
   return fetchPublicApiJson('/api/v1/qld-digital-projects', params, options);
+}
+
+const CBC_SORTS = new Set(['au_employees_desc', 'spec40_desc', 'members_desc', 'ctt_income_desc', 'name_asc']);
+const RDTI_YEARS = new Set(['all', '2023-24', '2022-23', '2021-22']);
+const RDTI_CROSS = new Set(['all', 'corp_tax', 'austender_ai', 'adm_register', 'public_cbc', 'amended']);
+const RDTI_SORTS = new Set(['effective_desc', 'effective_asc', 'original_desc', 'name_asc']);
+const WGEA_SIZES = new Set(['all', '<250', '250-499', '500-999', '1000-4999', '5000+']);
+const WGEA_POLICIES = new Set(['all', 'ge_policy', 'di_policy', 'ge_targets', 'pay_equity_policy', 'pay_gap_analysis', 'employee_consultation', 'flex_work_policy', 'paid_parental_leave', 'sexual_harassment_policy', 'domestic_violence_policy']);
+const WGEA_CROSS = new Set(['all', 'rdti', 'austender_ai', 'corp_tax', 'afs_licensees', 'adm_register', 'multi_abn_group', 'questionnaire_only', 'workforce_only']);
+const WGEA_SORTS = new Set(['employees_desc', 'employees_asc', 'women_pct_desc', 'women_mgr_pct_desc', 'name_asc']);
+const AFS_STATES = new Set(['ALL', 'NSW', 'VIC', 'QLD', 'WA', 'SA', 'ACT', 'TAS', 'NT', 'INTL']);
+const AFS_SCOPES = new Set(['all', 'retail', 'wholesale', 'retail_and_wholesale', 'wholesale_only', 'retail_only']);
+const AFS_AUTHS = new Set(['all', 'retail_clients', 'wholesale_clients', 'financial_product_advice', 'general_advice_only', 'class_advice_only', 'dealing', 'managed_investment_schemes', 'superannuation', 'super_trustee_service', 'derivatives', 'general_insurance', 'life_products', 'deposit_payment', 'securities', 'market_maker', 'custodial', 'claims_handling', 'mda_service', 'foreign_exchange', 'carbon_units']);
+const AFS_CROSS = new Set(['all', 'dual_credit', 'wgea', 'rdti', 'corp_tax', 'adm_register']);
+const AFS_SORTS = new Set(['featured', 'start_desc', 'start_asc', 'name_asc', 'afsl_asc']);
+
+export async function lookupAuPublicCbcTax(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowed = new Set(['q', 'parent_jurisdiction', 'specified_jurisdiction', 'currency', 'in_corp_tax', 'in_adm_register', 'in_rdti', 'anomaly_only', 'include_jurisdiction_rows', 'sort', 'limit']);
+  for (const key of Object.keys(args)) {
+    if (!allowed.has(key)) throw new Error(`Unknown parameter "${key}".`);
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  for (const isoKey of ['parent_jurisdiction', 'specified_jurisdiction']) {
+    if (args[isoKey] !== undefined && args[isoKey] !== '') {
+      const v = typeof args[isoKey] === 'string' ? args[isoKey].trim().toUpperCase() : '';
+      if (!/^[A-Z]{2}$/.test(v)) throw new Error(`${isoKey} must be a 2-letter ISO code.`);
+      params[isoKey] = v;
+    }
+  }
+  if (args.currency !== undefined && args.currency !== '') {
+    const v = typeof args.currency === 'string' ? args.currency.trim().toUpperCase() : '';
+    if (!/^[A-Z]{3}$/.test(v)) throw new Error('currency must be a 3-letter ISO 4217 code.');
+    params.currency = v;
+  }
+  for (const bk of ['in_corp_tax', 'in_adm_register', 'in_rdti', 'anomaly_only', 'include_jurisdiction_rows']) {
+    if (args[bk] !== undefined) {
+      if (typeof args[bk] !== 'boolean') throw new Error(`${bk} must be a boolean.`);
+      params[bk] = args[bk] ? 'true' : 'false';
+    }
+  }
+  if (args.sort !== undefined && args.sort !== '') {
+    if (typeof args.sort !== 'string' || !CBC_SORTS.has(args.sort.trim())) throw new Error(`Invalid sort "${String(args.sort)}".`);
+    params.sort = args.sort.trim();
+  }
+  if (args.limit !== undefined && args.limit !== null && args.limit !== '') {
+    if (typeof args.limit !== 'number' || !Number.isInteger(args.limit) || args.limit < 1 || args.limit > 400) {
+      throw new Error('limit must be an integer between 1 and 400.');
+    }
+    params.limit = args.limit;
+  }
+  return fetchPublicApiJson('/api/v1/public-cbc-tax', params, options);
+}
+
+export async function lookupAuRdTaxIncentive(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowed = new Set(['q', 'abn', 'income_year', 'min_aud', 'cross_join', 'sort', 'limit']);
+  for (const key of Object.keys(args)) {
+    if (!allowed.has(key)) throw new Error(`Unknown parameter "${key}".`);
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.abn !== undefined) {
+    if (typeof args.abn !== 'string' || !/^[0-9\s-]+$/.test(args.abn.trim())) {
+      throw new Error('abn must contain digits, spaces or hyphens only.');
+    }
+    const clean = args.abn.replace(/[\s-]+/g, '');
+    if (!(clean.length === 11 || clean.length === 9 || (clean.length >= 6 && clean.length <= 8))) {
+      throw new Error('abn must be an 11-digit ABN, 9-digit ACN, or 6-8 digit leading-zero-stripped ACN.');
+    }
+    params.abn = clean;
+  }
+  if (args.income_year !== undefined && args.income_year !== '') {
+    if (typeof args.income_year !== 'string' || !RDTI_YEARS.has(args.income_year.trim())) {
+      throw new Error(`Invalid income_year "${String(args.income_year)}".`);
+    }
+    params.income_year = args.income_year.trim();
+  }
+  if (args.min_aud !== undefined) {
+    if (typeof args.min_aud !== 'number' || !Number.isFinite(args.min_aud) || args.min_aud < 0) {
+      throw new Error('min_aud must be a non-negative finite number.');
+    }
+    params.min_aud = args.min_aud;
+  }
+  if (args.cross_join !== undefined && args.cross_join !== '') {
+    if (typeof args.cross_join !== 'string' || !RDTI_CROSS.has(args.cross_join.trim())) {
+      throw new Error(`Invalid cross_join "${String(args.cross_join)}".`);
+    }
+    params.cross_join = args.cross_join.trim();
+  }
+  if (args.sort !== undefined && args.sort !== '') {
+    if (typeof args.sort !== 'string' || !RDTI_SORTS.has(args.sort.trim())) {
+      throw new Error(`Invalid sort "${String(args.sort)}".`);
+    }
+    params.sort = args.sort.trim();
+  }
+  if (args.limit !== undefined && args.limit !== null && args.limit !== '') {
+    if (typeof args.limit !== 'number' || !Number.isInteger(args.limit) || args.limit < 1 || args.limit > 200) {
+      throw new Error('limit must be an integer between 1 and 200.');
+    }
+    params.limit = args.limit;
+  }
+  return fetchPublicApiJson('/api/v1/rd-tax-incentive', params, options);
+}
+
+export async function lookupAuWgeaEmployers(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowed = new Set(['q', 'abn', 'division', 'anzsic_code', 'size_band', 'policy', 'cross_join', 'sort', 'limit']);
+  for (const key of Object.keys(args)) {
+    if (!allowed.has(key)) throw new Error(`Unknown parameter "${key}".`);
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.abn !== undefined) {
+    if (typeof args.abn !== 'string' || !/^[0-9\s-]+$/.test(args.abn.trim())) {
+      throw new Error('abn must be an 11-digit ABN.');
+    }
+    const clean = args.abn.replace(/[\s-]+/g, '');
+    if (clean.length !== 11) throw new Error('abn must be 11 digits.');
+    params.abn = clean;
+  }
+  if (args.division !== undefined) {
+    if (typeof args.division !== 'string' || !args.division.trim()) throw new Error('division must be a non-empty string.');
+    params.division = args.division.trim();
+  }
+  if (args.anzsic_code !== undefined) {
+    if (typeof args.anzsic_code !== 'string' || !/^\d{4}$/.test(args.anzsic_code.trim())) {
+      throw new Error('anzsic_code must be a 4-digit ANZSIC code.');
+    }
+    params.anzsic_code = args.anzsic_code.trim();
+  }
+  if (args.size_band !== undefined) {
+    if (typeof args.size_band !== 'string' || !WGEA_SIZES.has(args.size_band.trim())) {
+      throw new Error(`Invalid size_band "${String(args.size_band)}".`);
+    }
+    params.size_band = args.size_band.trim();
+  }
+  if (args.policy !== undefined) {
+    if (typeof args.policy !== 'string' || !WGEA_POLICIES.has(args.policy.trim())) {
+      throw new Error(`Invalid policy "${String(args.policy)}".`);
+    }
+    params.policy = args.policy.trim();
+  }
+  if (args.cross_join !== undefined) {
+    if (typeof args.cross_join !== 'string' || !WGEA_CROSS.has(args.cross_join.trim())) {
+      throw new Error(`Invalid cross_join "${String(args.cross_join)}".`);
+    }
+    params.cross_join = args.cross_join.trim();
+  }
+  if (args.sort !== undefined) {
+    if (typeof args.sort !== 'string' || !WGEA_SORTS.has(args.sort.trim())) {
+      throw new Error(`Invalid sort "${String(args.sort)}".`);
+    }
+    params.sort = args.sort.trim();
+  }
+  if (args.limit !== undefined) {
+    if (typeof args.limit !== 'number' || !Number.isInteger(args.limit) || args.limit < 1 || args.limit > 200) {
+      throw new Error('limit must be an integer between 1 and 200.');
+    }
+    params.limit = args.limit;
+  }
+  return fetchPublicApiJson('/api/v1/wgea-employers', params, options);
+}
+
+export async function lookupAuAfsLicensees(args = {}, options = {}) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  const allowed = new Set(['q', 'afsl', 'abn', 'state', 'client_scope', 'authorisation', 'cross_join', 'sort', 'limit']);
+  for (const key of Object.keys(args)) {
+    if (!allowed.has(key)) throw new Error(`Unknown parameter "${key}".`);
+  }
+  const params = {};
+  if (args.q !== undefined) {
+    if (typeof args.q !== 'string') throw new Error('q must be a string.');
+    if (args.q.trim()) params.q = args.q.trim();
+  }
+  if (args.afsl !== undefined) {
+    if (typeof args.afsl !== 'string' || !/^\d{5,7}$/.test(args.afsl.trim())) {
+      throw new Error('afsl must be a 5 to 7 digit ASIC AFS Licence number.');
+    }
+    params.afsl = args.afsl.trim();
+  }
+  if (args.abn !== undefined) {
+    if (typeof args.abn !== 'string' || !/^[0-9\s-]+$/.test(args.abn.trim())) {
+      throw new Error('abn must be an 11-digit ABN or 9-digit ACN.');
+    }
+    const clean = args.abn.replace(/[\s-]+/g, '');
+    if (clean.length !== 11 && clean.length !== 9) throw new Error('abn must be 11 or 9 digits.');
+    params.abn = clean;
+  }
+  if (args.state !== undefined) {
+    const v = typeof args.state === 'string' ? args.state.trim().toUpperCase() : '';
+    if (!AFS_STATES.has(v)) throw new Error(`Invalid state "${String(args.state)}".`);
+    params.state = v === 'ALL' ? 'all' : v;
+  }
+  if (args.client_scope !== undefined) {
+    if (typeof args.client_scope !== 'string' || !AFS_SCOPES.has(args.client_scope.trim())) {
+      throw new Error(`Invalid client_scope "${String(args.client_scope)}".`);
+    }
+    params.client_scope = args.client_scope.trim();
+  }
+  if (args.authorisation !== undefined) {
+    if (typeof args.authorisation !== 'string' || !AFS_AUTHS.has(args.authorisation.trim())) {
+      throw new Error(`Invalid authorisation "${String(args.authorisation)}".`);
+    }
+    params.authorisation = args.authorisation.trim();
+  }
+  if (args.cross_join !== undefined) {
+    if (typeof args.cross_join !== 'string' || !AFS_CROSS.has(args.cross_join.trim())) {
+      throw new Error(`Invalid cross_join "${String(args.cross_join)}".`);
+    }
+    params.cross_join = args.cross_join.trim();
+  }
+  if (args.sort !== undefined) {
+    if (typeof args.sort !== 'string' || !AFS_SORTS.has(args.sort.trim())) {
+      throw new Error(`Invalid sort "${String(args.sort)}".`);
+    }
+    params.sort = args.sort.trim();
+  }
+  if (args.limit !== undefined) {
+    if (typeof args.limit !== 'number' || !Number.isInteger(args.limit) || args.limit < 1 || args.limit > 200) {
+      throw new Error('limit must be an integer between 1 and 200.');
+    }
+    params.limit = args.limit;
+  }
+  return fetchPublicApiJson('/api/v1/afs-licensees', params, options);
 }
