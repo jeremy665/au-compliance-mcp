@@ -1,8 +1,8 @@
 {
   "name": "au-compliance-mcp",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "mcpName": "io.github.jeremy665/au-compliance-mcp",
-  "description": "Zero-dependency MIT Model Context Protocol (MCP) server (stdio + hosted Streamable HTTP at theaiconsultancy.com.au/api/mcp v1.8.0) for Australian ATO Mod-89 ABN & s 29-70 GST validation, Privacy Act APP 1.7-1.9 ADM auditing, 167-org AU ADM Review Register, 20-dept QLD Government SME Payment Benchmark, 46-agency Federal AI Transparency Register, 134 AusTender AI contracts, 133 QLD Digital Projects, 382 ATO Public CBC multinationals, 13,832 ATO R&D Tax Incentive rows, 8,245 WGEA 2024-25 large employers, 6,571 ASIC AFS licensees (308 dual Credit), active AU AI laws mapping, and 17 open CSV/JSON datasets.",
+  "description": "Zero-dependency Australian compliance MCP server with 19 stdio tools (8 offline and 11 read-only HTTPS proxies), 16 resources and 19 open datasets. Check ABN, GST and privacy rules or search ACNC large charities, ASIC credit and AFS licensees, WGEA and other public registers.",
   "type": "module",
   "main": "./src/index.js",
   "exports": {

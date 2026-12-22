@@ -9,7 +9,7 @@ if (arg === '--version' || arg === '-v') {
 if (arg === '--help' || arg === '-h') {
   const toolLines = TOOL_DEFINITIONS.map((t, idx) => {
     const num = String(idx + 1).padStart(2, ' ');
-    const summary = String(t.description || '').split(/\.\s+/)[0].slice(0, 96);
+    const summary = t.annotations?.title || t.description.split(/\.\s+/)[0];
     return `  ${num}. ${t.name.padEnd(30, ' ')} ${summary}`;
   });
   process.stdout.write(

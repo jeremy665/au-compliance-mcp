@@ -6,6 +6,7 @@ import {
   ABS_NATIONAL_SNAPSHOT_JUN_2026,
   AU_ASSETS_INDEX,
   AU_OPEN_DATASETS_MANIFEST_DEC_2026,
+  AU_REGISTER_SNAPSHOTS_DEC_2026,
   AU_SECTOR_STUDIES_DEC_2026,
   AU_STATES_BENCHMARK_2026,
 } from './data.js';
@@ -20,6 +21,8 @@ import {
   LAW_WORKPLACE_MODES,
 } from './ai-laws-au.js';
 import {
+  CREDIT_LICENSEES_INPUT_SCHEMA,
+  LARGE_CHARITIES_INPUT_SCHEMA,
   auditApp17AdmClause,
   checkAuAiLaws,
   estimateAuAiTco,
@@ -29,7 +32,9 @@ import {
   lookupAuAdmRegister,
   lookupAuAfsLicensees,
   lookupAuAusTenderAi,
+  lookupAuCreditLicensees,
   lookupAuFedGovAi,
+  lookupAuLargeCharities,
   lookupAuPublicCbcTax,
   lookupAuQldDigitalProjects,
   lookupAuRdTaxIncentive,
@@ -41,7 +46,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.8.0',
+  version: '1.9.0',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -224,7 +229,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'get_au_open_dataset_manifest',
-    description: 'Use to retrieve direct static CSV/JSON download URLs, SHA-256 integrity checksums, row counts, byte sizes, and MIT/CC-BY licence metadata for the embedded offline manifest of all 17 open Australian AI, Privacy Act & federal/state public-sector datasets (34 CSV/JSON files, updated 20 December 2026) at theaiconsultancy.com.au/datasets/.',
+    description: 'Get download URLs, SHA-256 checksums, row counts, byte sizes and licences for 19 open Australian datasets. The offline manifest covers 38 CSV/JSON files at theaiconsultancy.com.au/datasets/ as of 20 December 2026.',
     annotations: {
       title: 'Get Australian Open CSV/JSON Dataset Manifest & SHA-256 Checksums',
       readOnlyHint: true,
@@ -275,7 +280,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_adm_register',
-    description: 'Search 167 manually verified Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement: 117 active operational ADM, 11 non-use, 26/117 express AU customer review [21 explicit human + 5 review-request route], 19/117 AU query [incl. P&N Bank], 23/117 internal oversight only, 0/16 super funds express review; ANU expressly covered by Commonwealth Privacy Act) for observable ADM disclosures and explicit APP 1.7-1.9 citations. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
+    description: 'Search 167 individually checked Australian privacy policies across 7 sectors (observed 19 Dec 2026, Day 9 after Privacy Act APP 1.7-1.9 commencement: 117 active operational ADM, 11 non-use, 26/117 express AU customer review [21 explicit human + 5 review-request route], 19/117 AU query [incl. P&N Bank], 23/117 internal oversight only, 0/16 super funds express review; ANU expressly covered by Commonwealth Privacy Act) for observable ADM disclosures and explicit APP 1.7-1.9 citations. Read-only proxy for GET /api/v1/adm-register (CC-BY-4.0), not legal advice.',
     annotations: {
       title: 'Query Australian Automated Decision Review Register (167 Orgs)',
       readOnlyHint: true,
@@ -325,7 +330,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'lookup_au_fed_gov_ai',
-    description: 'Search 46 manually verified Australian Commonwealth agency AI Transparency Statements across 13 PGPA portfolio groups (observed 19 Dec 2026 under 12 DTA Standard v2.2 mandatory content, language, publication, and maintenance checks incl. defence_nic scope; 34 named / 12 not named on-page Accountable Official role titles; 24/46 restrict or state no autonomous decision AI; DTA scorer treats global menu link as optional and defaults absent/null/empty entityScope to unverified; 40,249 words audited verbatim, CC-BY-4.0). Read-only proxy for GET /api/v1/gov-ai-transparency.',
+    description: 'Search 46 individually checked Australian Commonwealth agency AI Transparency Statements across 13 PGPA portfolio groups (observed 19 Dec 2026 under 12 DTA Standard v2.2 mandatory content, language, publication, and maintenance checks incl. defence_nic scope; 34 named / 12 not named on-page Accountable Official role titles; 24/46 restrict or state no autonomous decision AI; DTA scorer treats global menu link as optional and defaults absent/null/empty entityScope to unverified; 40,249 words audited verbatim, CC-BY-4.0). Read-only proxy for GET /api/v1/gov-ai-transparency.',
     annotations: {
       title: 'Query Australian Federal Government AI Transparency Register (46 Agencies)',
       readOnlyHint: true,
@@ -521,6 +526,30 @@ export const TOOL_DEFINITIONS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'lookup_au_large_charities',
+    description: 'Search 5,470 large charities from the 2024 ACNC Annual Information Statements by purpose, reporting flags or register matches. Check the three influential records before use. Consolidated reports can overlap. Read-only proxy for GET /api/v1/large-charities.',
+    annotations: {
+      title: 'Search Australian Large Charities (ACNC 2024 AIS)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: LARGE_CHARITIES_INPUT_SCHEMA,
+  },
+  {
+    name: 'lookup_au_credit_licensees',
+    description: 'Search 4,300 ASIC credit licences including six suspensions. Filter by reported AFSL, status, register matches or authorisation wording. Verify live conditions on ASIC Connect. Read-only proxy for GET /api/v1/credit-licensees.',
+    annotations: {
+      title: 'Search Australian Credit Licensees (ASIC December 2026)',
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: CREDIT_LICENSEES_INPUT_SCHEMA,
+  },
 ];
 
 export const RESOURCE_DEFINITIONS = [
@@ -538,8 +567,8 @@ export const RESOURCE_DEFINITIONS = [
   },
   {
     uri: 'au-compliance://datasets/manifest-dec-2026',
-    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (17 Datasets, SHA-256 Verified)',
-    description: 'Canonical manifest of 17 static CSV/JSON datasets (34 files) published under MIT, CC-BY-4.0, CC-BY-3.0-AU, CC-BY-2.5-AU and Other (Open) at theaiconsultancy.com.au/datasets/ (updated 20 December 2026).',
+    name: 'December 2026 Australian Open CSV/JSON Dataset Manifest (19 Datasets, SHA-256 Verified)',
+    description: 'Canonical manifest of 19 static CSV/JSON datasets (38 files) published under MIT, CC-BY-4.0, CC-BY-3.0-AU, CC-BY-2.5-AU and Other (Open) at theaiconsultancy.com.au/datasets/ (updated 20 December 2026).',
     mimeType: 'application/json',
   },
   {
@@ -569,7 +598,7 @@ export const RESOURCE_DEFINITIONS = [
   {
     uri: 'tac://fed-gov-ai/australia-2026',
     name: 'Australian Federal Government AI Transparency Register (46 Agencies, 13 PGPA Portfolios)',
-    description: 'Manual full-text audit of 46 live Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope (34 named / 12 not named on-page AO role titles; 24/46 restrict/no autonomous decision AI; CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
+    description: 'Full-text check of 46 live Commonwealth agency AI transparency statements across 13 PGPA portfolio groups under 12 DTA Standard v2.2 checks incl. defence_nic scope (34 named / 12 not named on-page AO role titles; 24/46 restrict/no autonomous decision AI; CC-BY-4.0), proxied from /api/v1/gov-ai-transparency.',
     mimeType: 'application/json',
   },
   {
@@ -606,6 +635,18 @@ export const RESOURCE_DEFINITIONS = [
     uri: 'au-compliance://datasets/afs-licensees',
     name: 'Australian Financial Services (AFS) Licensees & Dual-Licence Registry (ASIC Dec 2026, 6,571 Licensees)',
     description: 'Complete structured index of all 6,571 active ASIC AFS licensees (updated 16 Dec 2026, CC BY 3.0 AU) with deterministic textual authorisation indicators (5 advice tiers, 51 super trustee services), 308 dual AFS+Credit licences and audited cross-joins to WGEA, strict 2023-24 R&DTI, Corporate Tax Transparency and ADM Register. Proxied from /api/v1/afs-licensees.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/large-charities',
+    name: 'ACNC 2024 Large Charities Overview (5,470 ABNs)',
+    description: 'Offline summary of reporting flags, government revenue shares, register matches and three influential records with ACNC sources and caveats.',
+    mimeType: 'application/json',
+  },
+  {
+    uri: 'au-compliance://datasets/credit-licensees',
+    name: 'ASIC December 2026 Credit Licensees Overview (4,300 licences)',
+    description: 'Offline summary of status counts, wording indicators, unresolved AFSL references and register matches with ASIC sources and caveats.',
     mimeType: 'application/json',
   },
 ];
@@ -646,6 +687,10 @@ function dispatchTool(name, args) {
       return lookupAuWgeaEmployers(args);
     case 'lookup_au_afs_licensees':
       return lookupAuAfsLicensees(args);
+    case 'lookup_au_large_charities':
+      return lookupAuLargeCharities(args);
+    case 'lookup_au_credit_licensees':
+      return lookupAuCreditLicensees(args);
     default:
       return null;
   }
@@ -691,7 +736,35 @@ async function readResourceAsync(uri) {
   return readResource(uri);
 }
 
+function readRegisterSnapshot(uri, snapshot) {
+  const { sourceUrl, registerUrl, sourceModified, caveats, ...summary } = snapshot;
+  const dataset = AU_OPEN_DATASETS_MANIFEST_DEC_2026.datasets.find((d) => d.id === summary.datasetId);
+  return {
+    uri,
+    mimeType: 'application/json',
+    text: JSON.stringify({
+      datasetId: dataset.id,
+      observedDate: AU_REGISTER_SNAPSHOTS_DEC_2026.observedDate,
+      rowCount: summary.rowCount,
+      summary,
+      sourceUrl,
+      registerUrl,
+      sourceModified,
+      studyUrl: dataset.studyUrl,
+      licenseLabel: dataset.licenseLabel,
+      files: dataset.files,
+      caveats,
+    }, null, 2),
+  };
+}
+
 function readResource(uri) {
+  if (uri === 'au-compliance://datasets/large-charities') {
+    return readRegisterSnapshot(uri, AU_REGISTER_SNAPSHOTS_DEC_2026.largeCharities);
+  }
+  if (uri === 'au-compliance://datasets/credit-licensees') {
+    return readRegisterSnapshot(uri, AU_REGISTER_SNAPSHOTS_DEC_2026.creditLicensees);
+  }
   if (uri === 'au-compliance://benchmarks/abs-states-dec-2026') {
     return {
       uri,
@@ -713,7 +786,7 @@ function readResource(uri) {
     return {
       uri,
       mimeType: 'application/json',
-      text: JSON.stringify(AU_OPEN_DATASETS_MANIFEST_DEC_2026, null, 2),
+      text: JSON.stringify(AU_OPEN_DATASETS_MANIFEST_DEC_2026, null, 2) + '\n',
     };
   }
   if (uri === 'au-compliance://laws/australia-2026') {
@@ -780,7 +853,7 @@ export function handleJsonRpcMessage(msg) {
           resources: { subscribe: false, listChanged: false },
         },
         serverInfo: SERVER_INFO,
-        instructions: 'Australian compliance and empirical AI benchmark server by The AI Consultancy Australia (https://theaiconsultancy.com.au/, v1.8.0). Eight core tools run 100% offline with zero outbound network requests: ATO Mod-89 ABN validation, ATO s 29-70 mixed GST invoice checking, Privacy Act APP 1.7-1.9 ADM policy auditing, active AU AI laws mapping, 3-year AU AI TCO modelling, ABS 8165.0 + Dec 2026 Australian state/sector AI benchmarks (6 states and 2 territories), and the embedded 17-dataset (34-file) open CSV/JSON manifest. Nine live register lookup tools and their matching live resources make outbound read-only HTTPS GET requests to theaiconsultancy.com.au/api/v1/* (transmitting supplied query parameters): 167-org ADM Review Register (/api/v1/adm-register), 20-dept QLD SME Payment Benchmark (/api/v1/qld-payments), 46-agency Federal AI Transparency Register (/api/v1/gov-ai-transparency), 134 AusTender AI contracts (/api/v1/austender-ai-spend), 133 QLD Digital & IT Projects (/api/v1/qld-digital-projects), 382 ATO Public CBC multinationals (/api/v1/public-cbc-tax), 13,832 ATO R&D Tax Incentive rows (/api/v1/rd-tax-incentive), 8,245 WGEA 2024-25 large employers (/api/v1/wgea-employers, excluding employer gender pay gap %), and 6,571 active ASIC AFS licensees (/api/v1/afs-licensees, incl. 308 dual Credit licences).',
+        instructions: `Australian compliance and benchmark server v${SERVER_INFO.version} from The AI Consultancy Australia. Eight tools run offline, including the manifest for 19 open datasets (38 CSV/JSON files). Eleven register lookups send supplied filters via read-only HTTPS GET to https://theaiconsultancy.com.au/api/v1/*, including /api/v1/large-charities and /api/v1/credit-licensees. The two new register summaries are offline. Of the 16 resources, seven are local and nine use the public API.`,
       },
     };
   }
@@ -899,6 +972,8 @@ export async function handleJsonRpcMessageAsync(msg) {
       || toolName === 'lookup_au_rd_tax_incentive'
       || toolName === 'lookup_au_wgea_employers'
       || toolName === 'lookup_au_afs_licensees'
+      || toolName === 'lookup_au_large_charities'
+      || toolName === 'lookup_au_credit_licensees'
     ) {
       try {
         const output = await dispatchTool(toolName, toolArgs);

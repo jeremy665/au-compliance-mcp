@@ -1,8 +1,8 @@
 {
   "title": "au-compliance-mcp: Zero-Dependency Model Context Protocol (MCP) Server for Australian Compliance & AI Benchmarks",
   "upload_type": "software",
-  "version": "1.0.0",
-  "description": "Zero-dependency MIT Model Context Protocol (MCP) JSON-RPC 2.0 stdio server providing Claude Desktop, Cursor, Windsurf, and AI coding agents with five deterministic Australian compliance and benchmark tools: (1) ATO weighted Modulus-89 ABN validator, (2) ATO GST Act 1999 s 29-70 mixed taxable/GST-free tax invoice checker catching naive Total/11 overclaim errors, (3) Privacy Act 1988 APP 1.7-1.9 Automated Decision-Making and APP 8 overseas disclosure clause auditor, (4) 3-year Australian AI automation TCO and vendor lock-in modeller, and (5) official ABS 8165.0 June 2026 state business demography and December 2026 cross-sector Australian empirical AI benchmark lookup. Companion interactive tools: https://theaiconsultancy.com.au/",
+  "version": "1.9.0",
+  "description": "Zero-dependency Australian compliance MCP server with 19 stdio tools (8 offline and 11 read-only HTTPS proxies), 16 resources and 19 open datasets. Check ABN, GST and privacy rules or search ACNC large charities, ASIC credit and AFS licensees, WGEA and other public registers.",
   "creators": [
     {
       "name": "The AI Consultancy Australia",

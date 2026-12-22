@@ -956,7 +956,7 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'au-compliance-mcp/1.8.0',
+      'User-Agent': 'au-compliance-mcp/1.9.0',
     },
     signal: AbortSignal.timeout(options.timeoutMs || 10000),
   });
@@ -1518,4 +1518,87 @@ export async function lookupAuAfsLicensees(args = {}, options = {}) {
     params.limit = args.limit;
   }
   return fetchPublicApiJson('/api/v1/afs-licensees', params, options);
+}
+
+// Share the two registers' filter definitions with tools/list and the preflight checks.
+const registerState = { type: 'string', enum: ['ACT', 'NSW', 'NT', 'QLD', 'SA', 'TAS', 'VIC', 'WA'] };
+const registerJoin = { type: 'string', enum: ['wgea', 'afs', 'rdti', 'austender', 'ctt', 'cbcTop', 'admExact', 'admSubsidiary'] };
+const registerPage = {
+  limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+  offset: { type: 'integer', minimum: 0, maximum: 100000, default: 0 },
+};
+
+export const LARGE_CHARITIES_INPUT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    q: { type: 'string', pattern: '\\S', description: 'Charity name or part of an ABN.' },
+    abn: { type: 'string', pattern: '^[0-9]{11}$', description: 'Exact checksum-valid ABN.' },
+    state: registerState,
+    purpose: { type: 'string', enum: ['education', 'health', 'religion', 'welfare', 'disability', 'pbi', 'hpc'], description: 'The disability flag identifies beneficiaries.' },
+    report: { type: 'string', enum: ['consolidated', 'modified', 'related', 'consolidationBlank', 'relatedBlank', 'basicReligious'], description: 'Blank responses indicate unknown values.' },
+    join: registerJoin,
+    sort: { type: 'string', enum: ['abn_asc', 'revenue_desc', 'revenue_asc', 'government_desc', 'fte_desc', 'name_asc'], default: 'abn_asc' },
+    ...registerPage,
+  },
+};
+
+export const CREDIT_LICENSEES_INPUT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  not: { required: ['abn', 'acn'] },
+  properties: {
+    q: { type: 'string', pattern: '\\S', description: 'Licensee name, locality or part of a licence or entity number.' },
+    licence: { type: 'string', pattern: '^[0-9]{6}$', description: 'Australian credit licence number.' },
+    abn: { type: 'string', pattern: '^[0-9]{11}$', description: 'Exact checksum-valid ABN. Omit acn.' },
+    acn: { type: 'string', pattern: '^[0-9]{9}$', description: 'Checksum-valid ACN including leading zeros. Omit abn.' },
+    reported_afsl: { type: 'string', pattern: '^[0-9]{6}$', description: 'Reported AFSL, including unresolved references.' },
+    status: { type: 'string', enum: ['APPR', 'SUSP'] },
+    state: registerState,
+    wording: { type: 'string', enum: ['provider', 'other', 'debt', 'intermediary', 'existingBnpl'], description: 'Text in the reported authorisations.' },
+    join: registerJoin,
+    sort: { type: 'string', enum: ['licence_asc', 'name_asc', 'start_desc', 'start_asc'], default: 'licence_asc' },
+    ...registerPage,
+  },
+};
+
+function validateRegisterFilters(args, schema) {
+  if (!args || typeof args !== 'object' || ![null, Object.prototype].includes(Object.getPrototypeOf(args))) {
+    throw new Error('Arguments must be a JSON object.');
+  }
+  if (Object.hasOwn(args, 'abn') && Object.hasOwn(args, 'acn')) {
+    throw new Error('Supply only one of abn and acn.');
+  }
+  for (const [key, value] of Object.entries(args)) {
+    if (!Object.hasOwn(schema.properties, key)) throw new Error(`Unknown parameter "${key}".`);
+    const rule = schema.properties[key];
+    if (rule.type === 'integer') {
+      if (!Number.isInteger(value) || value < rule.minimum || value > rule.maximum) {
+        throw new Error(`${key} must be an integer between ${rule.minimum} and ${rule.maximum}.`);
+      }
+      continue;
+    }
+    if (typeof value !== 'string' || (rule.pattern && !new RegExp(rule.pattern).test(value))
+        || (rule.enum && !rule.enum.includes(value))) {
+      throw new Error(`Invalid ${key}.`);
+    }
+    if (key === 'abn' && !validateAuAbn({ abn: value }).valid) {
+      throw new Error('Invalid ABN checksum.');
+    }
+    if (key === 'acn') {
+      // Weights 8 to 1 on the first eight digits, then add the check digit.
+      const sum = [...value].reduce((n, digit, i) => n + Number(digit) * Math.max(1, 8 - i), 0);
+      if (value === '000000000' || sum % 10 !== 0) throw new Error('Invalid ACN checksum.');
+    }
+  }
+}
+
+export async function lookupAuLargeCharities(args = {}, options = {}) {
+  validateRegisterFilters(args, LARGE_CHARITIES_INPUT_SCHEMA);
+  return fetchPublicApiJson('/api/v1/large-charities', args, options);
+}
+
+export async function lookupAuCreditLicensees(args = {}, options = {}) {
+  validateRegisterFilters(args, CREDIT_LICENSEES_INPUT_SCHEMA);
+  return fetchPublicApiJson('/api/v1/credit-licensees', args, options);
 }

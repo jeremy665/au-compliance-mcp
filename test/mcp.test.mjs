@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.8.0.
+// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.9.0.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
-// ping, resources/list, resources/read, tools/list, and calls all 17 tools (8 offline +
-// 9 read-only API proxy tools against a local mock HTTP server) asserting exact outputs.
+// ping, resources/list, resources/read, tools/list, and calls all 19 tools (8 offline +
+// 11 read-only API proxy tools against a local mock HTTP server) asserting exact outputs.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AU_REGISTER_SNAPSHOTS_DEC_2026 } from '../src/index.js';
+import { Worker } from 'node:worker_threads';
+import { AU_OPEN_DATASETS_MANIFEST_DEC_2026, AU_REGISTER_SNAPSHOTS_DEC_2026 } from '../src/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const binPath = path.resolve(__dirname, '../bin/au-compliance-mcp.js');
@@ -16,7 +19,7 @@ const binPath = path.resolve(__dirname, '../bin/au-compliance-mcp.js');
 const receivedRequests = [];
 const mockServer = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://127.0.0.1');
-  receivedRequests.push({ method: req.method, pathname: url.pathname, search: url.search });
+  receivedRequests.push({ method: req.method, pathname: url.pathname, search: url.search, userAgent: req.headers['user-agent'] });
   res.setHeader('Content-Type', 'application/json');
 
   if (url.pathname === '/api/v1/adm-register') {
@@ -285,18 +288,56 @@ const mockServer = http.createServer((req, res) => {
     return;
   }
 
+  if (url.pathname === '/api/v1/large-charities' || url.pathname === '/api/v1/credit-licensees') {
+    const charities = url.pathname === '/api/v1/large-charities';
+    res.writeHead(200);
+    res.end(JSON.stringify({
+      ok: true,
+      datasetId: charities ? 'au-acnc-large-charities-ais-2024' : 'au-asic-credit-licensees-2026-12',
+      matchedCount: 1,
+      returnedCount: 1,
+      rows: charities
+        ? [{ abn: '11001832828', state: 'NSW', consolidated: true }]
+        : [{ licence: url.searchParams.get('licence'), status: 'APPR' }],
+    }));
+    return;
+  }
+
   res.writeHead(404);
   res.end(JSON.stringify({ ok: false, error: 'Not found' }));
 });
 
-await new Promise((resolve) => mockServer.listen(0, '127.0.0.1', resolve));
-const mockPort = mockServer.address().port;
-const mockBaseUrl = `http://127.0.0.1:${mockPort}`;
-
-const child = spawn(process.execPath, [binPath], {
-  stdio: ['pipe', 'pipe', 'pipe'],
-  env: { ...process.env, AU_COMPLIANCE_API_BASE: mockBaseUrl },
-});
+// Restricted CI may deny both loopback and child process sockets. Keep the CLI's
+// stdin and stdout streams and send fetch requests to the same mock via a worker.
+try {
+  await new Promise((resolve, reject) => {
+    mockServer.once('error', reject);
+    mockServer.listen(0, '127.0.0.1', resolve);
+  });
+} catch (err) {
+  if (!['EPERM', 'EACCES'].includes(err.code)) throw err;
+  console.log('Loopback disabled. Using the in-memory fetch mock with worker stdio.');
+}
+const useWorker = !mockServer.listening;
+const mockBaseUrl = useWorker ? 'https://mock.invalid' : `http://127.0.0.1:${mockServer.address().port}`;
+const env = { ...process.env, AU_COMPLIANCE_API_BASE: mockBaseUrl };
+const child = useWorker
+  ? new Worker(binPath, {
+      stdin: true, stdout: true, stderr: true, env,
+      execArgv: ['--require', path.join(__dirname, 'mock-fetch.cjs')],
+    })
+  : spawn(process.execPath, [binPath], { stdio: ['pipe', 'pipe', 'pipe'], env });
+if (useWorker) {
+  child.on('message', (req) => {
+    assert.equal(new URL(req.url).origin, mockBaseUrl);
+    let status = 200;
+    mockServer.emit('request', req, {
+      setHeader() {},
+      writeHead(code) { status = code; },
+      end(body) { child.postMessage({ status, body }); },
+    });
+  });
+}
 
 let stderrData = '';
 child.stderr.setEncoding('utf8');
@@ -350,7 +391,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.8.0');
+  assert.equal(initRes.result.serverInfo.version, '1.9.0');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -363,7 +404,7 @@ try {
 
   // 4. resources/list & resources/read
   const resList = await rpc('resources/list', {});
-  assert.equal(resList.result.resources.length, 14);
+  assert.equal(resList.result.resources.length, 16);
   const resUris = resList.result.resources.map((r) => r.uri);
   assert.ok(resUris.includes('tac://adm-register/australia-2026'));
   assert.ok(resUris.includes('tac://qld-payments/australia-2026'));
@@ -374,13 +415,26 @@ try {
   assert.ok(resUris.includes('au-compliance://datasets/rd-tax-incentive'));
   assert.ok(resUris.includes('au-compliance://datasets/wgea-employers'));
   assert.ok(resUris.includes('au-compliance://datasets/afs-licensees'));
+  assert.ok(resUris.includes('au-compliance://datasets/large-charities'));
+  assert.ok(resUris.includes('au-compliance://datasets/credit-licensees'));
+  assert.equal(new Set(resUris).size, 16);
   const resRead = await rpc('resources/read', { uri: 'au-compliance://benchmarks/abs-states-dec-2026' });
   const absPayload = JSON.parse(resRead.result.contents[0].text);
   assert.equal(absPayload.absNationalSnapshot.totalActivelyTradingBusinessesJun2026, 2814778);
   assert.equal(absPayload.states.length, 8);
   const manifestRes = await rpc('resources/read', { uri: 'au-compliance://datasets/manifest-dec-2026' });
   const manifestPayload = JSON.parse(manifestRes.result.contents[0].text);
-  assert.equal(manifestPayload.datasets.length, 17);
+  assert.equal(manifestPayload.datasets.length, 19);
+  assert.equal(manifestPayload.datasets.flatMap((d) => d.files).length, 38);
+  assert.deepEqual(manifestPayload, AU_OPEN_DATASETS_MANIFEST_DEC_2026);
+  // Pin the site manifest for standalone test runs. Release checks can also supply the source file.
+  const manifestText = manifestRes.result.contents[0].text;
+  assert.equal(createHash('sha256').update(manifestText).digest('hex'), '65675158295cda84c661d7b179f6a5ca98a4168eed8faa973ca6e4db3912d06b');
+  if (process.env.AU_COMPLIANCE_MANIFEST_PATH) {
+    const canonical = readFileSync(process.env.AU_COMPLIANCE_MANIFEST_PATH, 'utf8');
+    assert.deepEqual(AU_OPEN_DATASETS_MANIFEST_DEC_2026, JSON.parse(canonical));
+    assert.equal(manifestText, canonical);
+  }
   assert.equal(manifestPayload.releaseDate, '2026-12-20');
   assert.equal(manifestPayload.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
   for (const id of [
@@ -393,12 +447,60 @@ try {
     'au-rd-tax-incentive-entities-2023-24',
     'au-wgea-large-employers-2024-25',
     'au-asic-afs-licensees-2026-12',
+    'au-acnc-large-charities-ais-2024',
+    'au-asic-credit-licensees-2026-12',
   ]) {
     assert.ok(manifestPayload.datasets.some((d) => d.id === id), `manifest resource missing ${id}`);
   }
   const lawsRes = await rpc('resources/read', { uri: 'au-compliance://laws/australia-2026' });
   const lawsPayload = JSON.parse(lawsRes.result.contents[0].text);
   assert.equal(lawsPayload.regimes.length, 9);
+  const assets = await rpc('resources/read', { uri: 'au-compliance://references/assets-index' });
+  assert.equal(JSON.parse(assets.result.contents[0].text).openDataCatalog, manifestPayload.catalogUrl);
+
+  // These two resource reads must stay offline even though their search tools use HTTPS.
+  for (const [slug, snapshot, expected] of [
+    ['large-charities', AU_REGISTER_SNAPSHOTS_DEC_2026.largeCharities, {
+      datasetId: 'au-acnc-large-charities-ais-2024', rowCount: 5470,
+      wgeaMatched: 1400, afsLicenseesMatched: 10, austenderAiMatched: 9,
+      consolidatedCount: 651, modifiedCount: 219,
+      validGovernmentShareCount: 5301, governmentShareOverHalfCount: 2639,
+      influentialRecords: [
+        { aisRow: 30893, abn: '61616369313', fte: 1868177 },
+        { aisRow: 50171, abn: '93003884991', volunteers: 1077127 },
+        { aisRow: 52764, abn: '97391310343', revenueAud: 54674828048 },
+      ],
+    }],
+    ['credit-licensees', AU_REGISTER_SNAPSHOTS_DEC_2026.creditLicensees, {
+      datasetId: 'au-asic-credit-licensees-2026-12', rowCount: 4300,
+      status: { APPR: 4294, SUSP: 6 }, dualAfsCreditTotal: 308, wgeaMatched: 82,
+      corpTax2425Matched: 53, rdti2324StrictMatched: 29, admRegisterMatched: 19,
+      admExactEntityCount: 17, admAuSubsidiaryCount: 2, debtManagementCount: 92,
+      existingBnplCount: 1, existingBnplLicence: '569014',
+      unresolvedAfslReferences: [
+        { licence: '503321', reportedAfsl: '566891' },
+        { licence: '515926', reportedAfsl: '515926' },
+      ],
+      paddedAcnCandidates: 47, zeroIdCount: 68,
+    }],
+  ]) {
+    const uri = 'au-compliance://datasets/' + slug;
+    const res = await rpc('resources/read', { uri });
+    const item = res.result.contents[0];
+    assert.equal(item.uri, uri);
+    assert.equal(item.mimeType, 'application/json');
+    const data = JSON.parse(item.text);
+    assert.deepEqual(data.summary, expected);
+    assert.equal(data.rowCount, expected.rowCount);
+    assert.equal(data.datasetId, expected.datasetId);
+    assert.equal(data.observedDate, '2026-12-20');
+    assert.equal(new URL(data.sourceUrl).hostname, 'data.gov.au');
+    assert.ok(['data.gov.au', 'connectonline.asic.gov.au'].includes(new URL(data.registerUrl).hostname));
+    assert.ok(data.caveats.length >= 2);
+    assert.deepEqual(data.caveats, snapshot.caveats);
+    assert.deepEqual(data.files, manifestPayload.datasets.find((d) => d.id === expected.datasetId).files);
+  }
+  assert.equal(receivedRequests.length, 0, 'Offline resources must not make HTTP calls');
   const admResRead = await rpc('resources/read', { uri: 'tac://adm-register/australia-2026' });
   const admResPayload = JSON.parse(admResRead.result.contents[0].text);
   assert.equal(admResPayload.summary.verifiedOrgCount, 167);
@@ -445,6 +547,8 @@ try {
   // 5. tools/list
   const toolsList = await rpc('tools/list', {});
   const names = toolsList.result.tools.map((t) => t.name);
+  assert.equal(names.length, 19);
+  assert.equal(toolsList.result.tools.filter((t) => t.annotations.openWorldHint).length, 11);
   assert.deepEqual(names, [
     'validate_au_abn',
     'validate_au_gst_invoice',
@@ -463,7 +567,14 @@ try {
     'lookup_au_rd_tax_incentive',
     'lookup_au_wgea_employers',
     'lookup_au_afs_licensees',
+    'lookup_au_large_charities',
+    'lookup_au_credit_licensees',
   ]);
+  const helpCli = new Worker(binPath, { argv: ['--help'], stdout: true });
+  let help = '';
+  for await (const chunk of helpCli.stdout) help += chunk;
+  assert.ok(help.includes('Tools exposed (19)'));
+  assert.deepEqual([...help.matchAll(/^ +\d+\. (\w+) +.+$/gm)].map((m) => m[1]), names);
 
   // 6. Tool 1: validate_au_abn (valid ABN, invalid OCR-swapped ABN, 9-digit ACN edge case)
   const abnOk = await rpc('tools/call', { name: 'validate_au_abn', arguments: { abn: '51824753556' } });
@@ -634,8 +745,9 @@ try {
   const dsAll = await rpc('tools/call', { name: 'get_au_open_dataset_manifest', arguments: {} });
   const dsAllData = JSON.parse(dsAll.result.content[0].text);
   assert.equal(dsAll.result.isError, false);
-  assert.equal(dsAllData.datasetCount, 17);
-  assert.equal(dsAllData.totalFiles, 34);
+  assert.equal(dsAllData.datasetCount, 19);
+  assert.equal(dsAllData.totalFiles, 38);
+  assert.deepEqual(dsAllData.datasets, manifestPayload.datasets);
   assert.equal(dsAllData.releaseDate, '2026-12-20');
   assert.equal(dsAllData.catalogUrl, 'https://theaiconsultancy.com.au/datasets/');
   assert.ok(dsAllData.datasets.some((d) => d.id === 'au-qld-gov-digital-projects-2026-12-19'));
@@ -821,7 +933,7 @@ try {
     assert.equal(qdpBad.result.isError, true);
   }
 
-  // 19. Embedded AU_REGISTER_SNAPSHOTS_DEC_2026 parity check (zero em dashes, Astra Max High 1-3 + #13)
+  // 19. Embedded AU_REGISTER_SNAPSHOTS_DEC_2026 parity check (zero em dashes, registers 1 to 3 and #13)
   assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.admRegister.customerAuExplicitHumanReviewCount, 21);
   assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.admRegister.customerAuReviewWithoutExplicitHumanCount, 5);
   assert.equal(AU_REGISTER_SNAPSHOTS_DEC_2026.admRegister.pnBankReviewRouteTier, 'customer_au_query');
@@ -884,15 +996,90 @@ try {
   assert.equal((await rpc('tools/call', { name: 'lookup_au_wgea_employers', arguments: { anzsic_code: '70' } })).result.isError, true);
   assert.equal((await rpc('tools/call', { name: 'lookup_au_afs_licensees', arguments: { afsl: 'abc' } })).result.isError, true);
 
-  // Round-2 MEDIUM 2 regression: non-object arguments (false, null, array, primitive) return JSON-RPC -32602 with ZERO outbound proxy calls
+  // The new proxies forward only the supplied filters, preserving strings and leading zeros.
+  const charitiesTool = 'lookup_au_large_charities';
+  const creditTool = 'lookup_au_credit_licensees';
+  for (const [name, slug, args, expectedId] of [
+    [charitiesTool, 'large-charities', {
+      q: 'PACIFIC GROUP', abn: '11001832828', state: 'NSW', purpose: 'education',
+      report: 'consolidated', join: 'wgea', sort: 'revenue_desc', limit: 100, offset: 0,
+    }, 'au-acnc-large-charities-ais-2024'],
+    [creditTool, 'credit-licensees', {
+      q: 'RELI CAPITAL', licence: '219612', abn: '80005443292', reported_afsl: '219612',
+      status: 'APPR', state: 'VIC', wording: 'provider', join: 'afs', sort: 'start_desc', limit: 1, offset: 0,
+    }, 'au-asic-credit-licensees-2026-12'],
+    [creditTool, 'credit-licensees', {
+      acn: '008819458', licence: '237972', sort: 'licence_asc', limit: 100, offset: 100000,
+    }, 'au-asic-credit-licensees-2026-12'],
+    [charitiesTool, 'large-charities', { q: 'Health & education + care', report: 'relatedBlank' }, 'au-acnc-large-charities-ais-2024'],
+    [creditTool, 'credit-licensees', { licence: '569014', wording: 'existingBnpl' }, 'au-asic-credit-licensees-2026-12'],
+  ]) {
+    const before = receivedRequests.length;
+    const result = (await rpc('tools/call', { name, arguments: args })).result;
+    assert.equal(result.isError, false, name);
+    assert.equal(result.structuredContent.datasetId, expectedId);
+    assert.deepEqual(result.structuredContent, JSON.parse(result.content[0].text));
+    assert.equal(receivedRequests.length, before + 1);
+    const req = receivedRequests.at(-1);
+    assert.equal(req.method, 'GET');
+    assert.equal(req.pathname, '/api/v1/' + slug);
+    assert.equal(req.userAgent, 'au-compliance-mcp/1.9.0');
+    assert.deepEqual([...new URLSearchParams(req.search)].sort(), [...new URLSearchParams(args)].sort());
+  }
+
+  const commonInvalid = [
+    { unknown: 'x' }, { constructor: 'x' }, { ['__proto__']: 'x' }, { q: '  ' }, { q: 123 }, { q: null },
+    { abn: '51824753558' }, { abn: '51 824 753 556' }, { abn: 51824753556 }, { abn: '00000000000' },
+    { state: 'qld' }, { state: 'INTL' }, { join: 'all' }, { sort: 'featured' },
+    { limit: 0 }, { limit: 101 }, { limit: 1.5 }, { limit: '25' }, { limit: true },
+    { offset: -1 }, { offset: 100001 }, { offset: 0.5 }, { offset: '0' }, { offset: null },
+  ];
+  for (const [name, invalid] of [
+    [charitiesTool, [{ purpose: 'all' }, { report: 'blank' }, { acn: '008819458' }, { sort: 'licence_asc' }]],
+    [creditTool, [
+      { abn: '51824753556', acn: '008819458' }, { acn: '008819459' }, { acn: '000000000' },
+      { acn: '08819458' }, { acn: 123123124 }, { acn: '008 819 458' },
+      { licence: '12345' }, { licence: '1234567' }, { licence: 569014 }, { licence: '12A456' },
+      { reported_afsl: '12345' }, { reported_afsl: '1234567' }, { reported_afsl: 515926 },
+      { reported_afsl: ' 515926' }, { status: 'appr' }, { wording: 'bnpl' }, { sort: 'abn_asc' },
+    ]],
+  ]) {
+    const definition = toolsList.result.tools.find((t) => t.name === name);
+    assert.equal(definition.annotations.readOnlyHint, true);
+    assert.equal(definition.annotations.destructiveHint, false);
+    assert.equal(definition.inputSchema.additionalProperties, false);
+    const before = receivedRequests.length;
+    for (const args of [...commonInvalid, ...invalid]) {
+      const response = await rpc('tools/call', { name, arguments: args });
+      assert.equal(response.result?.isError, true, name + ' accepted ' + JSON.stringify(args));
+    }
+    assert.equal(receivedRequests.length, before, name + ' sent invalid filters to the API');
+  }
+
+  // Reject malformed arguments before dispatch for every offline and live tool.
   const reqCountBeforeBadArgs = receivedRequests.length;
-  for (const badArgs of [false, null, [], 'bad', 123]) {
-    const rOffline = await rpc('tools/call', { name: 'validate_au_abn', arguments: badArgs });
-    assert.equal(rOffline.error?.code, -32602, `Expected -32602 for offline tool with arguments=${JSON.stringify(badArgs)}`);
-    const rProxy = await rpc('tools/call', { name: 'lookup_au_wgea_employers', arguments: badArgs });
-    assert.equal(rProxy.error?.code, -32602, `Expected -32602 for proxy tool with arguments=${JSON.stringify(badArgs)}`);
+  for (const name of names) {
+    for (const badArgs of [false, true, null, [], 'bad', 123]) {
+      const res = await rpc('tools/call', { name, arguments: badArgs });
+      assert.equal(res.error?.code, -32602, `${name} accepted arguments=${JSON.stringify(badArgs)}`);
+    }
   }
   assert.equal(receivedRequests.length, reqCountBeforeBadArgs, 'Malformed arguments must never dispatch outbound proxy HTTP requests');
+
+  // 19c. Assert exact 7 offline vs 9 network-backed resource split across all 16 resources
+  const offlineUris = [];
+  const networkUris = [];
+  for (const uri of resUris) {
+    const before = receivedRequests.length;
+    const resRead = await rpc('resources/read', { uri });
+    assert.ok(resRead.result?.contents?.[0]?.text, `Resource ${uri} returned empty text`);
+    if (receivedRequests.length === before) offlineUris.push(uri);
+    else networkUris.push(uri);
+  }
+  assert.equal(offlineUris.length, 7, `Expected 7 offline resources, got ${offlineUris.length}: ${offlineUris.join(', ')}`);
+  assert.equal(networkUris.length, 9, `Expected 9 network-backed resources, got ${networkUris.length}: ${networkUris.join(', ')}`);
+  assert.ok(offlineUris.includes('au-compliance://datasets/large-charities'), 'large-charities summary resource must run offline');
+  assert.ok(offlineUris.includes('au-compliance://datasets/credit-licensees'), 'credit-licensees summary resource must run offline');
 
   // 20. Graceful error handling on invalid state
   const badStateRes = await rpc('tools/call', {
@@ -902,9 +1089,10 @@ try {
   assert.equal(badStateRes.result.isError, true);
 
   assert.equal(stderrData, '', `Unexpected stderr output: ${stderrData}`);
-  console.log('ALL 24 MCP E2E STDIO JSON-RPC TESTS PASSED (17/17 tools + 14 resources + 17 datasets + protocol 2025-03-26)');
+  console.log(`ALL MCP STDIO JSON-RPC TESTS PASSED (${names.length}/19 tools, ${resUris.length} resources, ${dsAllData.datasetCount} datasets, ${dsAllData.totalFiles} files, protocol 2025-03-26)`);
 } finally {
   child.stdin.end();
-  child.kill('SIGTERM');
-  mockServer.close();
+  if (useWorker) await child.terminate();
+  else child.kill('SIGTERM');
+  if (mockServer.listening) mockServer.close();
 }

@@ -164,16 +164,16 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.csv",
           "encodingFormat": "text/csv",
           "rows": 15,
-          "bytes": 7033,
-          "sha256": "5ca1ae636c1a192f32eb513aacff96e9bffefc33b623cf417708cc7bc8303c84"
+          "bytes": 7026,
+          "sha256": "022b05e63f6c7ddb8a42a2314fcd58f3f2fb5a15b1b03fcbafe886787e2a4b40"
         },
         {
           "filename": "au-national-ai-benchmarks-2026-12-16.json",
           "url": "https://theaiconsultancy.com.au/datasets/au-national-ai-benchmarks-2026-12-16.json",
           "encodingFormat": "application/json",
           "rows": 14,
-          "bytes": 15460,
-          "sha256": "8a92df46152413265a68b1b388c3f088e541a6a1ae0d966c27c1f83fcf92c339"
+          "bytes": 15442,
+          "sha256": "965b4874f955bb5c37ec82f4bdc902bb73d83a5b7cc3a8e2f1984e97d0b2153e"
         }
       ]
     },
@@ -183,7 +183,7 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
       "name": "Australian Privacy Act APP 1.8 Substance & FinServ Human-Review Audit Records (16 December 2026)",
       "studyUrl": "https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/",
       "updated": "2026-12-16",
-      "licenseLabel": "CC-BY-4.0 (16 December 2026 dual-coder study)",
+      "licenseLabel": "CC-BY-4.0 (16 December 2026 study, coded separately by two AI models)",
       "scopeNote": "88 flattened organisation records with explicit cohort, full-policy and overlap columns.",
       "files": [
         {
@@ -199,8 +199,8 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-app18-policy-records-2026-12-16.json",
           "encodingFormat": "application/json",
           "rows": 88,
-          "bytes": 98660,
-          "sha256": "c2832d4fcddc30041df8c13540b7490eaee98e9cc408b3e3f5d191e6853ebae2"
+          "bytes": 98689,
+          "sha256": "eaae219676a41cc216bddde7a0320115dfdd791aafb0c250c6c5d279b03c06b8"
         }
       ]
     },
@@ -210,7 +210,7 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
       "name": "Australian Privacy Act APP 1.8 Five-Part Substance Rubric Summary (16 December 2026)",
       "studyUrl": "https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/",
       "updated": "2026-12-16",
-      "licenseLabel": "CC-BY-4.0 (16 December 2026 dual-coder study)",
+      "licenseLabel": "CC-BY-4.0 (16 December 2026 study, coded separately by two AI models)",
       "scopeNote": "15 summary rubric metrics across verified full-policy denominators.",
       "files": [
         {
@@ -361,8 +361,8 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-app17-week1-tracker-2026-12-17.json",
           "encodingFormat": "application/json",
           "rows": 37,
-          "bytes": 23637,
-          "sha256": "b66f8e954edf5e0fb44c1ff3fc3221fbb5fc62857e053e88405b3fa7da538788"
+          "bytes": 23649,
+          "sha256": "64a16680933db6839e4393cc05dd37ad95ea75e04e886ce791b57677a123983a"
         }
       ]
     },
@@ -388,8 +388,8 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-automated-decision-register-2026-12-19.json",
           "encodingFormat": "application/json",
           "rows": 167,
-          "bytes": 245378,
-          "sha256": "ac5e467a4697c220095aefd8694b51983c6d56170dfa7b43fbbe1f7b79eaae49"
+          "bytes": 245550,
+          "sha256": "6b12d80c47f0a19244f4a07ad2c6c417b98d5b740f3189addb9bdae5c81f2c5d"
         }
       ]
     },
@@ -442,8 +442,8 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-fed-gov-ai-transparency-2026-12-19.json",
           "encodingFormat": "application/json",
           "rows": 46,
-          "bytes": 81398,
-          "sha256": "71ffcb81d8b189f868cf282f728e0094236db9c0f16a70a12ac32669d81ae984"
+          "bytes": 81388,
+          "sha256": "8578a544fcda0bc84cbacaab7eb3021027cadceddcc78289259c2f81782b8844"
         }
       ]
     },
@@ -550,8 +550,8 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-rd-tax-incentive-entities-2023-24.json",
           "encodingFormat": "application/json",
           "rows": 13832,
-          "bytes": 1741135,
-          "sha256": "4dfb5019bb403ca158eab86bfcc9873342f7f37113c841c2d79332406babde66"
+          "bytes": 1741142,
+          "sha256": "9190f705064987dd818b8dbedbf742a37a841254dd94e923fcaadb078baa718d"
         }
       ]
     },
@@ -604,8 +604,62 @@ export const AU_OPEN_DATASETS_MANIFEST_DEC_2026 = {
           "url": "https://theaiconsultancy.com.au/datasets/au-asic-afs-licensees-2026-12.json",
           "encodingFormat": "application/json",
           "rows": 6571,
-          "bytes": 1188557,
-          "sha256": "b1f983202cb8d4bb6ea492e5014718902eb88c88ba92e30b756206c37ada060a"
+          "bytes": 1188568,
+          "sha256": "4dab7a19f3c8565372d1a8d39c1419e2e08409c564fd3efffd82b60ada16f925"
+        }
+      ]
+    },
+    {
+      "id": "au-acnc-large-charities-ais-2024",
+      "stem": "au-acnc-large-charities-ais-2024",
+      "name": "Australian Large Charities Benchmark (ACNC 2024 Annual Information Statements, 5,470 ABNs)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-large-charities-benchmark/",
+      "updated": "2026-12-20",
+      "licenseLabel": "CC-BY-3.0-AU (ACNC 2024 AIS and Charity Register via data.gov.au) / CC-BY-4.0 (analysis and joins)",
+      "scopeNote": "Verify three influential entries before use. Record 30893 (ABN 61616369313) reports 1,868,177 FTE, record 50171 (ABN 93003884991) reports 1,077,127 volunteers and record 52764 (ABN 97391310343) reports AUD 54,674,828,048 revenue. This last entry accounts for 24.14% of the raw sum, which cannot be used as a sector total.",
+      "files": [
+        {
+          "filename": "au-acnc-large-charities-ais-2024.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-acnc-large-charities-ais-2024.csv",
+          "encodingFormat": "text/csv",
+          "rows": 5470,
+          "bytes": 1302211,
+          "sha256": "9f982badeec37208cc2d8db3740e4863ab672d3741e6492b60bbf4317b923a3f"
+        },
+        {
+          "filename": "au-acnc-large-charities-ais-2024.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-acnc-large-charities-ais-2024.json",
+          "encodingFormat": "application/json",
+          "rows": 5470,
+          "bytes": 1462872,
+          "sha256": "7ebba30ea6927ceb8df033eaa766a4dd7b99d3aec9b15b75e100cb153fb3b6de"
+        }
+      ]
+    },
+    {
+      "id": "au-asic-credit-licensees-2026-12",
+      "stem": "au-asic-credit-licensees-2026-12",
+      "name": "Australian Credit Licensees Benchmark (ASIC December 2026, 4,300 Licences)",
+      "studyUrl": "https://theaiconsultancy.com.au/australian-credit-licensees-benchmark/",
+      "updated": "2026-12-20",
+      "licenseLabel": "CC-BY-3.0-AU (ASIC Credit Licensees and AFS Licensees via data.gov.au) / CC-BY-4.0 (wording analysis and joins)",
+      "scopeNote": "Authorisation flags are textual wording indicators only. They cannot establish actual lending, mortgage broking, current status or scheme membership. Verify live conditions on ASIC Connect. ADM matches alone cannot establish automation.",
+      "files": [
+        {
+          "filename": "au-asic-credit-licensees-2026-12.csv",
+          "url": "https://theaiconsultancy.com.au/datasets/au-asic-credit-licensees-2026-12.csv",
+          "encodingFormat": "text/csv",
+          "rows": 4300,
+          "bytes": 6687954,
+          "sha256": "f28cef78a1f4c00e6270b16adefc66c8028c4d7f7ab21d6e46385bcc05fc4f25"
+        },
+        {
+          "filename": "au-asic-credit-licensees-2026-12.json",
+          "url": "https://theaiconsultancy.com.au/datasets/au-asic-credit-licensees-2026-12.json",
+          "encodingFormat": "application/json",
+          "rows": 4300,
+          "bytes": 6883294,
+          "sha256": "082685527362b770233aada421c3d47c0589c20e7a1b9d602c840f396cdf525b"
         }
       ]
     }
@@ -1146,8 +1200,7 @@ export const AU_SECTOR_STUDIES_DEC_2026 = {
   ],
 };
 
-// Synchronised headline snapshots for live register Datasets #9-#13 (observed 19 December 2026).
-// Mirrors canonical engines in theaiconsultancy.com.au/engine/ (zero em dashes).
+// Headline snapshots for datasets #9-#19 from theaiconsultancy.com.au/engine/.
 export const AU_REGISTER_SNAPSHOTS_DEC_2026 = {
   observedDate: '2026-12-20',
   admRegister: {
@@ -1313,5 +1366,59 @@ export const AU_REGISTER_SNAPSHOTS_DEC_2026 = {
     superTrusteeServiceCount: 51,
     admSuperFundsMatched: 14,
     admSuperFundsWithCustomerReview: 0,
+  },
+  largeCharities: {
+    datasetId: 'au-acnc-large-charities-ais-2024',
+    sourceModified: '2026-12-13',
+    sourceUrl: 'https://data.gov.au/data/dataset/acnc-2024-annual-information-statement-ais-data',
+    registerUrl: 'https://data.gov.au/data/dataset/b050b242-4487-4306-abf5-07ca073e5594/resource/8fb32972-24e9-4c95-885e-7140be51be8a/download/datadotgov_main.csv',
+    rowCount: 5470,
+    wgeaMatched: 1400,
+    afsLicenseesMatched: 10,
+    austenderAiMatched: 9,
+    consolidatedCount: 651,
+    modifiedCount: 219,
+    validGovernmentShareCount: 5301,
+    governmentShareOverHalfCount: 2639,
+    influentialRecords: [
+      { aisRow: 30893, abn: '61616369313', fte: 1868177 },
+      { aisRow: 50171, abn: '93003884991', volunteers: 1077127 },
+      { aisRow: 52764, abn: '97391310343', revenueAud: 54674828048 },
+    ],
+    caveats: [
+      'Verify the three influential AIS records before use. The largest revenue entry accounts for 24.14% of the raw sum.',
+      'Reporting periods vary and consolidated filings may overlap. Do not treat the sum as sector revenue.',
+      'Government shares use only positive revenue with government revenue between zero and total revenue. Blank responses are unknown. A modification alone implies no judgement.',
+      'Large refers to the 2024 AIS. Register attributes come from a later snapshot. Disability identifies beneficiaries.',
+    ],
+  },
+  creditLicensees: {
+    datasetId: 'au-asic-credit-licensees-2026-12',
+    sourceModified: '2026-12-10',
+    sourceUrl: 'https://data.gov.au/data/dataset/fa0b0d71-b8b8-4af8-bc59-0b000ce0d5e4/resource/35953a01-a9a8-4609-8566-c9fa7de465d3/download/credit_lic_202612.csv',
+    registerUrl: 'https://connectonline.asic.gov.au/',
+    rowCount: 4300,
+    status: { APPR: 4294, SUSP: 6 },
+    dualAfsCreditTotal: 308,
+    wgeaMatched: 82,
+    corpTax2425Matched: 53,
+    rdti2324StrictMatched: 29,
+    admRegisterMatched: 19,
+    admExactEntityCount: 17,
+    admAuSubsidiaryCount: 2,
+    debtManagementCount: 92,
+    existingBnplCount: 1,
+    existingBnplLicence: '569014',
+    unresolvedAfslReferences: [
+      { licence: '503321', reportedAfsl: '566891' },
+      { licence: '515926', reportedAfsl: '515926' },
+    ],
+    paddedAcnCandidates: 47,
+    zeroIdCount: 68,
+    caveats: [
+      'Authorisation wording alone cannot establish activity, current status or scheme membership. Verify live conditions on ASIC Connect.',
+      'Padded ACNs are candidates only. Zero identifiers are unknown. Unresolved AFSL references are excluded from dual licences.',
+      'The R&DTI match covers 2023-24 only. ADM entity and subsidiary matches do not establish use of automation.',
+    ],
   },
 };
