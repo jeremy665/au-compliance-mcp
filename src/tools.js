@@ -167,7 +167,7 @@ const ERP_STACKS = {
 /**
  * Tool 2: ATO GST Act 1999 s 29-70 tax invoice validator + line-level mixed GST checker.
  * Detects naive Total/11 overclaim errors, Mod-89 ABN failures, s 29-70 thresholds,
- * GSTR 2000/17 penny rounding drift, duplicate invoice numbers, and credit-note sign routing.
+ * GST penny rounding drift, duplicate invoice numbers, and credit-note sign routing.
  */
 export function validateAuGstInvoice(args = {}) {
   const stackKey = ERP_STACKS[args.stack] ? args.stack : 'xero';
@@ -297,9 +297,9 @@ export function validateAuGstInvoice(args = {}) {
     raise('quarantine', 'IMPORT_100PCT_GST', `Contains A$${importGstLine.toFixed(2)} 100%-GST ATO import entry line: code separately to ${stack.taxCodes.import_gst_only} rather than standard 10% GST.`);
   }
   if (gstDeltaAud > 0.05) {
-    raise('block', 'GST_MISMATCH', `Stated GST (A$${statedGst.toFixed(2)}) differs from computed line GST (A$${expectedGst.toFixed(2)}) by A$${gstDeltaAud.toFixed(2)} (exceeds A$0.05 GSTR 2000/17 tolerance).`);
+    raise('block', 'GST_MISMATCH', `Stated GST (A$${statedGst.toFixed(2)}) differs from computed line GST (A$${expectedGst.toFixed(2)}) by A$${gstDeltaAud.toFixed(2)} (exceeds A$0.05 GST rounding tolerance).`);
   } else if (gstDeltaAud > 0) {
-    raise('warn', 'GSTR_2000_17_ROUNDING', `Minor A$${gstDeltaAud.toFixed(2)} GST rounding variance (within A$0.05 GSTR 2000/17 tolerance): post as Draft with tax-rounding adjustment check.`);
+    raise('warn', 'GST_ROUNDING', `Minor A$${gstDeltaAud.toFixed(2)} GST rounding variance (within A$0.05 GST rounding tolerance): post as Draft with tax-rounding adjustment check.`);
   }
   if (totalDeltaAud > 0.05 && gstDeltaAud <= 0.05) {
     raise('quarantine', 'TOTAL_RECONCILIATION_MISMATCH', `Stated total (A$${statedTotalIncGst.toFixed(2)}) differs from sum of lines + GST (A$${computedTotalIncGst.toFixed(2)}) by A$${totalDeltaAud.toFixed(2)}.`);
@@ -325,7 +325,7 @@ export function validateAuGstInvoice(args = {}) {
   else if (flags.some((f) => f.code === 'GST_MISMATCH')) recommendedAction = 'QUARANTINE_GST_MISMATCH';
   else if (flags.some((f) => f.code === 'PO_UOM_MISMATCH')) recommendedAction = 'QUARANTINE_PO_UOM';
   else if (flags.some((f) => f.code === 'PO_PRICE_VARIANCE')) recommendedAction = 'QUARANTINE_PO_VARIANCE';
-  else if (flags.some((f) => f.code === 'GSTR_2000_17_ROUNDING')) recommendedAction = 'DRAFT_WITH_ROUNDING_ADJ';
+  else if (flags.some((f) => f.code === 'GST_ROUNDING')) recommendedAction = 'DRAFT_WITH_ROUNDING_ADJ';
   else if (nonTaxableTotal > 0 && taxableExGst > 0) recommendedAction = 'DRAFT_WITH_SPLIT_TAX_CODES';
 
   return {
@@ -956,7 +956,7 @@ async function fetchPublicApiJson(pathname, queryParams = {}, options = {}) {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'au-compliance-mcp/1.9.0',
+      'User-Agent': 'au-compliance-mcp/1.9.1',
     },
     signal: AbortSignal.timeout(options.timeoutMs || 10000),
   });

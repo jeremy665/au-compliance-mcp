@@ -1,6 +1,6 @@
 {
   "name": "au-compliance-kit",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Australian compliance skill and MCP server for Privacy Act APP 1.7-1.9 and APP 8, ATO ABN and GST checks, AI governance and call recording. Search 19 open datasets, including 5,470 ACNC large charities and 4,300 ASIC credit licences. The stdio package offers 19 tools and 16 resources.",
   "author": {
     "name": "The AI Consultancy Australia",

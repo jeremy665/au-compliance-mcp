@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.9.0.
+// Automated end-to-end MCP stdio JSON-RPC 2.0 test suite for au-compliance-mcp@1.9.1.
 // Spawns `node bin/au-compliance-mcp.js`, executes initialize, notifications/initialized,
 // ping, resources/list, resources/read, tools/list, and calls all 19 tools (8 offline +
 // 11 read-only API proxy tools against a local mock HTTP server) asserting exact outputs.
@@ -391,7 +391,7 @@ try {
   assert.equal(initRes.jsonrpc, '2.0');
   assert.equal(initRes.result.protocolVersion, '2025-03-26');
   assert.equal(initRes.result.serverInfo.name, 'au-compliance-mcp');
-  assert.equal(initRes.result.serverInfo.version, '1.9.0');
+  assert.equal(initRes.result.serverInfo.version, '1.9.1');
   assert.ok(initRes.result.capabilities.tools);
   assert.ok(initRes.result.capabilities.resources);
 
@@ -629,6 +629,19 @@ try {
   });
   const invOver1kData = JSON.parse(invOver1kNoBuyer.result.content[0].text);
   assert.equal(invOver1kData.recommendedAction, 'QUARANTINE_MISSING_BUYER_ID');
+
+  // A few cents of GST rounding goes to draft, more goes to quarantine, and neither names the withdrawn GSTR 2000/17.
+  for (const [statedGst, action, code] of [[31.27, 'DRAFT_WITH_ROUNDING_ADJ', 'GST_ROUNDING'], [42, 'QUARANTINE_GST_MISMATCH', 'GST_MISMATCH']]) {
+    const inv = await rpc('tools/call', {
+      name: 'validate_au_gst_invoice',
+      arguments: { supplierAbn: '51 824 753 556', taxableExGst: 312.35, statedGst, statedTotal: 312.35 + statedGst, buyerIdentityPresent: true },
+    });
+    const text = inv.result.content[0].text;
+    const data = JSON.parse(text);
+    assert.equal(data.recommendedAction, action);
+    assert.ok(data.flags.some((f) => f.code === code));
+    assert.doesNotMatch(text, /GSTR/);
+  }
 
   // 8. Tool 3: audit_app_17_adm_clause (strong clause vs thin policy)
   const admStrong = await rpc('tools/call', {
@@ -1023,7 +1036,7 @@ try {
     const req = receivedRequests.at(-1);
     assert.equal(req.method, 'GET');
     assert.equal(req.pathname, '/api/v1/' + slug);
-    assert.equal(req.userAgent, 'au-compliance-mcp/1.9.0');
+    assert.equal(req.userAgent, 'au-compliance-mcp/1.9.1');
     assert.deepEqual([...new URLSearchParams(req.search)].sort(), [...new URLSearchParams(args)].sort());
   }
 

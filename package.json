@@ -1,6 +1,6 @@
 {
   "name": "au-compliance-mcp",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "mcpName": "io.github.jeremy665/au-compliance-mcp",
   "description": "Zero-dependency Australian compliance MCP server with 19 stdio tools (8 offline and 11 read-only HTTPS proxies), 16 resources and 19 open datasets. Check ABN, GST and privacy rules or search ACNC large charities, ASIC credit and AFS licensees, WGEA and other public registers.",
   "type": "module",

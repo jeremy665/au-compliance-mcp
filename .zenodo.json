@@ -1,7 +1,7 @@
 {
   "title": "au-compliance-mcp: Zero-Dependency Model Context Protocol (MCP) Server for Australian Compliance & AI Benchmarks",
   "upload_type": "software",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Zero-dependency Australian compliance MCP server with 19 stdio tools (8 offline and 11 read-only HTTPS proxies), 16 resources and 19 open datasets. Check ABN, GST and privacy rules or search ACNC large charities, ASIC credit and AFS licensees, WGEA and other public registers.",
   "creators": [
     {

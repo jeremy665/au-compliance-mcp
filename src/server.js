@@ -46,7 +46,7 @@ import {
 
 export const SERVER_INFO = {
   name: 'au-compliance-mcp',
-  version: '1.9.0',
+  version: '1.9.1',
 };
 
 export const SUPPORTED_PROTOCOL_VERSIONS = ['2025-03-26', '2024-11-05'];
@@ -76,7 +76,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'validate_au_gst_invoice',
-    description: 'Validate an Australian tax invoice, credit note, RCTI, or PO against ATO GST Act 1999 s 29-70 rules, ATO Mod-89 ABN checksum, GSTR 2000/17 A$0.05 rounding tolerance, and line-level mixed taxable/GST-free/input-taxed/import-GST math (detecting naive Total/11 overclaim errors).',
+    description: 'Validate an Australian tax invoice, credit note, RCTI, or PO against ATO GST Act 1999 s 29-70 rules, ATO Mod-89 ABN checksum, A$0.05 GST rounding tolerance, and line-level mixed taxable/GST-free/input-taxed/import-GST math (detecting naive Total/11 overclaim errors).',
     annotations: {
       title: 'Validate Australian GST Tax Invoice (s 29-70)',
       readOnlyHint: true,

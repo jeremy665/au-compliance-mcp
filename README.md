@@ -2,12 +2,12 @@
 
 [![au-compliance-mcp MCP server](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jeremy665/au-compliance-mcp)
 
-**au-compliance-mcp v1.9.0** provides Australian compliance checks, public register searches and benchmark data through the Model Context Protocol (MCP). The MIT-licensed package requires Node.js 18 or later and has no runtime dependencies.
+**au-compliance-mcp v1.9.1** provides Australian compliance checks, public register searches and benchmark data through the Model Context Protocol (MCP). The MIT-licensed package requires Node.js 18 or later and has no runtime dependencies.
 
 | Connection | Tools | JSON resources |
 | --- | --- | --- |
-| Local stdio v1.9.0 (`npx -y au-compliance-mcp`) | 19 stdio tools (8 offline + 11 read-only HTTPS proxy tools) | 16 resources (7 offline, 9 live) |
-| Hosted Streamable HTTP v1.9.0 (`https://theaiconsultancy.com.au/api/mcp`) | 17 tools | 14 resources |
+| Local stdio v1.9.1 (`npx -y au-compliance-mcp`) | 19 stdio tools (8 offline + 11 read-only HTTPS proxy tools) | 16 resources (7 offline, 9 live) |
+| Hosted Streamable HTTP v1.9.1 (`https://theaiconsultancy.com.au/api/mcp`) | 17 tools | 14 resources |
 
 The hosted service also provides 16 REST routes. The local manifest covers **19 open Australian datasets (38 static CSV+JSON files)**. It includes download links, licences, row counts, file sizes and SHA-256 checksums. Version 1.9.0 adds ACNC large charities and ASIC credit licensees.
 
@@ -91,7 +91,7 @@ claude mcp add au-compliance -- npx -y au-compliance-mcp
 | Tool | Purpose | Key Checks & Verified Data |
 | --- | --- | --- |
 | `validate_au_abn` | Official ATO weighted Modulus-89 11-digit ABN validator | Formats `XX XXX XXX XXX`, checks Mod-89 remainder, detects 9-digit ACN confusion, OCR swaps, and 47% No-ABN PAYG withholding risk over A$75 ex-GST. |
-| `validate_au_gst_invoice` | ATO GST Act 1999 s 29-70 tax invoice & mixed GST checker | Line-level taxable (10%), GST-free (0%), input-taxed, BAS-excluded, and 100%-GST import lines; detects naive `Total / 11` overclaim errors, s 29-70 buyer ID rules (`>= A$1,000`), GSTR 2000/17 A$0.05 rounding drift, fuzzy duplicate numbers, credit notes, and Xero/MYOB/Cin7 tax codes. |
+| `validate_au_gst_invoice` | ATO GST Act 1999 s 29-70 tax invoice & mixed GST checker | Line-level taxable (10%), GST-free (0%), input-taxed, BAS-excluded, and 100%-GST import lines; detects naive `Total / 11` overclaim errors, s 29-70 buyer ID rules (`>= A$1,000`), A$0.05 GST rounding drift, fuzzy duplicate numbers, credit notes, and Xero/MYOB/Cin7 tax codes. |
 | `audit_app_17_adm_clause` | Privacy Act 1988 APP 1.7-1.9 ADM & APP 8 policy auditor | Scores privacy policy text (0 to 100) against APP 1.7-1.9 (commenced 10 December 2026), APP 1.8(a)-(c), APP 8 cross-border disclosure, zero-training/ZDR terms, and AU residency; includes ready-to-adapt clause draft and Dec 2026 358-policy AU benchmark stats. |
 | `check_au_ai_laws` | Active Australian AI laws & regulatory duties mapper (17 Dec 2026) | Maps applicable obligations across 9 Australian regimes: National AI Plan & Essential AI Practices, Privacy Act ss 6D-6E / APP 1.7-1.9 / APP 8 / Part IIIC NDB, ACL s 18 / ASIC Act s 12DA, Fair Work consultation, TIA Act call recording, APRA CPS 230, and TGA 10 Nov 2026 CDSS Sch 4 Pt 2 item 2.15. |
 | `estimate_au_ai_tco` | 3-Year Australian AI automation TCO & vendor lock-in modeller | Compares rented agency retainer + Zapier/Make/n8n/GoHighLevel metering against client-owned Australian cloud code over 36 months, exit rebuild penalties, and break-even month. |
